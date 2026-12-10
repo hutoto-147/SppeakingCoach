@@ -16,6 +16,12 @@
         android:roundIcon="@drawable/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".LessonLibraryActivity" android:exported="false" />
+        <activity android:name=".DailyPracticeActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".LearningPathActivity" android:exported="false" />
+        <activity android:name=".AssessmentActivity" android:exported="false" />
+        <activity android:name=".AssessmentCenterActivity" android:exported="false" />
         <activity android:name=".PhraseBankActivity" android:exported="false" />
         <activity android:name=".LessonActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">

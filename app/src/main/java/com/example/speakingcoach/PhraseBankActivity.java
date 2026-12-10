@@ -24,7 +24,7 @@ public class PhraseBankActivity extends Activity {
         back.setOnClickListener(v -> finish());
         Ui.add(page, back);
         Ui.gap(page, 16);
-        Ui.add(page, Ui.text(this, "بانک عبارت‌های B2–C1", 24, Ui.NAVY, true));
+        Ui.add(page, Ui.text(this, "بانک عبارت‌های پیشرفته", 24, Ui.NAVY, true));
         Ui.gap(page, 6);
         Ui.add(page, Ui.text(this, "عبارت‌ها، معنی فارسی و مثال‌ها؛ برای شنیدن تلفظ روی هر کارت بزن.", 13, Ui.MUTED, false));
         Ui.gap(page, 13);

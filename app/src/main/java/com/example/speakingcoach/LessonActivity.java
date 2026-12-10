@@ -61,6 +61,16 @@ public class LessonActivity extends Activity {
             Button playConversation = Ui.button(this, "▶ شنیدن مکالمه", false);
             playConversation.setOnClickListener(v -> speech.speak(conversation));
             Ui.add(conversationCard, playConversation);
+            Ui.gap(conversationCard, 9);
+            Ui.add(conversationCard, Ui.text(this, "سرعت پخش", 12, Ui.MUTED, true));
+            Ui.gap(conversationCard, 5);
+            LinearLayout speedRow = Ui.row(this);
+            addSpeedButton(speedRow, "slow", "آهسته");
+            Ui.horizontalGap(speedRow, 6);
+            addSpeedButton(speedRow, "normal", "معمولی");
+            Ui.horizontalGap(speedRow, 6);
+            addSpeedButton(speedRow, "fast", "تند");
+            Ui.add(conversationCard, speedRow);
             Ui.add(page, conversationCard);
             Ui.gap(page, 18);
 
@@ -133,6 +143,19 @@ public class LessonActivity extends Activity {
         }
     }
 
+    private void addSpeedButton(LinearLayout row, String speed, String label) {
+        boolean selected = speed.equals(ProgressStore.speechSpeed(this));
+        Button b = Ui.button(this, label, selected);
+        b.setTextSize(11);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1f);
+        row.addView(b, p);
+        b.setOnClickListener(v -> {
+            saveCurrent();
+            speech.setSpeed(speed);
+            build();
+        });
+    }
+
     private void showQuestion() {
         try {
             JSONObject q = questions.getJSONObject(questionIndex);
@@ -157,7 +180,10 @@ public class LessonActivity extends Activity {
             Toast.makeText(this, "اول حداقل به یک سؤال پاسخ بده.", Toast.LENGTH_LONG).show();
             return;
         }
+        boolean wasCompleted = ProgressStore.completed(this, lessonId);
         ProgressStore.setCompleted(this, lessonId);
+        ProgressStore.recordActivity(this);
+        if (!wasCompleted) ProgressStore.addXp(this, 10);
         Toast.makeText(this, "آفرین! درس تکمیل شد.", Toast.LENGTH_SHORT).show();
         finish();
     }

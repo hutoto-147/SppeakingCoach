@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "description": "Offline CEFR screening assessment. Provisional, not an official CEFR exam.",
+  "questions": [
+    {
+      "id": "a1_g1",
+      "level": "A1",
+      "skill": "Grammar",
+      "prompt": "She ___ a teacher.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "correctIndex": 0,
+      "explanation": "با فاعل مفرد سوم‌شخص از is استفاده می‌کنیم."
+    },
+    {
+      "id": "a1_g2",
+      "level": "A1",
+      "skill": "Grammar",
+      "prompt": "They ___ football every Saturday.",
+      "options": [
+        "plays",
+        "play",
+        "playing",
+        "played"
+      ],
+      "correctIndex": 1,
+      "explanation": "برای they در زمان حال ساده، فعل بدون s می‌آید."
+    },
+    {
+      "id": "a1_v1",
+      "level": "A1",
+      "skill": "Vocabulary",
+      "prompt": "What is the opposite of 'big'?",
+      "options": [
+        "small",
+        "long",
+        "tall",
+        "wide"
+      ],
+      "correctIndex": 0,
+      "explanation": "Small متضاد big است."
+    },
+    {
+      "id": "a1_r1",
+      "level": "A1",
+      "skill": "Reading",
+      "passage": "Tom is ten years old. He lives in a small house with his parents. Every morning, he walks to school.",
+      "prompt": "How does Tom go to school?",
+      "options": [
+        "By bus",
+        "By car",
+        "On foot",
+        "By train"
+      ],
+      "correctIndex": 2,
+      "explanation": "در متن گفته شده walks to school؛ یعنی پیاده به مدرسه می‌رود."
+    },
+    {
+      "id": "a1_l1",
+      "level": "A1",
+      "skill": "Listening",
+      "audioText": "Hello. My name is Anna. I am from Spain, and I live in Madrid.",
+      "prompt": "Where is Anna from?",
+      "options": [
+        "Italy",
+        "Spain",
+        "France",
+        "Germany"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anna می‌گوید I am from Spain."
+    },
+    {
+      "id": "a2_g1",
+      "level": "A2",
+      "skill": "Grammar",
+      "prompt": "We ___ to the cinema last night.",
+      "options": [
+        "go",
+        "goes",
+        "went",
+        "gone"
+      ],
+      "correctIndex": 2,
+      "explanation": "Last night نشانه گذشته است؛ شکل گذشته go برابر went است."
+    },
+    {
+      "id": "a2_g2",
+      "level": "A2",
+      "skill": "Grammar",
+      "prompt": "There isn't ___ milk in the fridge.",
+      "options": [
+        "many",
+        "some",
+        "a few",
+        "much"
+      ],
+      "correctIndex": 3,
+      "explanation": "Milk اسم غیرقابل‌شمارش است؛ در جمله منفی از much استفاده می‌کنیم."
+    },
+    {
+      "id": "a2_v1",
+      "level": "A2",
+      "skill": "Vocabulary",
+      "prompt": "If you 'borrow' a book, you ...",
+      "options": [
+        "give it away forever",
+        "take it and return it later",
+        "buy it cheaply",
+        "write your name in it"
+      ],
+      "correctIndex": 1,
+      "explanation": "Borrow یعنی چیزی را موقتاً بگیری و بعد برگردانی."
+    },
+    {
+      "id": "a2_r1",
+      "level": "A2",
+      "skill": "Reading",
+      "passage": "Last summer, Mia visited her aunt in a village near the sea. She stayed for a week, helped in the garden, and went swimming every afternoon.",
+      "prompt": "How long did Mia stay in the village?",
+      "options": [
+        "One day",
+        "Three days",
+        "One week",
+        "Two weeks"
+      ],
+      "correctIndex": 2,
+      "explanation": "در متن آمده stayed for a week."
+    },
+    {
+      "id": "a2_l1",
+      "level": "A2",
+      "skill": "Listening",
+      "audioText": "The train to Oxford leaves at half past nine from platform four. Please arrive ten minutes early.",
+      "prompt": "Which platform does the train leave from?",
+      "options": [
+        "Platform two",
+        "Platform three",
+        "Platform four",
+        "Platform five"
+      ],
+      "correctIndex": 2,
+      "explanation": "در اعلان گفته می‌شود platform four."
+    },
+    {
+      "id": "b1_g1",
+      "level": "B1",
+      "skill": "Grammar",
+      "prompt": "I ___ in this city since 2020.",
+      "options": [
+        "live",
+        "am living",
+        "have lived",
+        "lived"
+      ],
+      "correctIndex": 2,
+      "explanation": "Since با نقطه شروع زمانی معمولاً با present perfect می‌آید."
+    },
+    {
+      "id": "b1_g2",
+      "level": "B1",
+      "skill": "Grammar",
+      "prompt": "If I had more free time, I ___ another language.",
+      "options": [
+        "learn",
+        "will learn",
+        "would learn",
+        "learned"
+      ],
+      "correctIndex": 2,
+      "explanation": "این ساختار شرطی نوع دوم است: If + past simple, would + base verb."
+    },
+    {
+      "id": "b1_v1",
+      "level": "B1",
+      "skill": "Vocabulary",
+      "prompt": "Which phrase means 'to make a choice after thinking'?",
+      "options": [
+        "take a break",
+        "make a decision",
+        "do a favour",
+        "keep in touch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Make a decision یعنی تصمیم گرفتن."
+    },
+    {
+      "id": "b1_r1",
+      "level": "B1",
+      "skill": "Reading",
+      "passage": "When Daniel started working from home, he enjoyed the flexibility. After a few months, however, he noticed that he was working longer hours and rarely taking breaks. He decided to create a clear schedule and leave his desk at the end of the day.",
+      "prompt": "Why did Daniel create a schedule?",
+      "options": [
+        "He wanted to work at night",
+        "He was finding it difficult to separate work and personal time",
+        "His manager asked him to",
+        "He wanted to move to another office"
+      ],
+      "correctIndex": 1,
+      "explanation": "او متوجه شده بود ساعات بیشتری کار می‌کند و استراحت کافی ندارد."
+    },
+    {
+      "id": "b1_l1",
+      "level": "B1",
+      "skill": "Listening",
+      "audioText": "I was going to drive to the meeting, but the traffic report said the motorway was closed. So I took the train instead, and I arrived just before nine.",
+      "prompt": "How did the speaker travel to the meeting?",
+      "options": [
+        "By car",
+        "By bus",
+        "By train",
+        "On foot"
+      ],
+      "correctIndex": 2,
+      "explanation": "گوینده به دلیل بسته بودن بزرگراه با قطار رفت."
+    },
+    {
+      "id": "b2_g1",
+      "level": "B2",
+      "skill": "Grammar",
+      "prompt": "By the time we arrived, the presentation ___.",
+      "options": [
+        "already started",
+        "has already started",
+        "had already started",
+        "was already start"
+      ],
+      "correctIndex": 2,
+      "explanation": "برای عملی که پیش از یک زمان در گذشته کامل شده، past perfect به‌کار می‌رود."
+    },
+    {
+      "id": "b2_g2",
+      "level": "B2",
+      "skill": "Grammar",
+      "prompt": "The report ___ by the end of this week.",
+      "options": [
+        "will complete",
+        "will be completed",
+        "has completing",
+        "is complete"
+      ],
+      "correctIndex": 1,
+      "explanation": "ساختار مجهول آینده: will be + past participle."
+    },
+    {
+      "id": "b2_v1",
+      "level": "B2",
+      "skill": "Vocabulary",
+      "prompt": "If a meeting is 'put off', it is ...",
+      "options": [
+        "cancelled permanently",
+        "made shorter",
+        "postponed",
+        "held online"
+      ],
+      "correctIndex": 2,
+      "explanation": "Put off در این کاربرد یعنی به تعویق انداختن."
+    },
+    {
+      "id": "b2_r1",
+      "level": "B2",
+      "skill": "Reading",
+      "passage": "The company introduced a four-day working week as a trial. Although some managers initially feared a drop in productivity, the first review showed that employees were more focused and sick days had decreased. The company has not yet made the arrangement permanent, as it wants to examine the long-term effects.",
+      "prompt": "What can be inferred about the company's decision?",
+      "options": [
+        "The trial has already been cancelled",
+        "The company is waiting for more evidence before making a final decision",
+        "All managers supported the idea from the beginning",
+        "Productivity fell significantly"
+      ],
+      "correctIndex": 1,
+      "explanation": "شرکت هنوز درباره دائمی کردن تصمیم نگرفته و منتظر بررسی اثرات بلندمدت است."
+    },
+    {
+      "id": "b2_l1",
+      "level": "B2",
+      "skill": "Listening",
+      "audioText": "Although the new software was expected to reduce costs immediately, the initial training took longer than planned. The manager said the benefits should become clearer over the next quarter.",
+      "prompt": "When does the manager expect the benefits to become clearer?",
+      "options": [
+        "Today",
+        "During the next quarter",
+        "At the end of the year",
+        "Before the training starts"
+      ],
+      "correctIndex": 1,
+      "explanation": "مدیر می‌گوید مزایا در فصل بعد روشن‌تر می‌شوند."
+    },
+    {
+      "id": "c1_g1",
+      "level": "C1",
+      "skill": "Grammar",
+      "prompt": "Rarely ___ such a convincing argument.",
+      "options": [
+        "I have heard",
+        "have I heard",
+        "I heard have",
+        "did I have heard"
+      ],
+      "correctIndex": 1,
+      "explanation": "پس از Rarely در ابتدای جمله، وارونگی فعل کمکی و فاعل رخ می‌دهد."
+    },
+    {
+      "id": "c1_g2",
+      "level": "C1",
+      "skill": "Grammar",
+      "prompt": "It is essential that every applicant ___ informed of the changes.",
+      "options": [
+        "is",
+        "was",
+        "be",
+        "being"
+      ],
+      "correctIndex": 2,
+      "explanation": "در ساختار رسمی subjunctive پس از essential that از شکل پایه فعل استفاده می‌شود."
+    },
+    {
+      "id": "c1_v1",
+      "level": "C1",
+      "skill": "Vocabulary",
+      "prompt": "To 'mitigate' the impact of a problem means to ...",
+      "options": [
+        "make it more visible",
+        "reduce its severity",
+        "ignore it completely",
+        "explain its origin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mitigate یعنی شدت یا اثر منفی چیزی را کاهش دادن."
+    },
+    {
+      "id": "c1_r1",
+      "level": "C1",
+      "skill": "Reading",
+      "passage": "While the proposal is undeniably ambitious, its success hinges less on the novelty of its ideas than on whether the institution can translate them into consistent practice. Without sustained oversight, even the most carefully designed reforms may prove largely symbolic.",
+      "prompt": "What is the central argument of the passage?",
+      "options": [
+        "Innovative ideas are always sufficient for reform",
+        "The proposal should be rejected because it is ambitious",
+        "Effective implementation and continued oversight matter more than novelty alone",
+        "Institutions should avoid introducing reforms"
+      ],
+      "correctIndex": 2,
+      "explanation": "متن بر اجرای پیوسته و نظارت مستمر، فراتر از نوآوری ایده‌ها، تأکید دارد."
+    },
+    {
+      "id": "c1_l1",
+      "level": "C1",
+      "skill": "Listening",
+      "audioText": "The speaker argued that the policy was not inherently flawed; rather, its implementation had been undermined by inconsistent communication and a lack of clearly defined responsibilities.",
+      "prompt": "According to the speaker, what weakened the policy?",
+      "options": [
+        "The policy's basic idea",
+        "Inconsistent communication and unclear responsibilities",
+        "Excessive public support",
+        "A shortage of new ideas"
+      ],
+      "correctIndex": 1,
+      "explanation": "گوینده مشکل را در ارتباطات ناهماهنگ و مسئولیت‌های نامشخص می‌داند."
+    }
+  ]
+}

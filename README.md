@@ -1,9 +1,7 @@
-# Speaking Coach (Android Java)
+# Speaking Coach 2.0 (Android Java)
 
-Source code for the offline-first personal English speaking practice app.
+Offline-first personal English learning app. This update adds a redesigned learning dashboard, an offline A1–C1 screening assessment, skill checks, a three-term learning path, a 15-minute daily plan, and persistent speech-speed settings.
 
-Build a debug APK using GitHub Actions: **Actions → Build Speaking Coach APK → Run workflow**. Download **SpeakingCoach-APK** from the run's Artifacts after success.
+Build APK without Android Studio: **GitHub Actions → Build Speaking Coach APK → Run workflow**. Download `SpeakingCoach-APK` from the successful run's Artifacts.
 
-This cloud build uses Java 17, Gradle 8.9, Android Gradle Plugin 8.7.3, Android SDK Platform 35. The Gradle distribution is installed by the workflow, so local Android Studio / SDK and Gradle Wrapper are not required to build via GitHub.
-
-Read [README-FA.md](README-FA.md) for step-by-step Persian instructions.
+Build environment: Java 17, Gradle 8.9, Android Gradle Plugin 8.7.3, Android SDK Platform 35. See [README-FA.md](README-FA.md) for Persian setup and upload instructions.
