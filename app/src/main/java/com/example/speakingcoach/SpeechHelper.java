@@ -21,14 +21,9 @@ final class SpeechHelper {
         });
     }
 
-    void setSpeed(String speed) {
-        ProgressStore.setSpeechSpeed(context, speed);
-        if (tts != null && ready) tts.setSpeechRate(ProgressStore.speechRate(context));
-    }
-
     void speak(String english) {
         if (!ready || tts == null) {
-            Toast.makeText(context, "موتور تلفظ انگلیسی آماده نیست؛ زبان انگلیسی TTS را در تنظیمات گوشی بررسی کن.", Toast.LENGTH_LONG).show();
+            Toast.makeText(context, "موتور تلفظ انگلیسی آماده نیست؛ صدای انگلیسی Text-to-Speech را در تنظیمات گوشی بررسی کن.", Toast.LENGTH_LONG).show();
             return;
         }
         tts.setSpeechRate(ProgressStore.speechRate(context));

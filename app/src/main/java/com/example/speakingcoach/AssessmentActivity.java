@@ -102,14 +102,8 @@ public class AssessmentActivity extends Activity {
                 String audio = q.getString("audioText");
                 play.setOnClickListener(v -> speech.speak(audio));
                 Ui.add(listen, play);
-                Ui.gap(listen, 7);
-                LinearLayout speedRow = Ui.row(this);
-                addSpeedButton(speedRow, "slow", "آهسته");
-                Ui.horizontalGap(speedRow, 5);
-                addSpeedButton(speedRow, "normal", "معمولی");
-                Ui.horizontalGap(speedRow, 5);
-                addSpeedButton(speedRow, "fast", "تند");
-                Ui.add(listen, speedRow);
+                Ui.gap(listen, 5);
+                Ui.add(listen, Ui.text(this, "سرعت پخش از تنظیمات عمومی برنامه کنترل می‌شود.", 11, Ui.MUTED, false));
                 Ui.add(questionCard, listen);
                 Ui.gap(questionCard, 12);
             }
@@ -120,7 +114,7 @@ public class AssessmentActivity extends Activity {
                 final int choice = i;
                 Button option = Ui.button(this, (char)('A' + i) + "   " + options.getString(i), answers[index] == i);
                 option.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
-                option.setTextSize(14);
+                option.setTextSize(14 * ProgressStore.fontScale(this));
                 option.setBackground(Ui.bg(this, answers[index] == i ? 0xFFDDEAFF : 0xFFF5F7FA, 12));
                 option.setTextColor(answers[index] == i ? Ui.BLUE : Ui.INK);
                 option.setOnClickListener(v -> {
@@ -152,18 +146,6 @@ public class AssessmentActivity extends Activity {
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در نمایش سؤال: " + e.getMessage(), 14, Ui.INK, false));
         }
-    }
-
-    private void addSpeedButton(LinearLayout row, String speed, String label) {
-        boolean selected = speed.equals(ProgressStore.speechSpeed(this));
-        Button b = Ui.button(this, label, selected);
-        b.setTextSize(11);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1f);
-        row.addView(b, p);
-        b.setOnClickListener(v -> {
-            speech.setSpeed(speed);
-            renderQuestion();
-        });
     }
 
     private JSONArray filterBySkill(JSONArray source, String skill) throws Exception {

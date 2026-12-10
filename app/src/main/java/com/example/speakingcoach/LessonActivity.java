@@ -61,16 +61,8 @@ public class LessonActivity extends Activity {
             Button playConversation = Ui.button(this, "▶ شنیدن مکالمه", false);
             playConversation.setOnClickListener(v -> speech.speak(conversation));
             Ui.add(conversationCard, playConversation);
-            Ui.gap(conversationCard, 9);
-            Ui.add(conversationCard, Ui.text(this, "سرعت پخش", 12, Ui.MUTED, true));
             Ui.gap(conversationCard, 5);
-            LinearLayout speedRow = Ui.row(this);
-            addSpeedButton(speedRow, "slow", "آهسته");
-            Ui.horizontalGap(speedRow, 6);
-            addSpeedButton(speedRow, "normal", "معمولی");
-            Ui.horizontalGap(speedRow, 6);
-            addSpeedButton(speedRow, "fast", "تند");
-            Ui.add(conversationCard, speedRow);
+            Ui.add(conversationCard, Ui.text(this, "سرعت پخش از تنظیمات عمومی برنامه کنترل می‌شود.", 11, Ui.MUTED, false));
             Ui.add(page, conversationCard);
             Ui.gap(page, 18);
 
@@ -141,19 +133,6 @@ public class LessonActivity extends Activity {
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در بازکردن درس: " + e.getMessage(), 15, Ui.INK, false));
         }
-    }
-
-    private void addSpeedButton(LinearLayout row, String speed, String label) {
-        boolean selected = speed.equals(ProgressStore.speechSpeed(this));
-        Button b = Ui.button(this, label, selected);
-        b.setTextSize(11);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1f);
-        row.addView(b, p);
-        b.setOnClickListener(v -> {
-            saveCurrent();
-            speech.setSpeed(speed);
-            build();
-        });
     }
 
     private void showQuestion() {

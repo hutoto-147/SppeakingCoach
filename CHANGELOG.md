@@ -1,19 +1,13 @@
 # Changelog
 
-## 0.2.0 — First redesign and assessment foundation
+## 0.3.0 — Complete offline curriculum
+- Added the complete 18-month B1-to-C1 journey: six terms, 72 weeks and 432 daily lessons.
+- Added 1,296 daily quiz items, 72 weekly assessments, 18 monthly assessments and six term-final assessment pools.
+- Added daily next-step routing, sequential unlocks, assessment thresholds and retakes.
+- Added global theme, accent, font-size and speech-rate settings; slowed speech preset to 0.55x and fast preset to 1.30x.
+- Kept lesson audio to a single replay control; playback speed is set globally.
+- Added offline five-turn branching conversation, limited rule-based free-response feedback, local progress reporting and spaced mistake review.
+- Updated CI content validation and retained the stable package ID.
 
-- Replaced the legacy lesson-list home screen with a learning dashboard.
-- Added an offline A1–C1 placement screening with 25 questions across grammar, vocabulary, reading, and TTS-based listening.
-- Added skill checks for grammar, vocabulary, reading, and listening, plus an explicit non-scored Speaking placeholder.
-- Added assessment feedback with correct answers and explanations for missed items.
-- Added a three-term learning-path overview and a 15-minute daily-plan screen.
-- Added persistent slow / normal / fast TTS playback speed in Settings, lesson playback, and listening questions.
-- Preserved the previous advanced B2–C1 lesson and phrase content in a separate library.
-- Added GitHub Actions content validation before the Android APK build.
-
-## Not included yet
-
-- Full B1 course curriculum and 72 daily sessions per term.
-- Weekly, monthly, and term-final assessment banks.
-- Full writing and speaking evaluation, phoneme-level pronunciation scoring, and offline ASR model integration.
-- Spaced repetition engine and content-pack downloads.
+## 0.2.0
+- Introduced redesigned dashboard, placement screening, learning-path shell and initial assessment screens.

@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         Ui.add(page, stats);
         Ui.gap(page, 20);
 
-        Ui.section(page, "Skill checks", "آزمون آفلاین Listening، Grammar و Vocabulary؛ ارزیابی Speaking در فاز موتور صوتی اضافه می‌شود.");
+        Ui.section(page, "Skill checks", "آزمون‌های مستقل چهار مهارت و مکالمه پنج‌مرحله‌ای با بازخورد آفلاین.");
         LinearLayout row1 = Ui.row(this);
         addSkill(row1, "🎧", "Listening", "درک شنیداری", 0xFFE9F1FF, Ui.BLUE, "Listening");
         Ui.horizontalGap(row1, 9);
@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         Ui.addWrap(dailyTop, Ui.chip(this, "۱۵ دقیقه", 0xFFE8F5EE, Ui.GREEN));
         Ui.add(daily, dailyTop);
         Ui.gap(daily, 5);
-        Ui.add(daily, Ui.text(this, "برنامه ۱۵ دقیقه‌ای برای ترکیب چهار مهارت؛ محتوای واقعی جلسات در فاز بعد تکمیل می‌شود.", 12, Ui.MUTED, false));
+        Ui.add(daily, Ui.text(this, "۴۳۲ جلسه واقعی B1 تا C1، با تمرین روزانه، آزمون پایان جلسه و مرور هفتگی.", 12, Ui.MUTED, false));
         Ui.gap(daily, 10);
         Button dailyButton = Ui.button(this, "مشاهده برنامه روزانه", true);
         dailyButton.setOnClickListener(v -> startActivity(new Intent(this, DailyPracticeActivity.class)));
@@ -80,9 +80,11 @@ public class MainActivity extends Activity {
         Ui.gap(page, 18);
 
         Ui.section(page, "Learning & assessment", "مسیر، تعیین سطح و ارزیابی پیشرفت.");
-        addNavigationCard(page, "🧭  Learning Path", "سه ترم سه‌ماهه، هدف هفتگی و نمودار پیشرفت", LearningPathActivity.class);
+        addNavigationCard(page, "🧭  Learning Path", "شش ترم، ۷۲ هفته، ۴۳۲ جلسه و آزمون‌های مرحله‌ای", LearningPathActivity.class);
         addNavigationCard(page, "📝  Assessment Center", "تعیین سطح اولیه، آزمون سطح انتخابی و ارزیابی‌ها", AssessmentCenterActivity.class);
-        addNavigationCard(page, "📚  Advanced Lessons", "۱۲ درس پیشرفته نسخه قبلی B2–C1", LessonLibraryActivity.class);
+        addNavigationCard(page, "📈  Progress Report", "گزارش نمرات، استمرار و میزان پیشرفت مهارت‌ها", ProgressActivity.class);
+        addNavigationCard(page, "🔁  Mistake Review", "مرور فاصله‌دار اشتباهات موعددار · " + ProgressStore.dueMistakeCount(this) + " سؤال آماده", MistakeReviewActivity.class);
+        addNavigationCard(page, "📚  Advanced Lessons", "کتابخانه تکمیلی ۱۲ درس نسخه قبلی B2–C1", LessonLibraryActivity.class);
         addNavigationCard(page, "🗂  Phrase Library", "بانک عبارت‌های پیشرفته نسخه قبلی", PhraseBankActivity.class);
         Ui.gap(page, 12);
         Ui.add(page, Ui.text(this, "Offline-first · Progress saved on this device", 11, Ui.MUTED, false));
@@ -91,9 +93,9 @@ public class MainActivity extends Activity {
     private String nextLevel(String level) {
         if ("A1".equals(level) || "Below A1".equals(level)) return "A2 / B1";
         if ("A2".equals(level)) return "B1";
-        if ("B1".equals(level)) return "B2";
-        if ("B2".equals(level)) return "C1";
-        return "C1+";
+        if ("B1".equals(level) || "B1+".equals(level)) return "B2";
+        if ("B2".equals(level) || "B2+".equals(level)) return "C1";
+        return "C1 mastery";
     }
 
     private void addStat(LinearLayout row, String emoji, String value, String label, float weight) {
@@ -116,7 +118,7 @@ public class MainActivity extends Activity {
         card.setClickable(true);
         card.setOnClickListener(v -> {
             if ("Speaking".equals(skill)) {
-                openComingSoon("ارزیابی واقعی Speaking به تحلیل صدای خام و ارزیابی روانی گفتار نیاز دارد. این بخش را در مرحله موتور صوتی آفلاین اضافه می‌کنیم؛ فعلاً نمره ساختگی نمایش نمی‌دهیم.");
+                startActivity(new Intent(this, ConversationActivity.class));
                 return;
             }
             Intent intent = new Intent(this, AssessmentActivity.class);
@@ -138,8 +140,4 @@ public class MainActivity extends Activity {
         Ui.gap(page, 9);
     }
 
-    private void openComingSoon(String message) {
-        new android.app.AlertDialog.Builder(this).setTitle("در حال آماده‌سازی")
-                .setMessage(message).setPositiveButton("متوجه شدم", null).show();
-    }
 }

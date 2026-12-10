@@ -1,7 +1,55 @@
-# Speaking Coach 2.0 (Android Java)
+# Speaking Coach 0.3.0
 
-Offline-first personal English learning app. This update adds a redesigned learning dashboard, an offline A1–C1 screening assessment, skill checks, a three-term learning path, a 15-minute daily plan, and persistent speech-speed settings.
+Offline-first native Android English-learning app, built with Java. APK builds run only through GitHub Actions; Android Studio is not required on the user's computer.
 
-Build APK without Android Studio: **GitHub Actions → Build Speaking Coach APK → Run workflow**. Download `SpeakingCoach-APK` from the successful run's Artifacts.
+## Complete learning journey
 
-Build environment: Java 17, Gradle 8.9, Android Gradle Plugin 8.7.3, Android SDK Platform 35. See [README-FA.md](README-FA.md) for Persian setup and upload instructions.
+- 18-month B1-to-C1 track: six 3-month terms and 72 weeks.
+- Terms 1–3: B1 consolidation → B1+ development → B2 milestone assessment.
+- Terms 4–6: B2 development → B2+ → C1 milestone assessment.
+- 432 offline daily lessons: six 15-minute study days per week, followed by a weekly assessment day.
+- Every daily lesson contains an objective, instruction, examples, vocabulary, dialogue, active practice and a three-question check. Day seven is the weekly 12-question assessment; each four-week month ends with a 20-question assessment, and each term ends with a 30-question final.
+- 72 weekly assessments (12 questions), 18 monthly assessments (20 questions), and six term finals (30 questions); 70% pass threshold and retakes.
+- All course data is bundled in the APK; course lessons and tests work offline.
+
+## Features
+
+- Duolingo-inspired learning path, daily practice and staged progression.
+- Assessment Center: A1–C1 screening, selected-level readiness checks and skill checks.
+- XP, streaks, progress reporting and spaced review of mistakes.
+- Global settings: light/dark/system theme, accent colour, font size and speech rate.
+- TTS presets: slow 0.55x, normal 1.0x, fast 1.30x; a single replay control appears in lesson audio areas.
+- Five-turn offline branching conversation and limited rule-based feedback for free responses.
+- Local persistence for progress, answers, scores, settings and mistakes.
+
+## Honest assessment limits
+
+- The 25-question placement test is a screening estimate, not an official CEFR certificate. It currently covers grammar, vocabulary, reading and listening; it does not produce separate writing or speaking scores.
+- Selected-level checks use the current screening bank and are not a validated standardized exam.
+- Conversation practice is scripted and branching, not generative AI.
+- Free-response feedback is rule-based and limited; it does not provide deep semantic analysis or comprehensive grammar correction.
+- Speech-to-text relies on the device recognizer and may require connectivity on some devices. TTS quality/rate depends on the installed English voice.
+- No phoneme-level pronunciation, accent or intonation score is claimed.
+
+## Build APK using GitHub Actions
+
+1. Extract the ZIP.
+2. Open the extracted project folder and select all its contents, including `.github`, `app`, `scripts` and Gradle files.
+3. Upload those contents directly to the repository root (do not upload the enclosing version folder).
+4. Commit to `main`.
+5. Open Actions and run `Build Speaking Coach APK`.
+6. Download the `SpeakingCoach-APK` artifact and extract `app-debug.apk`.
+
+Repository: https://github.com/hutoto-147/SppeakingCoach
+Actions: https://github.com/hutoto-147/SppeakingCoach/actions
+
+## Technical details
+
+- Android Native / Java; applicationId `com.example.speakingcoach`
+- versionCode 3; versionName `0.3.0`; minSdk 24; compileSdk 35; targetSdk 34
+- Android Gradle Plugin 8.7.3; Gradle 8.9; JDK 17 in CI
+- Main curriculum: `app/src/main/assets/b1_c1_curriculum.json`
+- Curriculum generator: `scripts/build_curriculum.py`
+- CI validation: `python3 scripts/validate_content.py`
+
+Keep the GitHub Actions cache for `~/.android/debug.keystore` (`speakingcoach-debug-signing-v1`) so subsequent debug APKs remain update-compatible.

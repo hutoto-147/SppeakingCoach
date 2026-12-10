@@ -17,6 +17,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".LessonLibraryActivity" android:exported="false" />
+        <activity android:name=".CourseLessonActivity" android:exported="false" />
+        <activity android:name=".CourseAssessmentActivity" android:exported="false" />
+        <activity android:name=".ConversationActivity" android:exported="false" />
+        <activity android:name=".ProgressActivity" android:exported="false" />
+        <activity android:name=".MistakeReviewActivity" android:exported="false" />
         <activity android:name=".DailyPracticeActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
         <activity android:name=".LearningPathActivity" android:exported="false" />
