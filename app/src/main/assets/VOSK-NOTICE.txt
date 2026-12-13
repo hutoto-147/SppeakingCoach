@@ -1,0 +1,6 @@
+Vosk Android API and small English US model (vosk-model-small-en-us-0.15).
+Project: https://github.com/alphacep/vosk-api
+Models: https://alphacephei.com/vosk/models
+Model is fetched during GitHub Actions; see model archive for its notices.
+Vosk API and this model are distributed under Apache License 2.0 according to upstream.
+JNA is used by the Android API; see https://github.com/java-native-access/jna for licensing.

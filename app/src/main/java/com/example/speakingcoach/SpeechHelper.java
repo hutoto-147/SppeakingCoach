@@ -97,6 +97,7 @@ final class SpeechHelper {
         } catch (Exception e) { stopPlayer(); return false; }
     }
     private void stopPlayer() { if (player != null) { player.release(); player = null; } }
+    void stop() { stopPlayer(); if(tts != null) tts.stop(); }
     void shutdown() {
         stopPlayer();
         if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }

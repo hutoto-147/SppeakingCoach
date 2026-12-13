@@ -10,6 +10,7 @@ import org.json.JSONObject;
 
 public class CourseAssessmentActivity extends Activity {
     private String type;
+    private boolean vocabularyOnly;
     private int term;
     private int period;
     private int index;
@@ -21,12 +22,13 @@ public class CourseAssessmentActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        vocabularyOnly = getIntent().getBooleanExtra("vocabulary_only", false);
         type = getIntent().getStringExtra("assessment_type");
         if (type == null) type = "week";
         term = getIntent().getIntExtra("term", 1);
         period = getIntent().getIntExtra("period", 1);
         try {
-            questions = CourseRepository.assessmentQuestions(this, type, term, period);
+            questions = vocabularyOnly ? CourseRepository.vocabularyCheckpointQuestions(this, type, term, period) : CourseRepository.assessmentQuestions(this, type, term, period);
             if (questions.length() == 0) throw new IllegalStateException("سؤال‌های این ارزیابی پیدا نشد.");
             answers = new int[questions.length()];
             java.util.Arrays.fill(answers, -1);
@@ -54,6 +56,7 @@ public class CourseAssessmentActivity extends Activity {
     }
 
     private String title() {
+        if(vocabularyOnly) return "Independent vocabulary · " + type;
         if ("week".equals(type)) return "Weekly Check · Week " + period;
         if ("month".equals(type)) return "Monthly Assessment · Month " + period;
         if (term == 3) return "B2 Milestone · Term 3";
@@ -62,6 +65,7 @@ public class CourseAssessmentActivity extends Activity {
     }
 
     private String subtitle() {
+        if(vocabularyOnly) return "تمرین مستقل واژگان؛ در قفل مسیر آموزشی تأثیر ندارد.";
         if ("week".equals(type)) return "۱۰ سؤال برای مرور مطالب هفته";
         if ("month".equals(type)) return "۲۰ سؤال از چهار هفته ماه";
         if (term == 3) return "۳۰ سؤال جامع برای بررسی آمادگی احراز B2";
@@ -74,7 +78,7 @@ public class CourseAssessmentActivity extends Activity {
         Ui.add(page, Ui.title(this, title(), 23));
         Ui.add(page, Ui.text(this, subtitle(), 12, Ui.MUTED, false));
         Ui.gap(page, 14);
-
+        if(!vocabularyOnly && index==0){Button extra=Ui.button(this,"Independent vocabulary practice",false);extra.setOnClickListener(v->{android.content.Intent i=new android.content.Intent(this,CourseAssessmentActivity.class);i.putExtra("vocabulary_only",true);i.putExtra("assessment_type",type);i.putExtra("term",term);i.putExtra("period",period);startActivity(i);});Ui.add(page,extra);}
         LinearLayout row = Ui.row(this);
         Ui.addWeighted(row, Ui.text(this, "Question " + (index + 1) + " / " + questions.length(), 12, Ui.BLUE, true), 1f);
         Ui.addWrap(row, Ui.chip(this, "آفلاین", 0xFFE8F5EE, Ui.GREEN));
@@ -135,7 +139,7 @@ public class CourseAssessmentActivity extends Activity {
                 JSONObject q = questions.getJSONObject(i);
                 if (answers[i] != q.optInt("correctIndex", -1)) ProgressStore.recordMistake(this, q, q.optInt("sourceSession", 0), q.optInt("questionIndex", i));
             }
-            ProgressStore.saveCourseAssessment(this, type, term, period, finalPercent, correct, questions.length());
+            if(!vocabularyOnly) ProgressStore.saveCourseAssessment(this, type, term, period, finalPercent, correct, questions.length());
             finished = true;
             renderResult();
         } catch (Exception e) {
@@ -151,7 +155,7 @@ public class CourseAssessmentActivity extends Activity {
         boolean passed = finalPercent >= 70;
         LinearLayout hero = Ui.card(this, Ui.NAVY);
         hero.setBackground(Ui.gradient(this, 0xFF1B355D, 0xFF376AA2, 22));
-        String resultLabel = "term".equals(type) && term == 3 ? "B2 MILESTONE ASSESSMENT" : ("term".equals(type) && term == 6 ? "C1 GRADUATION ASSESSMENT" : "ASSESSMENT COMPLETE");
+        String resultLabel = vocabularyOnly ? "VOCABULARY PRACTICE COMPLETE" : "term".equals(type) && term == 3 ? "B2 MILESTONE ASSESSMENT" : ("term".equals(type) && term == 6 ? "C1 GRADUATION ASSESSMENT" : "ASSESSMENT COMPLETE");
         Ui.add(hero, Ui.text(this, resultLabel, 11, 0xFFBFD7FF, true));
         Ui.gap(hero, 8);
         Ui.add(hero, Ui.text(this, finalPercent + "%", 38, Ui.WHITE, true));
@@ -160,7 +164,7 @@ public class CourseAssessmentActivity extends Activity {
         Ui.add(hero, Ui.chip(this, passed ? "PASSED · قبول شدی" : "REVIEW REQUIRED · نیاز به مرور", passed ? 0xFFEAF6EF : 0xFFFFF2E7, passed ? Ui.GREEN : Ui.ORANGE));
         Ui.add(page, hero);
         Ui.gap(page, 15);
-        String passedMessage = ("term".equals(type) && term == 3) ? "تبریک! ارزیابی جامع B2 را با موفقیت پشت سر گذاشتی." : (("term".equals(type) && term == 6) ? "تبریک! ارزیابی جامع C1 را با موفقیت پشت سر گذاشتی." : "تبریک! این مرحله با موفقیت ثبت شد.");
+        String passedMessage = vocabularyOnly ? "مرور مستقل واژگان تکمیل شد." : ("term".equals(type) && term == 3) ? "تبریک! ارزیابی جامع B2 را با موفقیت پشت سر گذاشتی." : (("term".equals(type) && term == 6) ? "تبریک! ارزیابی جامع C1 را با موفقیت پشت سر گذاشتی." : "تبریک! این مرحله با موفقیت ثبت شد.");
         Ui.add(page, Ui.text(this, passed ? passedMessage : "برای عبور از این مرحله حداقل ۷۰٪ لازم است. اشتباه‌ها را مرور کن و دوباره آزمون بده.", 14, passed ? Ui.GREEN : Ui.ORANGE, true));
         Ui.gap(page, 13);
         Ui.section(page, "Answer review", "پاسخ‌های اشتباه را مرور کن.");

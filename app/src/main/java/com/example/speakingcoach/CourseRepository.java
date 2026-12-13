@@ -111,4 +111,16 @@ final class CourseRepository {
         copy.put("questionIndex", questionIndex);
         target.put(copy);
     }
+    private static JSONObject checkpoints;
+    static synchronized JSONArray vocabularyCheckpointQuestions(Context context, String type, int term, int period) throws IOException, JSONException {
+        if (checkpoints == null) {
+            try (InputStream input = context.getAssets().open("checkpoint_bank.json"); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[8192]; int n;
+                while ((n = input.read(buf)) != -1) output.write(buf, 0, n);
+                checkpoints = new JSONObject(new String(output.toByteArray(), StandardCharsets.UTF_8));
+            }
+        }
+        JSONArray found = checkpoints.optJSONArray(type + ":" + term + ":" + ("term".equals(type) ? 1 : period));
+        return found == null ? new JSONArray() : new JSONArray(found.toString());
+    }
 }

@@ -174,18 +174,17 @@ public class ConversationActivity extends Activity {
     }
 
     private void startSpeech() {
-        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.US.toLanguageTag());
-        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak your answer in English");
-        try { startActivityForResult(intent, SPEECH_REQUEST); }
-        catch (ActivityNotFoundException e) { Toast.makeText(this, "سرویس تشخیص گفتار پیدا نشد؛ پاسخ را تایپ کن.", Toast.LENGTH_LONG).show(); }
+        Intent intent = new Intent(this, OfflineSpeechActivity.class);
+        intent.putExtra("return_text", true);
+        startActivityForResult(intent, SPEECH_REQUEST);
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == SPEECH_REQUEST && resultCode == RESULT_OK && data != null && answer != null) {
-            ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            String text = data.getStringExtra("transcript");
+            ArrayList<String> results = new ArrayList<>();
+            if(text != null && !text.trim().isEmpty()) results.add(text);
             if (results != null && !results.isEmpty()) {
                 String old = answer.getText().toString().trim();
                 answer.setText(old.isEmpty() ? results.get(0) : old + " " + results.get(0));

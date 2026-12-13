@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -16,6 +17,9 @@
         android:roundIcon="@drawable/english_coach_icon"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".StoryActivity" android:exported="false" />
+        <activity android:name=".OfflineSpeechActivity" android:exported="false" />
+        <activity android:name=".PracticeLibraryActivity" android:exported="false" />
         <activity android:name=".JourneyActivity" android:exported="false" />
         <activity android:name=".PronunciationActivity" android:exported="false" />
         <activity android:name=".LessonLibraryActivity" android:exported="false" />

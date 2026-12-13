@@ -97,38 +97,22 @@ for s in sessions:
     if s.get("kind") == "reading_writing": assert len(s.get("reading", "")) > 80
     assert not any(marker in (s.get("goal", "") + s.get("lessonText", "")).lower() for marker in ("coming soon", "to be added", "phase 2"))
 
-# Assessment sampling blueprint: weekly 10, monthly 20, term 30.
-# The three checkpoints use separate question slots so monthly/term tests do not
-# simply replay the weekly assessment questions.
-for term_id in range(1, 11):
-    used_by_checkpoint = {"week": set(), "month": set(), "term": set()}
-    for week_no in range(1, 13):
-        week = next(w for w in weeks if w["term"] == term_id and w["week"] == week_no)
-        ids = week["sessions"]
-        weekly = set()
-        for sid in ids[:5]:
-            weekly.add((sid, 0)); weekly.add((sid, 1))
-        assert len(weekly) == 10
-        used_by_checkpoint["week"].update(weekly)
-    for month in (1, 2, 3):
-        month_weeks = [w for w in weeks if w["term"] == term_id and w["month"] == month]
-        assert len(month_weeks) == 4
-        monthly = set()
-        for week in month_weeks:
-            for sid in week["sessions"][:5]: monthly.add((sid, 2))
-        assert len(monthly) == 20
-        used_by_checkpoint["month"].update(monthly)
-    term_questions = set()
-    for week_no in range(1, 13):
-        week = next(w for w in weeks if w["term"] == term_id and w["week"] == week_no)
-        review_sid = week["sessions"][5]
-        term_questions.add((review_sid, 0)); term_questions.add((review_sid, 1))
-        if week_no <= 6: term_questions.add((review_sid, 2))
-    assert len(term_questions) == 30
-    used_by_checkpoint["term"].update(term_questions)
-    assert used_by_checkpoint["week"].isdisjoint(used_by_checkpoint["month"])
-    assert used_by_checkpoint["week"].isdisjoint(used_by_checkpoint["term"])
-    assert used_by_checkpoint["month"].isdisjoint(used_by_checkpoint["term"])
+# Validate separate checkpoint bank and original daily question prompts.
+assets = ROOT / "app/src/main/assets"
+checkpoints = json.loads((assets / "checkpoint_bank.json").read_text(encoding="utf-8"))
+daily_prompts = {q["prompt"] for s in sessions for q in s["quiz"]}
+assert len(checkpoints) == 160
+for key, questions in checkpoints.items():
+    kind, term, period = key.split(":")
+    assert len(questions) == {"week":10,"month":20,"term":30}[kind]
+    validate_questions(questions, key)
+    assert all(q["prompt"] not in daily_prompts for q in questions)
+assert sum(map(len,checkpoints.values())) == 2100
+assert len(json.loads((assets / "flashcards.json").read_text(encoding="utf-8"))) == 700
+stories = json.loads((assets / "stories.json").read_text(encoding="utf-8"))
+assert len(stories) == 10
+for story in stories:
+    assert 0 <= story["correctIndex"] < len(story["options"])
 
 # Manifest activities must have matching Java sources.
 manifest = ET.parse(ROOT / "app/src/main/AndroidManifest.xml").getroot()
@@ -152,7 +136,7 @@ print("Curriculum: 10 terms, 120 weeks, 720 daily lessons (A1 to C1)")
 print("Daily checks: 2,160 questions; checkpoint pools: 120 weekly (10), 30 monthly (20), 10 term (30)")
 # Release configuration and global speech settings.
 gradle_text = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-assert "versionCode 6" in gradle_text and "versionName '0.6.0'" in gradle_text
+assert "versionCode 7" in gradle_text and "versionName '0.7.0'" in gradle_text
 progress_store = (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert 'return 0.55f' in progress_store and 'return 1.30f' in progress_store
 lesson_ui = (ROOT / "app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java").read_text(encoding="utf-8")

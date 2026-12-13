@@ -4,7 +4,7 @@ texts=set()
 def visit(x):
  if isinstance(x,dict):
   for k,v in x.items():
-   if k in {'dialogue','conversation','word','en','audioText','speakingPrompt','writingPrompt'} and isinstance(v,str) and v.strip(): texts.add(v)
+   if k in {'dialogue','conversation','word','en','audioText','speakingPrompt','writingPrompt','reading'} and isinstance(v,str) and v.strip(): texts.add(v)
    if k=='examples' and isinstance(v,list): texts.update(t for t in v if isinstance(t,str) and t.strip())
    visit(v)
  elif isinstance(x,list):
@@ -17,6 +17,6 @@ def generate(task):
  gender,t=task; p=root/'audio'/gender/(hashlib.sha256(t.encode()).hexdigest()+'.mp3')
  if p.exists() and p.stat().st_size>100: return
  wav=subprocess.run(['espeak','-v','en-us+'+('f3' if gender=='female' else 'm3'),'-s','155','--stdout','--stdin'],input=t.encode(),stdout=subprocess.PIPE,check=True).stdout
- subprocess.run(['lame','--silent','-m','m','-b','64','-',str(p)],input=wav,check=True)
+ subprocess.run(['lame','--silent','-m','m','-b','32','-',str(p)],input=wav,check=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool: list(pool.map(generate,[(g,t) for t in sorted(texts) for g in ['male','female']]))
 print('Generated',len(texts)*2,'audio files; bytes:',sum(p.stat().st_size for p in (root/'audio').rglob('*.mp3')))

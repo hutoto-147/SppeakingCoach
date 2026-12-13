@@ -86,6 +86,9 @@ public class MainActivity extends Activity {
 
         Ui.section(page, "Learning & assessment", "مسیر، تعیین سطح و ارزیابی پیشرفت.");
         addNavigationCard(page, "✦ Journey Map", "نقشه تصویری پیشرفت از A1 تا C1", JourneyActivity.class);
+        addNavigationCard(page, "Reading & Shadowing", "داستان سطح بندی شده و تمرین شنیدن و تکرار", StoryActivity.class);
+        addNavigationCard(page, "Vocabulary Trainer", "فلش کارت و مرور فاصله‌دار", PracticeLibraryActivity.class);
+        addNavigationCard(page, "Offline Speaking", "تشخیص گفتار بدون اینترنت", OfflineSpeechActivity.class);
         addNavigationCard(page, "Pronunciation Lab", "فرهنگ تلفظ آفلاین و تمرین شنیدن", PronunciationActivity.class);
         addNavigationCard(page, "🧭  Learning Path", "ده ترم، ۱۲۰ هفته، ۷۲۰ جلسه و آزمون‌های مرحله‌ای", LearningPathActivity.class);
         addNavigationCard(page, "📝  Assessment Center", "تعیین سطح یکپارچه و آزمون مستقل مهارت‌ها", AssessmentCenterActivity.class);
