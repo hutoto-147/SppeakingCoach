@@ -126,7 +126,9 @@ for activity in manifest.findall(".//activity"):
 # Required core screens and engines.
 required = ["CourseRepository.java", "CourseLessonActivity.java", "CourseAssessmentActivity.java",
             "OfflineResponseEvaluator.java", "ConversationActivity.java", "ProgressActivity.java",
-            "MistakeReviewActivity.java", "SettingsActivity.java"]
+            "MistakeReviewActivity.java", "SettingsActivity.java", "PracticeHubActivity.java",
+            "LibraryActivity.java", "AudioLibraryActivity.java", "LearningDatabase.java", "VocabularyReviewStore.java",
+            "PronunciationGuide.java", "TopicLexicon.java"]
 for name in required:
     assert (ROOT / "app/src/main/java/com/example/speakingcoach" / name).exists(), f"Missing source: {name}"
 
@@ -136,7 +138,7 @@ print("Curriculum: 10 terms, 120 weeks, 720 daily lessons (A1 to C1)")
 print("Daily checks: 2,160 questions; checkpoint pools: 120 weekly (10), 30 monthly (20), 10 term (30)")
 # Release configuration and global speech settings.
 gradle_text = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-assert "versionCode 7" in gradle_text and "versionName '0.7.0'" in gradle_text
+assert "versionCode 8" in gradle_text and "versionName '0.8.0'" in gradle_text
 progress_store = (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert 'return 0.55f' in progress_store and 'return 1.30f' in progress_store
 lesson_ui = (ROOT / "app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java").read_text(encoding="utf-8")
@@ -151,5 +153,19 @@ assert 'Ui.addBottomBack(this, page' in assessment_activity, "Assessment screen 
 assert 'static void addBottomBack' in (ROOT / "app/src/main/java/com/example/speakingcoach/Ui.java").read_text(encoding="utf-8")
 assert 'isCourseSessionUnlocked' in (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert '"female"' in (ROOT / "app/src/main/java/com/example/speakingcoach/SpeechHelper.java").read_text(encoding="utf-8")
+assert "ACTION_RECOGNIZE_SPEECH" in (ROOT / "app/src/main/java/com/example/speakingcoach/OfflineSpeechActivity.java").read_text(encoding="utf-8")
+assert "tabPage" in (ROOT / "app/src/main/java/com/example/speakingcoach/MainActivity.java").read_text(encoding="utf-8")
+assert "vocabulary_reviews" in (ROOT / "app/src/main/java/com/example/speakingcoach/VocabularyReviewEntity.java").read_text(encoding="utf-8")
 print("Assessment intent, sequential daily unlocks, bottom navigation and voice preference: verified")
 print("Manifest activities and required engines: present")
+
+main_activity = (ROOT / "app/src/main/java/com/example/speakingcoach/MainActivity.java").read_text(encoding="utf-8")
+practice_hub = (ROOT / "app/src/main/java/com/example/speakingcoach/PracticeHubActivity.java").read_text(encoding="utf-8")
+library_hub = (ROOT / "app/src/main/java/com/example/speakingcoach/LibraryActivity.java").read_text(encoding="utf-8")
+speech_screen = (ROOT / "app/src/main/java/com/example/speakingcoach/OfflineSpeechActivity.java").read_text(encoding="utf-8")
+assert "Ui.tabPage(this, 0)" in main_activity and "Placement test" in main_activity
+assert "Ui.tabPage(this,1)" in (ROOT / "app/src/main/java/com/example/speakingcoach/JourneyActivity.java").read_text(encoding="utf-8")
+assert "Ui.tabPage(this, 2)" in practice_hub and "Ui.tabPage(this, 3)" in library_hub
+assert "ACTION_RECOGNIZE_SPEECH" in speech_screen and "ACTION_AUTO" in speech_screen
+assert "Model is not ready" not in speech_screen
+print("Four-tab information architecture and microphone fallback: verified")

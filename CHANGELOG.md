@@ -9,3 +9,21 @@
 
 ## 0.7.0
 See RELEASE-0.7.0.md for features and limitations.
+
+## 0.8.0
+- Replaced the crowded home catalogue with a calm dashboard and four fixed destinations: Home, Journey, Practice and Library.
+- Added dedicated Practice and Library hubs; Journey now exposes the progress report.
+- Restored microphone usability with an always-visible Android speech-recognition fallback when Vosk is not ready, explicit permission handling, live partial transcript and model diagnostics.
+- Fixed Pronunciation Lab result hand-off and added CMUdict syllable/stress guidance.
+- Added Material 3 theme foundation and Material Buttons.
+- Added Room storage for vocabulary review and one-time migration of the 0.7 SharedPreferences review schedule.
+- Expanded explainable offline topic-concept matching for five-stage conversations.
+- Curated up to 1,800 unique offline English clips in both eSpeak voices; generated during GitHub Actions.
+- Added level and achievement vector artwork.
+
+## Known limitations in 0.8.0
+- Android system speech recognition may require an installed language pack or network. Vosk is the offline route; model loading and recording still need device verification.
+- The local topic lexicon is explainable lexical matching, not deep semantic AI or an LLM.
+- CMUdict stress guidance and transcript similarity are not acoustic phoneme scoring.
+- Room currently owns vocabulary-review state and learning-event records; the rest of ProgressStore has not yet been migrated.
+- Material 3 theme and button foundation are in place; a full component-by-component Material 3 redesign and accessibility audit remain future work.

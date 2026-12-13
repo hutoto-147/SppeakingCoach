@@ -1,19 +1,33 @@
-# English Coach 0.5.0
-Android Java offline-first learning app. Build using GitHub Actions, no Android Studio required.
+# English Coach 0.8.0
 
-- 720 sessions, 120 weeks, 10 terms, A1–C1; 288 new beginner sessions generated from 48 authored topic units. Existing B1–C1 session and term IDs remain unchanged for local progress compatibility.
-- 865 placement items, sampled by level and skill, least-recently-used first; up to 60 per placement and 15 per skill check. Screening only, not a certified CEFR test.
-- Placement selects the starting level. Earlier terms remain accessible for review. Existing package ID and signing-cache key retained.
-- English Coach name and new launcher icon; daily-practice home CTA; improved input contrast and assessment state restoration.
+An offline-first Android English-learning app built in Java. The repository is designed to build APKs through GitHub Actions; Android Studio is not required for the user's workflow.
 
-## Build
-Upload the contents of this directory (including hidden `.github`) into the existing repository root. Commit to main, open Actions, run Build English Coach APK, download EnglishCoach-APK artifact. Do not delete the installed app if the new APK installs normally. If signing fails, back up progress before removing anything (there is no built-in export in this version).
+## Primary navigation
+- Home: next lesson, today's plan, placement test and quick actions.
+- Journey: A1–C1 map, terms, weeks, sessions and progress report.
+- Practice: daily plan, five-turn speaking, Vosk microphone, phone recognizer fallback, shadowing and mistake review.
+- Library: vocabulary, spaced repetition, stories, lessons, phrase bank and pronunciation dictionary.
 
-## Validation
-`python scripts/validate_content.py` checks data structure, counts, answer indexes, question options, level/skill pool sizes and source references. `python scripts/expand_curriculum.py` regenerates the beginner extension from the bundled original curriculum. Running the original `build_curriculum.py` alone resets the curriculum to B1–C1; run the expansion afterward. The expanded placement bank is bundled as JSON.
+## Learning content
+- 720 daily lessons across A1–C1.
+- 865 placement items; quick (20) and full (60) placement modes.
+- 2,160 daily practice questions and 2,100 independent checkpoint items.
+- 700 vocabulary flashcards and 10 graded stories.
 
-## Remaining limitations
-Not a production-final release: Android build/device tests pending GitHub Actions. Beginner content uses weekly topic templates and needs editorial review; checkpoint pools still draw from daily quiz items. Speaking/writing evaluation is rule-based, not semantic or acoustic. TTS voice availability depends on the device. No external AI service, Room migration, release signing, full accessibility audit or Material 3 migration is included. Debug APK only.
+## Offline speech and audio
+- Vosk small English model is downloaded and bundled during GitHub Actions.
+- The microphone screen has explicit runtime permission handling, live partial results and an Android system-recognition fallback.
+- GitHub Actions generates up to 1,800 unique English reference clips for each synthetic eSpeak voice. Free-form text falls back to Android TextToSpeech.
+- CMUdict provides lexical phonemes, syllable counts and stress positions. Transcript similarity is not acoustic pronunciation scoring.
 
-## 0.6.0 update
-GitHub Actions generates the offline MP3 pack using eSpeak and LAME before building. CMUdict is bundled with its license. The short placement is a 20-item screening; the long one uses 60 items. The pronunciation lab uses dictionary phonemes and optional Android recognition, not acoustic scoring. Conversation feedback is heuristic, not generative AI. See README-FA.md and CHANGELOG.md.
+## Data and architecture
+- Room stores vocabulary review schedules and learning events.
+- A one-time migration imports legacy flashcard intervals from `flash_review_v1` SharedPreferences.
+- Existing ProgressStore keys remain in SharedPreferences to preserve progress compatibility while broader migration is planned.
+- Material 3 theme foundation and Material Buttons are used.
+
+## Build through GitHub
+Upload the contents of this folder, including hidden `.github`, into the root of the existing repository. Commit to `main`, open Actions and download the `EnglishCoach-APK` artifact after all checks pass. Keep `applicationId` unchanged. Do not uninstall the existing app unless signing requires it; back up local progress before uninstalling.
+
+## Current limitations
+The conversation evaluator uses an explainable offline topic lexicon, not a generative language model. Vosk recognizes words but does not score phoneme acoustics. Android's system recognition fallback may need a speech pack or network. Room currently covers vocabulary review/events, not every progress record. Device testing and full Android build must pass in GitHub Actions before release approval.
