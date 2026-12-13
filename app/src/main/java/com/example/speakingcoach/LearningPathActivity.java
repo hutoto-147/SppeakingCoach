@@ -116,7 +116,7 @@ public class LearningPathActivity extends Activity {
                     int sessionId = ids.getInt(day);
                     JSONObject session = CourseRepository.session(this, sessionId);
                     boolean isDone = ProgressStore.courseSessionCompleted(this, sessionId);
-                    boolean dayUnlocked = ProgressStore.isCourseSessionUnlocked(this, termId, weekNo, day + 1);
+                    boolean dayUnlocked = ProgressStore.isCourseSessionUnlocked(this, term, weekNo, day + 1);
                     Button lesson = Ui.button(this, (isDone ? "✓  " : (dayUnlocked ? "○  " : "🔒  ")) + "روز " + (day + 1) + " · " + session.optString("kindFa"), isDone);
                     lesson.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
                     lesson.setTextSize(12);

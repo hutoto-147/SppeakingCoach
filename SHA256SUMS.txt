@@ -48,7 +48,7 @@ db457baa85324cdc5e1b552a16515d7a7804fe8686371863e6e98664f4f38f51  ./app/src/main
 c2eb3c9420ff74d34a127d251a89b0560513f1d81418de0192fe145c4d1fd83f  ./app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java
 ff1473f1b73790eb59b8ff88e76974526900ec3cfcb61b9e56de3b1937e216bf  ./app/src/main/java/com/example/speakingcoach/CourseRepository.java
 b364c19f561a32f8d48a3e6752bd3892983a6979fe017e2225ab2b76a7b64099  ./app/src/main/java/com/example/speakingcoach/DailyPracticeActivity.java
-1d7a4618cf475e51422a525a1a3062a8ffabfc0c2c533e8a710c20ad5efd2f04  ./app/src/main/java/com/example/speakingcoach/LearningPathActivity.java
+4965aae368e21cd784cc9c0571d760c111784a7e36f28d086a3a57416072f136  ./app/src/main/java/com/example/speakingcoach/LearningPathActivity.java
 b21a46fdbaed89ad664f49049086a3b4b54d705beea7e7ee832713f109509356  ./app/src/main/java/com/example/speakingcoach/LessonActivity.java
 779bed6d5215ed36246b0338da7c5c393fc3cccf1ad46a8262e909973863a22d  ./app/src/main/java/com/example/speakingcoach/LessonLibraryActivity.java
 65ed42da6c3da5e930910be41dd51be3755f5997e9c58ccbc4c401cf93d302b8  ./app/src/main/java/com/example/speakingcoach/LessonRepository.java
