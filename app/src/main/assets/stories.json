@@ -26,6 +26,32 @@
     "correctIndex": 1
   },
   {
+    "level": "A1",
+    "title": "The blue umbrella",
+    "reading": "It is raining. Ali has a blue umbrella. His sister has no umbrella. They walk to school together. At school, Ali puts the umbrella next to the door.",
+    "prompt": "Where does Ali put the umbrella?",
+    "options": [
+      "Next to the door",
+      "Under his bed",
+      "In the kitchen",
+      "On the bus"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "level": "A1",
+    "title": "A birthday cake",
+    "reading": "Today is Eva’s birthday. Her father makes a cake. Eva invites three friends. They eat cake and play a game. Her friends go home at six.",
+    "prompt": "How many friends does Eva invite?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Six"
+    ],
+    "correctIndex": 1
+  },
+  {
     "level": "A2",
     "title": "A missed bus",
     "reading": "Sara left home early, but she missed the bus because she stopped to help a neighbour. She called her manager and explained the problem. Her manager told her to take the next bus. Sara arrived twenty minutes late.",
@@ -48,6 +74,32 @@
       "Return a book",
       "Pay for a bus",
       "Renew his card"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "level": "A2",
+    "title": "A borrowed bicycle",
+    "reading": "Leo borrowed a bicycle from his cousin to get to the library. On the way, a tyre went flat. He walked to a repair shop, where a mechanic fixed it. He returned the bicycle that evening and thanked his cousin.",
+    "prompt": "Why did Leo stop at a repair shop?",
+    "options": [
+      "He wanted a new bicycle",
+      "He needed a map",
+      "A tyre went flat",
+      "The library was closed"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "level": "A2",
+    "title": "Changing a reservation",
+    "reading": "Nora booked a table for Friday, but her friend had to work that evening. Nora called the restaurant and asked to move the reservation to Saturday. The restaurant had a table at seven, so she accepted the new time.",
+    "prompt": "When will Nora go to the restaurant?",
+    "options": [
+      "Thursday",
+      "Friday morning",
+      "Sunday",
+      "Saturday at seven"
     ],
     "correctIndex": 3
   },
@@ -78,6 +130,32 @@
     "correctIndex": 1
   },
   {
+    "level": "B1",
+    "title": "A community garden",
+    "reading": "Residents turned an unused piece of land into a garden. At first, few people volunteered. When the organisers offered short weekend sessions, more neighbours joined. The project succeeded because people could contribute without changing their work schedules.",
+    "prompt": "What helped increase participation?",
+    "options": [
+      "Short weekend sessions",
+      "Paying every volunteer",
+      "Closing the garden",
+      "Changing work schedules"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "level": "B1",
+    "title": "Learning from feedback",
+    "reading": "After giving a presentation, Amir received feedback that his slides contained too much text. Instead of removing all details, he moved them into a handout and kept only key points on the slides. His next audience followed the argument more easily.",
+    "prompt": "How did Amir respond to the feedback?",
+    "options": [
+      "He cancelled his presentation",
+      "He simplified the slides and used a handout",
+      "He added more text",
+      "He ignored the audience"
+    ],
+    "correctIndex": 1
+  },
+  {
     "level": "B2",
     "title": "A quieter city",
     "reading": "A city introduced a trial scheme restricting private cars on one busy street. Shopkeepers initially feared losing customers, while residents welcomed the reduction in noise. After three months, pedestrian numbers had risen, but delivery firms reported difficulties. The council decided to keep the scheme while adjusting delivery hours.",
@@ -104,6 +182,32 @@
     "correctIndex": 3
   },
   {
+    "level": "B2",
+    "title": "The flexible office",
+    "reading": "A company introduced flexible working hours to reduce commuting stress. Although employees welcomed the change, teams struggled to arrange meetings. Managers established a shared two-hour window each day while leaving the remaining hours flexible. This compromise preserved autonomy without sacrificing coordination.",
+    "prompt": "What was the purpose of the shared window?",
+    "options": [
+      "To eliminate flexible work",
+      "To increase commuting",
+      "To coordinate meetings while preserving flexibility",
+      "To shorten every workday"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "level": "B2",
+    "title": "Repair or replace",
+    "reading": "A town considered replacing its old buses with new electric vehicles. An assessment showed that some buses could be repaired cheaply, while others were inefficient and unreliable. The council adopted a phased replacement plan, balancing immediate costs against long-term environmental benefits.",
+    "prompt": "Why did the council choose a phased plan?",
+    "options": [
+      "All buses were identical",
+      "Repairs were prohibited",
+      "Electric buses were unavailable",
+      "It balanced current costs and future benefits"
+    ],
+    "correctIndex": 3
+  },
+  {
     "level": "C1",
     "title": "Measuring what matters",
     "reading": "An organisation evaluated its training programme solely by counting completed modules. Completion rates increased, yet employees reported little improvement in their ability to solve unfamiliar problems. The evaluation had confused participation with competence. A revised framework combined completion data with practical tasks and delayed assessments, acknowledging that learning is best demonstrated through transfer rather than attendance alone.",
@@ -126,6 +230,32 @@
       "Transparency about uncertainty",
       "Predicting every outcome",
       "Speaking more confidently"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "level": "C1",
+    "title": "Measuring success",
+    "reading": "An education programme initially measured success through attendance alone. High attendance concealed uneven learning outcomes, prompting researchers to introduce assessments and interviews. The revised approach did not discard attendance; it contextualised it alongside evidence of progress, revealing where additional support was needed.",
+    "prompt": "What is the central argument?",
+    "options": [
+      "Attendance is useful but insufficient on its own",
+      "Attendance should never be measured",
+      "Interviews are always unreliable",
+      "High attendance guarantees learning"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "level": "C1",
+    "title": "The limits of efficiency",
+    "reading": "A hospital streamlined appointment scheduling to reduce waiting times. While average delays fell, patients with complex needs reported difficulty securing suitable slots. Administrators recognised that aggregate efficiency could obscure unequal experiences and introduced reserved appointments for cases requiring greater flexibility.",
+    "prompt": "What did administrators recognise?",
+    "options": [
+      "All patients benefited equally",
+      "Average improvements can hide unequal outcomes",
+      "Waiting times cannot be measured",
+      "Complex cases should be excluded"
     ],
     "correctIndex": 1
   }
