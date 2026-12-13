@@ -1,4 +1,4 @@
-name: Build Speaking Coach APK
+name: Build English Coach 0.8.0 APK
 
 on:
   workflow_dispatch:
@@ -9,40 +9,96 @@ permissions:
   contents: read
 
 jobs:
-  build-apk:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Download project sources
-        uses: actions/checkout@v6
+      - name: Checkout source
+        uses: actions/checkout@v4
 
-      - name: Install Java 17
-        uses: actions/setup-java@v5
+      - name: Set up Python for curriculum validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate bundled learning content
+        run: python scripts/validate_content.py
+
+      - name: Restore generated offline learning assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/src/main/assets/audio
+            app/src/main/assets/vosk-model
+          key: englishcoach-offline-assets-${{ hashFiles('scripts/build_audio.py', 'app/src/main/assets/*.json') }}-v1
+
+      - name: Generate bundled offline audio
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak lame
+          python scripts/build_audio.py
+          male_count=$(find app/src/main/assets/audio/male -type f -name '*.mp3' | wc -l)
+          female_count=$(find app/src/main/assets/audio/female -type f -name '*.mp3' | wc -l)
+          echo "Male audio clips: $male_count"
+          echo "Female audio clips: $female_count"
+          test "$male_count" -ge 1700
+          test "$female_count" -ge 1700
+          du -sh app/src/main/assets/audio
+
+      - name: Bundle Vosk offline English model
+        run: |
+          if [ ! -s app/src/main/assets/vosk-model/am/final.mdl ]; then
+            curl --fail --location --retry 3 https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip -o /tmp/vosk-model.zip
+            unzip -q /tmp/vosk-model.zip -d /tmp/vosk-model
+            mv /tmp/vosk-model/vosk-model-small-en-us-0.15 app/src/main/assets/vosk-model
+            echo vosk-small-en-us-0.15 > app/src/main/assets/vosk-model/uuid
+          fi
+          test -s app/src/main/assets/vosk-model/am/final.mdl
+          test -s app/src/main/assets/vosk-model/conf/model.conf
+          echo "Vosk model files: $(find app/src/main/assets/vosk-model -type f | wc -l)"
+          du -sh app/src/main/assets/vosk-model
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      - name: Test conversation rubric
+        run: |
+          mkdir -p /tmp/coach-tests
+          javac -d /tmp/coach-tests app/src/main/java/com/example/speakingcoach/OfflineResponseEvaluator.java app/src/main/java/com/example/speakingcoach/ConversationRubric.java app/src/main/java/com/example/speakingcoach/TopicLexicon.java tests/TestRubric.java app/src/main/java/com/example/speakingcoach/WordMatch.java tests/TestWordMatch.java
+          java -cp /tmp/coach-tests com.example.speakingcoach.TestRubric
+          java -cp /tmp/coach-tests com.example.speakingcoach.TestWordMatch
+
       - name: Prepare Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
 
       - name: Install Android 15 SDK and build tools
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
-      # Previous ZIP did not include the Gradle Wrapper JAR/scripts.
-      # Install the known-compatible Gradle directly instead.
       - name: Install Gradle 8.9
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Restore stable debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: englishcoach-debug-keystore-${{ github.repository }}-v1
 
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
 
-      - name: Save installable APK
+      - name: Verify APK output
+        run: test -s app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: SpeakingCoach-APK
+          name: EnglishCoach-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
