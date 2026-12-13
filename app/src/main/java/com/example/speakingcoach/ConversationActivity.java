@@ -107,6 +107,8 @@ public class ConversationActivity extends Activity {
 
         Ui.section(page, "Your answer", "با چند جمله کامل پاسخ بده؛ می‌توانی تایپ کنی یا از میکروفون استفاده کنی.");
         answer = new EditText(this);
+        answer.setTextColor(Ui.resolveTextColor(this, Ui.INK));
+        answer.setHintTextColor(Ui.resolveTextColor(this, Ui.MUTED));
         answer.setTextSize(16 * ProgressStore.fontScale(this));
         answer.setMinLines(4); answer.setMaxLines(8);
         answer.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
@@ -140,14 +142,17 @@ public class ConversationActivity extends Activity {
         int total = 0;
         StringBuilder report = new StringBuilder();
         StringBuilder transcript = new StringBuilder();
+        int finalTurn = turn;
         for (int i = 0; i < 5; i++) {
-            OfflineResponseEvaluator.Result r = OfflineResponseEvaluator.evaluate(responses[i], i == 0 ? SCENARIO_PROMPTS[scenario] : "Explain your reason and give an example.", "");
+            turn = i;
+            OfflineResponseEvaluator.Result r = OfflineResponseEvaluator.evaluate(responses[i], currentPrompt(), "");
             total += r.score;
             transcript.append("Q").append(i + 1).append(": ").append(responses[i]).append("\n");
             report.append("مرحله ").append(i + 1).append(": ").append(r.score).append("/100 · ").append(r.wordCount).append(" واژه\n");
             for (String feedback : r.feedback) report.append("• ").append(feedback).append("\n");
             report.append("\n");
         }
+        turn = finalTurn;
         int average = Math.round(total / 5f);
         ProgressStore.saveConversationResult(this, average, transcript.toString());
         LinearLayout result = Ui.page(this);

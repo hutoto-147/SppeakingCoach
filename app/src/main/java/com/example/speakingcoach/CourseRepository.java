@@ -14,6 +14,7 @@ final class CourseRepository {
     private static JSONArray sessions;
     private static JSONArray weeks;
     private static JSONArray terms;
+    private static final java.util.Map<Integer, JSONObject> sessionIndex = new java.util.HashMap<>();
     private CourseRepository() { }
 
     private static synchronized void load(Context context) throws IOException, JSONException {
@@ -27,6 +28,7 @@ final class CourseRepository {
             sessions = data.getJSONArray("sessions");
             weeks = data.getJSONArray("weeks");
             terms = data.getJSONArray("terms");
+            for (int i=0; i<sessions.length(); i++) { JSONObject item=sessions.getJSONObject(i); sessionIndex.put(item.getInt("id"),item); }
         }
     }
 
@@ -36,11 +38,7 @@ final class CourseRepository {
 
     static JSONObject session(Context context, int id) throws IOException, JSONException {
         load(context);
-        for (int i = 0; i < sessions.length(); i++) {
-            JSONObject item = sessions.getJSONObject(i);
-            if (item.optInt("id") == id) return item;
-        }
-        return null;
+        return sessionIndex.get(id);
     }
 
     static JSONObject week(Context context, int term, int week) throws IOException, JSONException {

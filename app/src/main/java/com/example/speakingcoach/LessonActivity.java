@@ -96,6 +96,8 @@ public class LessonActivity extends Activity {
             Ui.add(practice, questionTip);
             Ui.gap(practice, 13);
             answer = new EditText(this);
+            answer.setTextColor(Ui.resolveTextColor(this, Ui.INK));
+            answer.setHintTextColor(Ui.resolveTextColor(this, Ui.MUTED));
             answer.setTextSize(16);
             answer.setMinLines(3);
             answer.setMaxLines(7);

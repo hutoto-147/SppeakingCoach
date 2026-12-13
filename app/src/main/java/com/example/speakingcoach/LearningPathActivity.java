@@ -9,10 +9,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class LearningPathActivity extends Activity {
-    private final boolean[] expanded = new boolean[]{true, false, false, false, false, false};
+    private final boolean[] expanded = new boolean[10];
     private boolean firstResume = true;
 
-    @Override protected void onCreate(Bundle state) { super.onCreate(state); render(); }
+    @Override protected void onCreate(Bundle state) { super.onCreate(state); expanded[ProgressStore.startIndex(this)] = true; render(); }
     @Override protected void onResume() {
         super.onResume();
         if (firstResume) firstResume = false;
@@ -26,13 +26,13 @@ public class LearningPathActivity extends Activity {
         hero.setBackground(Ui.gradient(this, 0xFF1B355D, 0xFF376AA2, 22));
         Ui.add(hero, Ui.text(this, "YOUR LEARNING JOURNEY", 11, 0xFFBFD7FF, true));
         Ui.gap(hero, 7);
-        Ui.add(hero, Ui.text(this, "B1  →  C1", 27, Ui.WHITE, true));
+        Ui.add(hero, Ui.text(this, "A1  →  C1", 27, Ui.WHITE, true));
         Ui.gap(hero, 5);
-        Ui.add(hero, Ui.text(this, "۹ ماه تا B2 + ۹ ماه تا C1 · ۶ ترم · ۷۲ هفته · ۴۳۲ جلسه", 12, 0xFFE3EDFF, false));
+        Ui.add(hero, Ui.text(this, "۳۰ ماه · ۱۰ ترم · ۱۲۰ هفته · ۷۲۰ جلسه", 12, 0xFFE3EDFF, false));
         Ui.gap(hero, 12);
-        Ui.add(hero, Ui.progress(this, 432, completed, Ui.GREEN));
+        Ui.add(hero, Ui.progress(this, 720, completed, Ui.GREEN));
         Ui.gap(hero, 5);
-        Ui.add(hero, Ui.text(this, completed + " / 432 sessions completed", 12, 0xFFE3EDFF, false));
+        Ui.add(hero, Ui.text(this, completed + " / 720 sessions completed", 12, 0xFFE3EDFF, false));
         Ui.add(page, hero);
         Ui.gap(page, 15);
 
@@ -57,7 +57,7 @@ public class LearningPathActivity extends Activity {
                 LinearLayout termCard = Ui.outlinedCard(this);
                 LinearLayout header = Ui.row(this);
                 LinearLayout badge = Ui.card(this, unlocked ? 0xFFE9F0FF : 0xFFF0F2F6);
-                Ui.add(badge, Ui.text(this, "T" + termId, 17, unlocked ? Ui.BLUE : Ui.MUTED, true));
+                Ui.add(badge, Ui.text(this, "T" + (i + 1), 17, unlocked ? Ui.BLUE : Ui.MUTED, true));
                 header.addView(badge, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 46)));
                 Ui.horizontalGap(header, 10);
                 LinearLayout info = Ui.column(this);

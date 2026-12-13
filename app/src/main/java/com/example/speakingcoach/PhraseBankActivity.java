@@ -25,6 +25,8 @@ public class PhraseBankActivity extends Activity {
         Ui.add(page, Ui.text(this, "عبارت‌ها، معنی فارسی و مثال‌ها؛ برای شنیدن تلفظ روی هر کارت بزن.", 13, Ui.MUTED, false));
         Ui.gap(page, 13);
         EditText search = new EditText(this);
+        search.setTextColor(Ui.resolveTextColor(this, Ui.INK));
+        search.setHintTextColor(Ui.resolveTextColor(this, Ui.MUTED));
         search.setSingleLine(true);
         search.setTextDirection(android.view.View.TEXT_DIRECTION_LTR);
         search.setTextSize(16);

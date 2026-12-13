@@ -44,9 +44,9 @@ public class DailyPracticeActivity extends Activity {
         Ui.add(hero, Ui.text(this, "برنامه بر اساس مرحله بعدی مسیر آموزشی ساخته می‌شود؛ هر فعالیت هدف و زمان مشخص دارد.", 12, 0xFFE3EDFF, false));
         Ui.gap(hero, 12);
         int completed = ProgressStore.completedCourseSessions(this);
-        Ui.add(hero, Ui.progress(this, 432, completed, Ui.GREEN));
+        Ui.add(hero, Ui.progress(this, 720, completed, Ui.GREEN));
         Ui.gap(hero, 5);
-        Ui.add(hero, Ui.text(this, completed + " از ۴۳۲ جلسه تکمیل شده", 12, 0xFFE3EDFF, false));
+        Ui.add(hero, Ui.text(this, completed + " از ۷۲۰ جلسه تکمیل شده", 12, 0xFFE3EDFF, false));
         Ui.add(page, hero);
         Ui.gap(page, 13);
 
@@ -183,7 +183,8 @@ public class DailyPracticeActivity extends Activity {
     }
 
     private void findNextAction() {
-        for (int term = 1; term <= 6; term++) {
+        for (int i = ProgressStore.startIndex(this); i < ProgressStore.TERM_ORDER.length; i++) {
+            int term = ProgressStore.TERM_ORDER[i];
             if (!ProgressStore.isTermUnlocked(this, term)) return;
             for (int week = 1; week <= 12; week++) {
                 if (ProgressStore.completedSessionsInWeek(this, term, week) < 6) {

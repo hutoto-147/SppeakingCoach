@@ -14,8 +14,13 @@ public class MainActivity extends Activity {
     private void render() {
         LinearLayout page = Ui.page(this);
         LinearLayout top = Ui.row(this);
+        android.widget.ImageView logo = new android.widget.ImageView(this);
+        logo.setImageResource(R.drawable.english_coach_icon);
+        logo.setContentDescription("English Coach");
+        top.addView(logo, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        Ui.horizontalGap(top, 10);
         LinearLayout brand = Ui.column(this);
-        Ui.add(brand, Ui.text(this, "SPEAKING COACH", 11, Ui.BLUE, true));
+        Ui.add(brand, Ui.text(this, "ENGLISH COACH", 11, Ui.BLUE, true));
         Ui.add(brand, Ui.title(this, "Your English Journey", 22));
         top.addView(brand, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         Button settings = Ui.button(this, "⚙", false);
@@ -36,8 +41,8 @@ public class MainActivity extends Activity {
                 ? "سطح فعلی تخمینی: " + level + "  ·  هدف بعدی: " + nextLevel(level)
                 : "قبل از شروع مسیر، سطح زبانت را با یک آزمون اولیه مشخص می‌کنیم.", 13, 0xFFE5EEFC, false));
         Ui.gap(hero, 14);
-        Button heroButton = Ui.button(this, ProgressStore.hasPlacement(this) ? "مشاهده مسیر یادگیری  ←" : "شروع تعیین سطح  ←", true);
-        heroButton.setOnClickListener(v -> startActivity(new Intent(this, ProgressStore.hasPlacement(this) ? LearningPathActivity.class : AssessmentCenterActivity.class)));
+        Button heroButton = Ui.button(this, ProgressStore.hasPlacement(this) ? "ادامه برنامه روزانه  ←" : "شروع تعیین سطح  ←", true);
+        heroButton.setOnClickListener(v -> startActivity(new Intent(this, ProgressStore.hasPlacement(this) ? DailyPracticeActivity.class : AssessmentCenterActivity.class)));
         Ui.add(hero, heroButton);
         Ui.add(page, hero);
         Ui.gap(page, 14);
@@ -71,7 +76,7 @@ public class MainActivity extends Activity {
         Ui.addWrap(dailyTop, Ui.chip(this, "۱۵ دقیقه", 0xFFE8F5EE, Ui.GREEN));
         Ui.add(daily, dailyTop);
         Ui.gap(daily, 5);
-        Ui.add(daily, Ui.text(this, "۴۳۲ جلسه واقعی B1 تا C1، با تمرین روزانه، آزمون پایان جلسه و مرور هفتگی.", 12, Ui.MUTED, false));
+        Ui.add(daily, Ui.text(this, "۷۲۰ جلسه A1 تا C1، با تمرین روزانه، آزمون پایان جلسه و مرور هفتگی.", 12, Ui.MUTED, false));
         Ui.gap(daily, 10);
         Button dailyButton = Ui.button(this, "مشاهده برنامه روزانه", true);
         dailyButton.setOnClickListener(v -> startActivity(new Intent(this, DailyPracticeActivity.class)));
@@ -80,7 +85,7 @@ public class MainActivity extends Activity {
         Ui.gap(page, 18);
 
         Ui.section(page, "Learning & assessment", "مسیر، تعیین سطح و ارزیابی پیشرفت.");
-        addNavigationCard(page, "🧭  Learning Path", "شش ترم، ۷۲ هفته، ۴۳۲ جلسه و آزمون‌های مرحله‌ای", LearningPathActivity.class);
+        addNavigationCard(page, "🧭  Learning Path", "ده ترم، ۱۲۰ هفته، ۷۲۰ جلسه و آزمون‌های مرحله‌ای", LearningPathActivity.class);
         addNavigationCard(page, "📝  Assessment Center", "تعیین سطح یکپارچه و آزمون مستقل مهارت‌ها", AssessmentCenterActivity.class);
         addNavigationCard(page, "📈  Progress Report", "گزارش نمرات، استمرار و میزان پیشرفت مهارت‌ها", ProgressActivity.class);
         addNavigationCard(page, "🔁  Mistake Review", "مرور فاصله‌دار اشتباهات موعددار · " + ProgressStore.dueMistakeCount(this) + " سؤال آماده", MistakeReviewActivity.class);

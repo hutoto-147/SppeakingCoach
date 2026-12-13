@@ -28,9 +28,9 @@ public class ProgressActivity extends Activity {
         Ui.add(overview, Ui.text(this, ProgressStore.hasPlacement(this) ? ProgressStore.currentLevel(this) : "Not assessed", 29, Ui.WHITE, true));
         Ui.add(overview, Ui.text(this, "سطح فعلی براساس مسیر و ارزیابی‌ها", 12, 0xFFE3EDFF, false));
         Ui.gap(overview, 12);
-        Ui.add(overview, Ui.progress(this, 432, ProgressStore.completedCourseSessions(this), Ui.GREEN));
+        Ui.add(overview, Ui.progress(this, 720, ProgressStore.completedCourseSessions(this), Ui.GREEN));
         Ui.gap(overview, 5);
-        Ui.add(overview, Ui.text(this, ProgressStore.completedCourseSessions(this) + " از ۴۳۲ جلسه · " + Math.round(ProgressStore.completedCourseSessions(this) * 100f / 432f) + "%", 12, 0xFFE3EDFF, false));
+        Ui.add(overview, Ui.text(this, ProgressStore.completedCourseSessions(this) + " از ۷۲۰ جلسه · " + Math.round(ProgressStore.completedCourseSessions(this) * 100f / 720f) + "%", 12, 0xFFE3EDFF, false));
         Ui.add(page, overview); Ui.gap(page, 12);
 
         LinearLayout stats = Ui.row(this);
@@ -67,12 +67,12 @@ public class ProgressActivity extends Activity {
         }
         Ui.gap(page, 14);
 
-        Ui.section(page, "Term progress", "شش ترم از B1 تا C1؛ هر ترم ۷۲ جلسه دارد و با آزمون جامع ارزیابی می‌شود.");
-        for (int term = 1; term <= 6; term++) {
+        Ui.section(page, "Term progress", "ده ترم از A1 تا C1؛ هر ترم ۷۲ جلسه دارد و با آزمون جامع ارزیابی می‌شود.");
+        for (int term : ProgressStore.TERM_ORDER) {
             int done = ProgressStore.completedSessionsInTerm(this, term);
             int score = ProgressStore.termAssessmentScore(this, term);
             LinearLayout card = Ui.outlinedCard(this);
-            Ui.add(card, Ui.text(this, "Term " + term + " · " + new String[]{"Foundation","Development","Advancement","Expansion","Mastery","C1 Capstone"}[term-1], 15, Ui.INK, true));
+            Ui.add(card, Ui.text(this, "Term " + term + " · " + new String[]{"Foundation","Development","Advancement","Expansion","Mastery","C1 Capstone","A1 Essentials","A1 Everyday","A2 Practical","A2 Independence"}[term-1], 15, Ui.INK, true));
             if (term == 3) Ui.add(card, Ui.text(this, "نقطه عطف: احراز سطح B2", 11, Ui.GREEN, true));
             if (term == 6) Ui.add(card, Ui.text(this, "هدف نهایی: احراز سطح C1", 11, Ui.GREEN, true));
             Ui.gap(card, 5);
@@ -83,7 +83,7 @@ public class ProgressActivity extends Activity {
         }
         Ui.gap(page, 12);
         Ui.section(page, "Assessment history", "نمره‌های هفتگی، ماهانه و جامع ترمی.");
-        for (int term = 1; term <= 6; term++) {
+        for (int term : ProgressStore.TERM_ORDER) {
             LinearLayout history = Ui.outlinedCard(this);
             Ui.add(history, Ui.text(this, "Term " + term, 15, Ui.INK, true));
             Ui.gap(history, 6);

@@ -12,6 +12,24 @@ import java.nio.charset.StandardCharsets;
 final class AssessmentRepository {
     private static JSONArray questions;
     private AssessmentRepository() { }
+    static JSONArray sample(Context c, String skill) throws IOException, JSONException {
+        JSONArray all = questions(c), result = new JSONArray();
+        android.content.SharedPreferences history = c.getSharedPreferences("placement_rotation", Context.MODE_PRIVATE);
+        for (String level : AssessmentEngine.LEVELS) for (String band : AssessmentEngine.SKILLS) {
+            if (skill != null && !skill.equals(band)) continue;
+            java.util.ArrayList<JSONObject> pool = new java.util.ArrayList<>();
+            for (int i=0; i<all.length(); i++) {
+                JSONObject q=all.getJSONObject(i);
+                if (level.equals(q.optString("level")) && band.equals(q.optString("skill"))) pool.add(q);
+            }
+            java.util.Collections.shuffle(pool);
+            java.util.Collections.sort(pool, (a,b) -> Long.compare(history.getLong(a.optString("id"),0),history.getLong(b.optString("id"),0)));
+            android.content.SharedPreferences.Editor e=history.edit();
+            for (int i=0; i<Math.min(3,pool.size()); i++) { JSONObject q=pool.get(i); result.put(q); e.putLong(q.optString("id"),System.currentTimeMillis()); }
+            e.apply();
+        }
+        return result;
+    }
 
     static synchronized JSONArray questions(Context context) throws IOException, JSONException {
         if (questions != null) return questions;

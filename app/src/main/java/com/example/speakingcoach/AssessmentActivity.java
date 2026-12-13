@@ -15,6 +15,7 @@ public class AssessmentActivity extends Activity {
     private JSONArray questions;
     private int[] answers;
     private int index = 0;
+    private JSONObject finishedResult;
     private String mode = "placement";
     private SpeechHelper speech;
     private LinearLayout page;
@@ -28,8 +29,7 @@ public class AssessmentActivity extends Activity {
         if (mode == null || "level".equals(mode)) mode = "placement";
         speech = new SpeechHelper(this);
         try {
-            questions = AssessmentRepository.questions(this);
-            if ("skill".equals(mode)) questions = filterBySkill(questions, getIntent().getStringExtra("skill"));
+            questions = state != null && state.getString("questions") != null ? new JSONArray(state.getString("questions")) : AssessmentRepository.sample(this, "skill".equals(mode) ? getIntent().getStringExtra("skill") : null);
             if (questions.length() == 0) throw new IllegalStateException("برای این مهارت سؤال آماده نیست.");
             answers = new int[questions.length()];
             java.util.Arrays.fill(answers, -1);
@@ -38,7 +38,9 @@ public class AssessmentActivity extends Activity {
                 int[] saved = state.getIntArray("answers");
                 if (saved != null && saved.length == answers.length) answers = saved;
             }
-            renderQuestion();
+            if (state != null && state.getString("finishedResult") != null) {
+                finishedResult = new JSONObject(state.getString("finishedResult")); renderResult(finishedResult);
+            } else renderQuestion();
         } catch (Exception e) {
             page = Ui.page(this);
             Ui.add(page, Ui.text(this, "آزمون بارگذاری نشد: " + e.getMessage(), 15, Ui.INK, false));
@@ -48,6 +50,8 @@ public class AssessmentActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putInt("index", index);
+        if (finishedResult != null) out.putString("finishedResult", finishedResult.toString());
+        if (questions != null) out.putString("questions", questions.toString());
         out.putIntArray("answers", answers);
         super.onSaveInstanceState(out);
     }
@@ -161,6 +165,7 @@ public class AssessmentActivity extends Activity {
             else {
                 ProgressStore.recordActivity(this);
             }
+            finishedResult = result;
             renderResult(result);
         } catch (Exception e) {
             Toast.makeText(this, "محاسبه نتیجه با خطا روبه‌رو شد.", Toast.LENGTH_LONG).show();

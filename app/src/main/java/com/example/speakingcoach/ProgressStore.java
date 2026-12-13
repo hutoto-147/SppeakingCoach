@@ -43,12 +43,13 @@ final class ProgressStore {
     }
     static String placementLevel(Context c) { return prefs(c).getString("placement_level", "Not assessed"); }
     static String currentLevel(Context c) {
-        if (termPassed(c, 6)) return "C1";
-        if (termPassed(c, 5)) return "C1";
-        if (termPassed(c, 4)) return "B2+";
-        if (termPassed(c, 3)) return "B2";
-        if (termPassed(c, 2)) return "B1+";
-        return placementLevel(c);
+        String[] levels = {"Below A1", "A1", "A2", "B1", "B1+", "B2", "B2+", "C1"};
+        String placed = placementLevel(c);
+        int rank = java.util.Arrays.asList(levels).indexOf(placed);
+        int[] ids = {7,8,9,10,1,2,3,4,5,6};
+        int[] ranks = {1,1,2,2,3,4,5,6,7,7};
+        for (int i=0; i<ids.length; i++) if (termPassed(c,ids[i])) rank=Math.max(rank,ranks[i]);
+        return rank < 0 ? placed : levels[rank];
     }
     static int placementScore(Context c) { return prefs(c).getInt("placement_score", 0); }
     static String placementReport(Context c) { return prefs(c).getString("placement_report", ""); }
@@ -74,7 +75,7 @@ final class ProgressStore {
         p.edit().putInt("streak_days", nextStreak).putString("last_activity_date", today).apply();
     }
 
-    // Course sessions: 6 terms x 12 weeks x 6 study days = 432 sessions.
+    // Course sessions: 10 terms x 12 weeks x 6 study days = 720 sessions.
     private static String sessionKey(int id) { return "course_session_done_" + id; }
     private static String sessionScoreKey(int id) { return "course_session_score_" + id; }
     static boolean courseSessionCompleted(Context c, int id) { return prefs(c).getBoolean(sessionKey(id), false); }
@@ -87,7 +88,7 @@ final class ProgressStore {
     }
     static int completedCourseSessions(Context c) {
         int count = 0;
-        for (int i = 1; i <= 432; i++) if (courseSessionCompleted(c, i)) count++;
+        for (int i = 1; i <= 720; i++) if (courseSessionCompleted(c, i)) count++;
         return count;
     }
     static int completedSessionsInWeek(Context c, int term, int week) {
@@ -103,7 +104,8 @@ final class ProgressStore {
         return count;
     }
     static int nextIncompleteSession(Context c) {
-        for (int term = 1; term <= 6; term++) {
+        for (int i = startIndex(c); i < TERM_ORDER.length; i++) {
+            int term = TERM_ORDER[i];
             if (!isTermUnlocked(c, term)) return -1;
             int start = (term - 1) * 72 + 1;
             for (int id = start; id < start + 72; id++) if (!courseSessionCompleted(c, id)) return id;
@@ -177,9 +179,20 @@ final class ProgressStore {
         for (int m = 1; m <= 3; m++) if (!monthPassed(c, term, m)) return false;
         return true;
     }
+    static final int[] TERM_ORDER = {7,8,9,10,1,2,3,4,5,6};
+    static int startIndex(Context c) {
+        String level = placementLevel(c);
+        if ("C1".equals(level)) return 8;
+        if (level.startsWith("B2")) return 6;
+        if (level.startsWith("B1")) return 4;
+        if ("A2".equals(level)) return 2;
+        return 0;
+    }
     static boolean isTermUnlocked(Context c, int term) {
-        if (term <= 1) return true;
-        return termPassed(c, term - 1);
+        if (!hasPlacement(c)) return false;
+        for (int i=0; i<TERM_ORDER.length; i++) if (TERM_ORDER[i]==term)
+            return i <= startIndex(c) || termPassed(c, TERM_ORDER[i-1]);
+        return false;
     }
 
     // User responses to speaking/writing prompts are kept locally.
