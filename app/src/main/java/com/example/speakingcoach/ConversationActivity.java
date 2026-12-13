@@ -40,13 +40,14 @@ public class ConversationActivity extends Activity {
             String[] saved = state.getStringArray("responses");
             if (saved != null && saved.length == 5) responses = saved;
         }
-        if (scenario < 0) renderScenarioPicker(); else renderTurn();
+        if (scenario < 0) renderScenarioPicker(); else { renderTurn(); if (state != null && state.containsKey("draft")) answer.setText(state.getString("draft")); }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putInt("scenario", scenario);
         out.putInt("turn", turn);
         out.putStringArray("responses", responses);
+        if (answer != null) out.putString("draft", answer.getText().toString());
         super.onSaveInstanceState(out);
     }
 
@@ -81,8 +82,8 @@ public class ConversationActivity extends Activity {
                 return "What is one possible challenge or disadvantage?";
             return "What is the main reason behind your view?";
         }
-        if (turn == 3) return "What would you do if your first plan did not work?";
-        return "To summarise, what is your main point and one practical next step?";
+        if (turn == 3) return new String[]{"What would you change about your daily routine?", "How would you practise this skill next week?", "What would you do differently on your next trip?", "How would you resolve a disagreement in your team?", "How would you reduce the disadvantages of this technology?"}[scenario];
+        return new String[]{"Summarise your ideal weekday and one practical next step.", "Summarise what you learned and your next learning goal.", "Summarise the lesson from your trip and give one travel tip.", "Summarise your advice for effective teamwork.", "Summarise how this technology helps you and one responsible habit."}[scenario];
     }
 
     private void renderTurn() {

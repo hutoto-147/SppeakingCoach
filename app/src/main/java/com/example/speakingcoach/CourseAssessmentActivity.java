@@ -140,6 +140,7 @@ public class CourseAssessmentActivity extends Activity {
                 if (answers[i] != q.optInt("correctIndex", -1)) ProgressStore.recordMistake(this, q, q.optInt("sourceSession", 0), q.optInt("questionIndex", i));
             }
             if(!vocabularyOnly) ProgressStore.saveCourseAssessment(this, type, term, period, finalPercent, correct, questions.length());
+            else LearningHistory.record(this, "vocabulary_exam", "Term " + term + " / " + type + " / " + period, finalPercent);
             finished = true;
             renderResult();
         } catch (Exception e) {

@@ -38,6 +38,7 @@ final class ProgressStore {
         prefs(c).edit().putBoolean("placement_done", true).putString("placement_level", level)
                 .putInt("placement_score", score).putString("placement_report", report)
                 .putLong("placement_time", System.currentTimeMillis()).apply();
+        LearningHistory.record(c, "placement", level, score);
         if (firstPlacement) addXp(c, 25);
         recordActivity(c);
     }
@@ -59,7 +60,12 @@ final class ProgressStore {
     static void addXp(Context c, int amount) {
         prefs(c).edit().putInt("xp_total", Math.max(0, xp(c) + Math.max(0, amount))).apply();
     }
-    static int streak(Context c) { return prefs(c).getInt("streak_days", 0); }
+    static int streak(Context c) {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        Calendar yesterday = Calendar.getInstance(); yesterday.add(Calendar.DAY_OF_YEAR, -1);
+        String last = prefs(c).getString("last_activity_date", "");
+        return last.equals(f.format(new Date())) || last.equals(f.format(yesterday.getTime())) ? prefs(c).getInt("streak_days", 0) : 0;
+    }
     static void setStreak(Context c, int value) { prefs(c).edit().putInt("streak_days", Math.max(0, value)).apply(); }
 
     static void recordActivity(Context c) {
@@ -83,6 +89,7 @@ final class ProgressStore {
     static void completeCourseSession(Context c, int id, int score) {
         boolean wasDone = courseSessionCompleted(c, id);
         prefs(c).edit().putBoolean(sessionKey(id), true).putInt(sessionScoreKey(id), score).apply();
+        LearningHistory.record(c, "lesson", String.valueOf(id), score);
         if (!wasDone) addXp(c, 10);
         recordActivity(c);
     }
@@ -138,6 +145,7 @@ final class ProgressStore {
                 .putInt(key + "_correct", correct)
                 .putInt(key + "_total", total)
                 .putLong(key + "_time", System.currentTimeMillis()).apply();
+        LearningHistory.record(c, type + "_exam", "Term " + term + " / " + period, percent);
         if (percent >= 70 && old < 70) addXp(c, reward);
         recordActivity(c);
     }
@@ -210,6 +218,7 @@ final class ProgressStore {
                 .putInt("conversation_last_score", score)
                 .putString("conversation_last_transcript", transcript == null ? "" : transcript)
                 .putLong("conversation_last_time", System.currentTimeMillis()).apply();
+        LearningHistory.record(c, "conversation", "Speaking", score);
         addXp(c, 5);
         recordActivity(c);
     }

@@ -106,6 +106,20 @@ public class ProgressActivity extends Activity {
         Ui.add(page, Ui.text(this, "تعداد مکالمه‌ها: " + ProgressStore.conversationCount(this) + " · آخرین بازخورد: " + (last < 0 ? "—" : last + "/100"), 13, Ui.INK, true));
         Ui.gap(page, 5);
         Ui.add(page, Ui.text(this, "امتیاز مکالمه براساس متن پاسخ‌ها محاسبه می‌شود و نمره تلفظ یا ارزیابی رسمی CEFR نیست.", 11, Ui.MUTED, false));
+        Ui.gap(page, 16);
+        Ui.section(page, "Recent activity", "تاریخچه تلاش‌ها از نسخه جدید؛ نمره‌های قدیمی در گزارش بالا حفظ شده‌اند.");
+        LinearLayout events = Ui.column(this); Ui.add(page, events);
+        Ui.add(events, Ui.text(this, "Loading…", 12, Ui.MUTED, false));
+        LearningHistory.load(this, rows -> {
+            if (isFinishing() || isDestroyed()) return;
+            events.removeAllViews();
+            if (rows == null || rows.isEmpty()) Ui.add(events, Ui.text(this, rows == null ? "History unavailable" : "No recent attempts yet", 13, Ui.MUTED, false));
+            else for (LearningEventEntity event : rows) {
+                String score = "vocabulary_review".equals(event.eventType) ? (event.score == 1 ? "Remembered" : "Review again") : event.score + "/100";
+                Ui.add(events, Ui.text(this, event.eventType + " · " + event.itemKey + " · " + score, 13, Ui.INK, true));
+                Ui.add(events, Ui.text(this, android.text.format.DateFormat.getDateFormat(this).format(new java.util.Date(event.createdAt)), 11, Ui.MUTED, false)); Ui.gap(events, 8);
+            }
+        });
         Ui.addBottomBack(this, page, "بازگشت");
     }
 

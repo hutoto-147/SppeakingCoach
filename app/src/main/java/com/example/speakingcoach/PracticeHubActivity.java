@@ -22,6 +22,7 @@ public class PracticeHubActivity extends Activity {
         addCard(page, "🎙  Speaking studio", "مکالمه پنج‌مرحله‌ای با بازخورد موضوعی", ConversationActivity.class, true);
         addCard(page, "🎧  Offline microphone", "تشخیص گفتار روی گوشی یا تشخیص گفتار سیستم", OfflineSpeechActivity.class, false);
         addCard(page, "🗣  Pronunciation lab", "فونم‌ها، تکیه واژه و مقایسه متن شنیده‌شده", PronunciationActivity.class, false);
+        addCard(page, "Sound contrasts", "تمرین تفاوت آواهای نزدیک انگلیسی", SoundContrastActivity.class, false);
         addCard(page, "📖  Reading & shadowing", "داستان سطح‌بندی‌شده، شنیدن و تکرار", StoryActivity.class, false);
         Ui.gap(page, 10);
         Ui.section(page, "Skill assessments", "آزمون‌های مستقل برای شناخت نقاط قوت و ضعف.");

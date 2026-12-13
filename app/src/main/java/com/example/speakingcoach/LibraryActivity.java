@@ -29,6 +29,7 @@ public class LibraryActivity extends Activity {
         Ui.add(page, row2);
         Ui.gap(page, 10);
         Ui.section(page, "Useful language", "عبارت‌های آماده و کاربردی در موقعیت‌های واقعی.");
+        addCard(page, "Visual English", "تمرین تصویری حروف اضافه و موقعیت اشیا", VisualEnglishActivity.class);
         addCard(page, "Phrase bank", "عبارت‌های کاربردی، ساختارها و نمونه‌های پیشرفته", PhraseBankActivity.class);
         addCard(page, "Offline audio", "نمونه‌های شنیداری با صدای انتخاب‌شده زنانه یا مردانه", AudioLibraryActivity.class);
     }

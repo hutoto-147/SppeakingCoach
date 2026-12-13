@@ -49,6 +49,11 @@ final class ConversationRubric {
         }
         notes.addAll(base.feedback);
         int score = Math.min(concepts == 0 ? 55 : 100, Math.round(base.score * 0.48f) + content);
+        if (lower.trim().isEmpty() || lower.trim().equals(p.trim())) score = 0;
+        else if (!lower.matches("(?s).*\\b(i|we|you|he|she|they|it|my|our|there|people|this|that)\\b.*")) {
+            notes.add("فاعل یا ساختار جمله روشن نیست؛ فهرست واژه‌ها به‌تنهایی پاسخ کامل نیست.");
+            score = Math.min(score, 65);
+        }
         return new OfflineResponseEvaluator.Result(Math.max(0, score), base.wordCount, notes);
     }
 }

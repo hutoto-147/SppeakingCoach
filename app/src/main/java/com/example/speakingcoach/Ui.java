@@ -242,8 +242,8 @@ final class Ui {
         b.setAllCaps(false);
         b.setTextSize(14 * ProgressStore.fontScale(c));
         b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        b.setTextColor(primary ? WHITE : resolveTextColor(c, NAVY));
-        b.setBackgroundTintList(ColorStateList.valueOf(resolveSurface(c, primary ? accentColor(c) : PALE)));
+        b.setTextColor(primary ? (dark(c) ? 0xFF10213A : WHITE) : resolveTextColor(c, NAVY));
+        b.setBackgroundTintList(ColorStateList.valueOf(primary ? accentColor(c) : resolveSurface(c, PALE)));
         b.setCornerRadius(dp(c, 14));
         b.setInsetTop(0); b.setInsetBottom(0);
         b.setStrokeWidth(primary ? 0 : dp(c, 1));

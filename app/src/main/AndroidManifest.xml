@@ -17,6 +17,8 @@
         android:roundIcon="@drawable/english_coach_icon"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".VisualEnglishActivity" android:exported="false" />
+        <activity android:name=".SoundContrastActivity" android:exported="false" />
         <activity android:name=".StoryActivity" android:exported="false" />
         <activity android:name=".PracticeHubActivity" android:exported="false" />
         <activity android:name=".LibraryActivity" android:exported="false" />
