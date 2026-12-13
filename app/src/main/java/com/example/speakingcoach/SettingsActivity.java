@@ -16,10 +16,6 @@ public class SettingsActivity extends Activity {
 
     private void render() {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 15);
         Ui.add(page, Ui.title(this, "Settings", 27));
         Ui.add(page, Ui.text(this, "تنظیمات کلی تجربه یادگیری؛ تغییرات بلافاصله در کل برنامه اعمال می‌شوند.", 13, Ui.MUTED, false));
         Ui.gap(page, 18);
@@ -71,6 +67,16 @@ public class SettingsActivity extends Activity {
         addChoice(speed2, "تند 1.30×", "fast", ProgressStore.speechSpeed(this), "speed", 1f);
         Ui.add(page, speed2);
         Ui.gap(page, 8);
+        Ui.section(page, "Voice · نوع صدای انگلیسی", "صدای زنانه یا مردانه را فقط از میان صداهای نصب‌شده در موتور گفتار گوشی انتخاب می‌کنی.");
+        LinearLayout voiceRow = Ui.row(this);
+        addChoice(voiceRow, "پیش‌فرض", "system", ProgressStore.voiceGender(this), "voice", 1f);
+        Ui.horizontalGap(voiceRow, 6);
+        addChoice(voiceRow, "زنانه", "female", ProgressStore.voiceGender(this), "voice", 1f);
+        Ui.horizontalGap(voiceRow, 6);
+        addChoice(voiceRow, "مردانه", "male", ProgressStore.voiceGender(this), "voice", 1f);
+        Ui.add(page, voiceRow);
+        Ui.gap(page, 8);
+
         Button preview = Ui.button(this, "▶  شنیدن نمونه با سرعت انتخاب‌شده", true);
         preview.setOnClickListener(v -> speech.speak("Good morning. Today, we are going to practise a useful English conversation. Listen carefully and repeat the key expressions."));
         Ui.add(page, preview);
@@ -81,6 +87,7 @@ public class SettingsActivity extends Activity {
         Ui.gap(info, 4);
         Ui.add(info, Ui.text(this, "محتوای دوره، نمرات و پیشرفت نیز روی همین گوشی باقی می‌مانند و برای استفاده از درس‌های موجود به اینترنت نیاز نداری.", 12, 0xFF476D5B, false));
         Ui.add(page, info);
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 
     private void addChoice(LinearLayout row, String label, String value, String current, String type, float weight) {
@@ -91,6 +98,10 @@ public class SettingsActivity extends Activity {
             if ("theme".equals(type)) ProgressStore.setTheme(this, value);
             else if ("accent".equals(type)) ProgressStore.setAccent(this, value);
             else if ("speed".equals(type)) ProgressStore.setSpeechSpeed(this, value);
+            else if ("voice".equals(type)) {
+                ProgressStore.setVoiceGender(this, value);
+                if (speech != null) speech.refreshVoice();
+            }
             render();
         });
     }

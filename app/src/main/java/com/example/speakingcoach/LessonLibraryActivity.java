@@ -16,10 +16,6 @@ public class LessonLibraryActivity extends Activity {
 
     private void render() {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "←  بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 16);
         Ui.add(page, Ui.title(this, "Advanced Lesson Library", 23));
         Ui.gap(page, 4);
         Ui.add(page, Ui.text(this, "۱۲ درس پیشرفته نسخه قبلی (B2–C1). این مجموعه مسیر اصلی جدید B1 نیست.", 12, Ui.MUTED, false));
@@ -48,5 +44,6 @@ public class LessonLibraryActivity extends Activity {
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در بارگذاری درس‌ها: " + e.getMessage(), 14, Ui.INK, false));
         }
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 }

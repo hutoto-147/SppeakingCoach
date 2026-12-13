@@ -1,6 +1,7 @@
 package com.example.speakingcoach;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -15,7 +16,6 @@ public class AssessmentActivity extends Activity {
     private int[] answers;
     private int index = 0;
     private String mode = "placement";
-    private String targetLevel;
     private SpeechHelper speech;
     private LinearLayout page;
     private TextView progressText;
@@ -25,8 +25,7 @@ public class AssessmentActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         mode = getIntent().getStringExtra("mode");
-        if (mode == null) mode = "placement";
-        targetLevel = getIntent().getStringExtra("target_level");
+        if (mode == null || "level".equals(mode)) mode = "placement";
         speech = new SpeechHelper(this);
         try {
             questions = AssessmentRepository.questions(this);
@@ -43,6 +42,7 @@ public class AssessmentActivity extends Activity {
         } catch (Exception e) {
             page = Ui.page(this);
             Ui.add(page, Ui.text(this, "آزمون بارگذاری نشد: " + e.getMessage(), 15, Ui.INK, false));
+            Ui.addBottomBack(this, page, "بازگشت");
         }
     }
 
@@ -54,13 +54,7 @@ public class AssessmentActivity extends Activity {
 
     private void renderQuestion() {
         page = Ui.page(this);
-        Button back = Ui.button(this, "←  خروج از آزمون", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 16);
-
         String title = "Placement Test";
-        if ("level".equals(mode)) title = "Level Readiness · " + targetLevel;
         if ("skill".equals(mode)) title = "Skill Check · " + getIntent().getStringExtra("skill");
         Ui.add(page, Ui.title(this, title, 23));
         Ui.gap(page, 4);
@@ -143,6 +137,7 @@ public class AssessmentActivity extends Activity {
             Ui.add(page, nav);
             Ui.gap(page, 8);
             Ui.add(page, Ui.text(this, answers[index] < 0 ? "این سؤال هنوز پاسخ داده نشده است؛ در صورت نیاز می‌توانی رد شوی." : "پاسخ انتخاب‌شده ذخیره شده است.", 11, Ui.MUTED, false));
+            Ui.addBottomBack(this, page, "خروج از آزمون");
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در نمایش سؤال: " + e.getMessage(), 14, Ui.INK, false));
         }
@@ -187,14 +182,6 @@ public class AssessmentActivity extends Activity {
         Ui.add(hero, Ui.text(this, percent + "%  ·  " + result.optInt("correct") + " پاسخ درست از " + result.optInt("total"), 16, Ui.WHITE, true));
         Ui.add(page, hero);
         Ui.gap(page, 16);
-
-        if ("level".equals(mode) && targetLevel != null) {
-            boolean met = AssessmentEngine.meetsLevel(result, targetLevel);
-            LinearLayout target = Ui.card(this, met ? 0xFFE9F6EF : 0xFFFFF3E3);
-            Ui.add(target, Ui.text(this, met ? "آمادگی اولیه برای " + targetLevel + " مشاهده شد." : "برای رسیدن به " + targetLevel + " هنوز به تمرین بیشتری نیاز داری.", 15, met ? Ui.GREEN : Ui.ORANGE, true));
-            Ui.add(page, target);
-            Ui.gap(page, 14);
-        }
 
         Ui.section(page, skillMode ? "نتیجه مهارت" : "عملکرد مهارت‌ها", skillMode ? "نتیجه این آزمون فقط همین مهارت را نشان می‌دهد." : "درصد پاسخ‌های درست در هر بخش آزمون");
         JSONObject skills = result.getJSONObject("skillBreakdown");
@@ -249,16 +236,17 @@ public class AssessmentActivity extends Activity {
         }
         Ui.gap(page, 16);
 
-        Button path = Ui.button(this, skillMode ? "بازگشت به صفحه اصلی" : "مشاهده مسیر یادگیری  ←", true);
+        Button path = Ui.button(this, skillMode ? "بازگشت به برنامه" : "ورود به برنامه آموزشی  ←", true);
         path.setOnClickListener(v -> {
-            if (!skillMode) startActivity(new android.content.Intent(this, LearningPathActivity.class));
+            if (!skillMode && "placement".equals(mode)) {
+                Intent intent = new android.content.Intent(this, LearningPathActivity.class);
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+            }
             finish();
         });
         Ui.add(page, path);
-        Ui.gap(page, 9);
-        Button home = Ui.button(this, "بازگشت به صفحه اصلی", false);
-        home.setOnClickListener(v -> finish());
-        Ui.add(page, home);
+        Ui.addBottomBack(this, page, skillMode ? "بازگشت" : "پایان و بازگشت");
     }
 
     @Override protected void onDestroy() {

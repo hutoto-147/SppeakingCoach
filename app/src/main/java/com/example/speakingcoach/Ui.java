@@ -52,19 +52,51 @@ final class Ui {
     }
 
     static int resolveTextColor(Context c, int color) {
-        if (color == INK) return dark(c) ? 0xFFF0F3F8 : INK;
-        if (color == MUTED) return dark(c) ? 0xFFB1BDCF : MUTED;
+        if (!dark(c)) return color;
+        if (color == WHITE) return WHITE;
+        if (color == INK) return 0xFFF0F3F8;
+        if (color == MUTED) return 0xFFB1BDCF;
         if (color == BLUE) return accentColor(c);
-        if (color == NAVY) return dark(c) ? 0xFFE5EBF5 : NAVY;
-        if (color == BG) return dark(c) ? 0xFF171E2A : BG;
+        if (color == NAVY) return 0xFFE5EBF5;
+        if (color == BG) return 0xFFF0F3F8;
+        // Many older screens use literal dark semantic colours. Lift those colours
+        // in dark mode so text remains readable without changing every screen.
+        double luminance = 0.2126 * Color.red(color) / 255.0
+                + 0.7152 * Color.green(color) / 255.0
+                + 0.0722 * Color.blue(color) / 255.0;
+        if (luminance < 0.34) return blend(color, Color.WHITE, 0.66f);
         return color;
     }
 
     static int resolveSurface(Context c, int color) {
-        if (color == WHITE) return dark(c) ? 0xFF242E3D : WHITE;
-        if (color == BG) return dark(c) ? 0xFF171E2A : BG;
-        if (color == PALE && dark(c)) return 0xFF303D52;
+        if (!dark(c)) return color;
+        if (color == WHITE) return 0xFF242E3D;
+        if (color == BG) return 0xFF171E2A;
+        if (color == PALE) return 0xFF303D52;
+        // Convert legacy pastel cards into subtle dark semantic surfaces.
+        double luminance = 0.2126 * Color.red(color) / 255.0
+                + 0.7152 * Color.green(color) / 255.0
+                + 0.0722 * Color.blue(color) / 255.0;
+        if (luminance > 0.72) {
+            float[] hsv = new float[3];
+            Color.colorToHSV(color, hsv);
+            float hue = hsv[0];
+            if (hue >= 85 && hue <= 170) return 0xFF233B36;
+            if (hue >= 18 && hue < 55) return 0xFF403426;
+            if (hue >= 250 && hue <= 320) return 0xFF342D48;
+            if (hue < 18 || hue > 330) return 0xFF402D38;
+            if (hue >= 185 && hue < 250) return 0xFF263A55;
+            return 0xFF293445;
+        }
         return color;
+    }
+
+    private static int blend(int from, int to, float amount) {
+        float inverse = 1f - amount;
+        return Color.rgb(
+                Math.round(Color.red(from) * inverse + Color.red(to) * amount),
+                Math.round(Color.green(from) * inverse + Color.green(to) * amount),
+                Math.round(Color.blue(from) * inverse + Color.blue(to) * amount));
     }
 
     static GradientDrawable bg(Context c, int color, int radius) {
@@ -165,7 +197,7 @@ final class Ui {
         ProgressBar bar = new ProgressBar(c, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(Math.max(1, max));
         bar.setProgress(Math.max(0, Math.min(value, max)));
-        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(color == BLUE ? accentColor(c) : color));
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(color == BLUE ? accentColor(c) : resolveTextColor(c, color)));
         bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(dark(c) ? 0xFF3A4658 : 0xFFE9EDF4));
         bar.setMinimumHeight(dp(c, 8));
         return bar;
@@ -194,6 +226,28 @@ final class Ui {
         View v = new View(parent.getContext());
         parent.addView(v, new LinearLayout.LayoutParams(dp(parent.getContext(), widthDp), 1));
     }
+    static void addBottomBack(Activity activity, LinearLayout page, String label) {
+        gap(page, 22);
+        LinearLayout holder = row(activity);
+        holder.setGravity(Gravity.CENTER);
+        Button back = new Button(activity);
+        back.setText("←  " + label);
+        back.setAllCaps(false);
+        back.setTextSize(12 * ProgressStore.fontScale(activity));
+        back.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        back.setTextColor(accentColor(activity));
+        back.setBackground(bg(activity, 0xFFE8F0FF, 20));
+        back.setPadding(dp(activity, 18), dp(activity, 4), dp(activity, 18), dp(activity, 4));
+        back.setMinimumHeight(dp(activity, 36));
+        back.setMinHeight(dp(activity, 36));
+        back.setMinWidth(0);
+        back.setOnClickListener(v -> activity.finish());
+        holder.addView(back, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(activity, 38)));
+        add(page, holder);
+        gap(page, 8);
+    }
+
     static void section(LinearLayout page, String heading, String subtitle) {
         add(page, title(page.getContext(), heading, 19));
         if (subtitle != null && !subtitle.trim().isEmpty()) {

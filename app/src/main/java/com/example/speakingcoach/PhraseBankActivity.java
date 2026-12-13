@@ -20,10 +20,6 @@ public class PhraseBankActivity extends Activity {
         super.onCreate(state);
         speech = new SpeechHelper(this);
         LinearLayout page = Ui.page(this);
-        android.widget.Button back = Ui.button(this, "بازگشت به صفحه اصلی", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 16);
         Ui.add(page, Ui.text(this, "بانک عبارت‌های پیشرفته", 24, Ui.NAVY, true));
         Ui.gap(page, 6);
         Ui.add(page, Ui.text(this, "عبارت‌ها، معنی فارسی و مثال‌ها؛ برای شنیدن تلفظ روی هر کارت بزن.", 13, Ui.MUTED, false));
@@ -39,6 +35,7 @@ public class PhraseBankActivity extends Activity {
         Ui.gap(page, 14);
         results = Ui.column(this);
         Ui.add(page, results);
+        Ui.addBottomBack(this, page, "بازگشت");
         showResults("");
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int st, int count, int after) { }

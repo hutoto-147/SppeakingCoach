@@ -7,14 +7,16 @@ import android.widget.LinearLayout;
 import org.json.JSONObject;
 
 public class ProgressActivity extends Activity {
+    private boolean firstResume = true;
     @Override protected void onCreate(Bundle state) { super.onCreate(state); render(); }
-    @Override protected void onResume() { super.onResume(); render(); }
+    @Override protected void onResume() {
+        super.onResume();
+        if (firstResume) firstResume = false;
+        else render();
+    }
 
     private void render() {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back); Ui.gap(page, 15);
         Ui.add(page, Ui.title(this, "Progress Report", 25));
         Ui.add(page, Ui.text(this, "گزارش پیشرفت و عملکرد یادگیری روی همین دستگاه", 12, Ui.MUTED, false));
         Ui.gap(page, 15);
@@ -104,6 +106,7 @@ public class ProgressActivity extends Activity {
         Ui.add(page, Ui.text(this, "تعداد مکالمه‌ها: " + ProgressStore.conversationCount(this) + " · آخرین بازخورد: " + (last < 0 ? "—" : last + "/100"), 13, Ui.INK, true));
         Ui.gap(page, 5);
         Ui.add(page, Ui.text(this, "امتیاز مکالمه براساس متن پاسخ‌ها محاسبه می‌شود و نمره تلفظ یا ارزیابی رسمی CEFR نیست.", 11, Ui.MUTED, false));
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 
     private void addStat(LinearLayout row, String value, String label, float weight) {

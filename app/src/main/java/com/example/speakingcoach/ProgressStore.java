@@ -140,6 +140,15 @@ final class ProgressStore {
         recordActivity(c);
     }
 
+    static boolean isCourseSessionUnlocked(Context c, int term, int week, int day) {
+        if (day < 1 || day > 6 || !isWeekUnlocked(c, term, week)) return false;
+        int firstId = ((term - 1) * 72) + ((week - 1) * 6) + 1;
+        for (int previousDay = 1; previousDay < day; previousDay++) {
+            if (!courseSessionCompleted(c, firstId + previousDay - 1)) return false;
+        }
+        return true;
+    }
+
     static boolean isWeekUnlocked(Context c, int term, int week) {
         if (week < 1 || week > 12 || !isTermUnlocked(c, term)) return false;
         if (week == 1) return true;
@@ -271,6 +280,11 @@ final class ProgressStore {
         if ("slow".equals(speed)) return 0.55f;
         if ("fast".equals(speed)) return 1.30f;
         return 1.0f;
+    }
+    static String voiceGender(Context c) { return prefs(c).getString("voice_gender", "system"); }
+    static void setVoiceGender(Context c, String value) {
+        if (!"system".equals(value) && !"female".equals(value) && !"male".equals(value)) value = "system";
+        prefs(c).edit().putString("voice_gender", value).apply();
     }
     static String theme(Context c) { return prefs(c).getString("theme_mode", "light"); }
     static void setTheme(Context c, String value) {

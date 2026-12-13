@@ -39,10 +39,6 @@ public class LessonActivity extends Activity {
             JSONObject lesson = LessonRepository.find(this, lessonId);
             if (lesson == null) throw new IllegalArgumentException("درس پیدا نشد.");
             questions = lesson.getJSONArray("questions");
-            Button back = Ui.button(this, "بازگشت به فهرست", false);
-            back.setOnClickListener(v -> finish());
-            Ui.add(page, back);
-            Ui.gap(page, 15);
             LinearLayout hero = Ui.card(this, Ui.NAVY);
             Ui.add(hero, Ui.text(this, "LESSON " + lessonId + "  ·  " + lesson.getString("level"), 12, 0xFFB6DBFF, true));
             Ui.gap(hero, 9);
@@ -129,9 +125,11 @@ public class LessonActivity extends Activity {
             Ui.add(page, practice);
             Ui.gap(page, 15);
             Ui.add(page, Ui.text(this, "پاسخ‌ها و پیشرفت در حافظه محلی این گوشی ثبت می‌شود. میکروفون ممکن است برای تشخیص گفتار به اینترنت احتیاج داشته باشد.", 12, Ui.MUTED, false));
+            Ui.addBottomBack(this, page, "بازگشت به فهرست");
             showQuestion();
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در بازکردن درس: " + e.getMessage(), 15, Ui.INK, false));
+            Ui.addBottomBack(this, page, "بازگشت به فهرست");
         }
     }
 

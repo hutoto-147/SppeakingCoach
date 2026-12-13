@@ -46,6 +46,7 @@ public class CourseLessonActivity extends Activity {
         } catch (Exception e) {
             LinearLayout page = Ui.page(this);
             Ui.add(page, Ui.text(this, "خطا در بارگذاری جلسه: " + e.getMessage(), 15, Ui.INK, false));
+            Ui.addBottomBack(this, page, "بازگشت به مسیر");
         }
     }
 
@@ -57,11 +58,6 @@ public class CourseLessonActivity extends Activity {
 
     private void render() throws Exception {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت به مسیر", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 14);
-
         int term = session.optInt("term");
         int week = session.optInt("week");
         int day = session.optInt("day");
@@ -200,6 +196,7 @@ public class CourseLessonActivity extends Activity {
         Ui.add(page, quizArea);
         Ui.gap(page, 16);
         Ui.add(page, Ui.text(this, "پاسخ‌ها و پیشرفت در حافظه همین گوشی ذخیره می‌شوند. ارزیابی این جلسه آفلاین و مبتنی بر سؤال‌های مشخص است؛ پاسخ آزاد هنوز توسط هوش مصنوعی نمره‌دهی نمی‌شود.", 11, Ui.MUTED, false));
+        Ui.addBottomBack(this, page, "بازگشت به مسیر");
     }
 
     private void renderQuiz() {

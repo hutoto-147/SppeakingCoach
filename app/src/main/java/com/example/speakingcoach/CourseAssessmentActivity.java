@@ -41,6 +41,7 @@ public class CourseAssessmentActivity extends Activity {
         } catch (Exception e) {
             page = Ui.page(this);
             Ui.add(page, Ui.text(this, "ارزیابی بارگذاری نشد: " + e.getMessage(), 15, Ui.ORANGE, false));
+            Ui.addBottomBack(this, page, "بازگشت");
         }
     }
 
@@ -61,7 +62,7 @@ public class CourseAssessmentActivity extends Activity {
     }
 
     private String subtitle() {
-        if ("week".equals(type)) return "۱۲ سؤال برای مرور شش جلسه هفته";
+        if ("week".equals(type)) return "۱۰ سؤال برای مرور مطالب هفته";
         if ("month".equals(type)) return "۲۰ سؤال از چهار هفته ماه";
         if (term == 3) return "۳۰ سؤال جامع برای بررسی آمادگی احراز B2";
         if (term == 6) return "۳۰ سؤال جامع برای بررسی آمادگی احراز C1";
@@ -70,10 +71,6 @@ public class CourseAssessmentActivity extends Activity {
 
     private void renderQuestion() {
         page = Ui.page(this);
-        Button back = Ui.button(this, "← خروج از ارزیابی", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 16);
         Ui.add(page, Ui.title(this, title(), 23));
         Ui.add(page, Ui.text(this, subtitle(), 12, Ui.MUTED, false));
         Ui.gap(page, 14);
@@ -119,6 +116,7 @@ public class CourseAssessmentActivity extends Activity {
             Ui.add(page, nav);
             Ui.gap(page, 9);
             Ui.add(page, Ui.text(this, "می‌توانی به سؤال‌های قبلی برگردی. همه سؤال‌ها باید پاسخ داده شوند.", 11, Ui.MUTED, false));
+            Ui.addBottomBack(this, page, "خروج از ارزیابی");
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "خطا در نمایش سؤال: " + e.getMessage(), 14, Ui.ORANGE, false));
         }
@@ -199,5 +197,6 @@ public class CourseAssessmentActivity extends Activity {
             });
             Ui.add(page, retry);
         }
+        Ui.addBottomBack(this, page, "بازگشت به مسیر");
     }
 }

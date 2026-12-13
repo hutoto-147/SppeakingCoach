@@ -52,9 +52,6 @@ public class ConversationActivity extends Activity {
 
     private void renderScenarioPicker() {
         page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back); Ui.gap(page, 16);
         Ui.add(page, Ui.title(this, "Speaking Studio", 25));
         Ui.add(page, Ui.text(this, "یک موضوع انتخاب کن و در پنج رفت‌وبرگشت به انگلیسی صحبت کن. سؤال‌ها براساس پاسخ قبلی تغییر می‌کنند.", 13, Ui.MUTED, false));
         Ui.gap(page, 15);
@@ -70,6 +67,7 @@ public class ConversationActivity extends Activity {
             Ui.add(card, start);
             Ui.add(page, card); Ui.gap(page, 9);
         }
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 
     private String currentPrompt() {
@@ -89,9 +87,6 @@ public class ConversationActivity extends Activity {
 
     private void renderTurn() {
         page = Ui.page(this);
-        Button back = Ui.button(this, "← خروج از مکالمه", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back); Ui.gap(page, 15);
         Ui.add(page, Ui.title(this, "Speaking Studio · " + SCENARIO_NAMES[scenario], 21));
         Ui.gap(page, 5);
         Ui.add(page, Ui.text(this, "مرحله " + (turn + 1) + " از ۵", 12, Ui.BLUE, true));
@@ -138,6 +133,7 @@ public class ConversationActivity extends Activity {
         Ui.add(page, next);
         Ui.gap(page, 8);
         Ui.add(page, Ui.text(this, "مکالمه با سناریو و قواعد شاخه‌ای آفلاین پیش می‌رود؛ این نسخه مکالمه مولد هوش مصنوعی نیست.", 11, Ui.MUTED, false));
+        Ui.addBottomBack(this, page, "خروج از مکالمه");
     }
 
     private void finishConversation() {
@@ -169,6 +165,7 @@ public class ConversationActivity extends Activity {
         Button done = Ui.button(this, "بازگشت به صفحه اصلی", true);
         done.setOnClickListener(v -> finish());
         Ui.add(result, done);
+        Ui.addBottomBack(this, result, "بازگشت");
     }
 
     private void startSpeech() {

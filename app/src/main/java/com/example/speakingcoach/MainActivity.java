@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
 
         Ui.section(page, "Learning & assessment", "مسیر، تعیین سطح و ارزیابی پیشرفت.");
         addNavigationCard(page, "🧭  Learning Path", "شش ترم، ۷۲ هفته، ۴۳۲ جلسه و آزمون‌های مرحله‌ای", LearningPathActivity.class);
-        addNavigationCard(page, "📝  Assessment Center", "تعیین سطح اولیه، آزمون سطح انتخابی و ارزیابی‌ها", AssessmentCenterActivity.class);
+        addNavigationCard(page, "📝  Assessment Center", "تعیین سطح یکپارچه و آزمون مستقل مهارت‌ها", AssessmentCenterActivity.class);
         addNavigationCard(page, "📈  Progress Report", "گزارش نمرات، استمرار و میزان پیشرفت مهارت‌ها", ProgressActivity.class);
         addNavigationCard(page, "🔁  Mistake Review", "مرور فاصله‌دار اشتباهات موعددار · " + ProgressStore.dueMistakeCount(this) + " سؤال آماده", MistakeReviewActivity.class);
         addNavigationCard(page, "📚  Advanced Lessons", "کتابخانه تکمیلی ۱۲ درس نسخه قبلی B2–C1", LessonLibraryActivity.class);

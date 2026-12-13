@@ -68,7 +68,9 @@ final class CourseRepository {
             JSONObject w = week(context, term, period);
             if (w == null) return result;
             JSONArray ids = w.getJSONArray("sessions");
-            for (int i = 0; i < ids.length(); i++) {
+            // The weekly check uses days 1–5 (10 questions). Day 6 is reserved
+            // for independent monthly/term checkpoint sampling.
+            for (int i = 0; i < Math.min(5, ids.length()); i++) {
                 JSONObject s = session(context, ids.getInt(i));
                 JSONArray quiz = s.getJSONArray("quiz");
                 appendQuestion(result, quiz.getJSONObject(0), s, 0);
@@ -83,25 +85,23 @@ final class CourseRepository {
                 JSONArray ids = week.getJSONArray("sessions");
                 for (int day = 0; day < 5; day++) {
                     JSONObject s = session(context, ids.getInt(day));
-                    appendQuestion(result, s.getJSONArray("quiz").getJSONObject(0), s, 0);
+                    appendQuestion(result, s.getJSONArray("quiz").getJSONObject(2), s, 2);
                 }
             }
             return result;
         }
-        // Term exam: 2 questions from every week plus 6 extra reading/review questions.
+        // Term exam: use the sixth-day review bank only. This keeps it independent
+        // from weekly (days 1–5, quiz items 0–1) and monthly (days 1–5, item 2) checks.
         for (int w = 1; w <= 12; w++) {
             JSONObject week = week(context, term, w);
             JSONArray ids = week.getJSONArray("sessions");
-            JSONObject day1 = session(context, ids.getInt(0));
-            JSONObject day3 = session(context, ids.getInt(2));
-            appendQuestion(result, day1.getJSONArray("quiz").getJSONObject(0), day1, 0);
-            appendQuestion(result, day3.getJSONArray("quiz").getJSONObject(0), day3, 0);
-            if (w % 2 == 1) {
-                JSONObject day5 = session(context, ids.getInt(4));
-                appendQuestion(result, day5.getJSONArray("quiz").getJSONObject(1), day5, 1);
-            }
+            JSONObject reviewDay = session(context, ids.getInt(5));
+            JSONArray quiz = reviewDay.getJSONArray("quiz");
+            appendQuestion(result, quiz.getJSONObject(0), reviewDay, 0);
+            appendQuestion(result, quiz.getJSONObject(1), reviewDay, 1);
+            if (w <= 6) appendQuestion(result, quiz.getJSONObject(2), reviewDay, 2);
         }
-        // 12 weeks yield 30 questions exactly (2 per week + 1 extra for six odd weeks).
+        // 12 weeks yield 30 questions exactly (2 per week + 1 extra for six weeks).
         return result;
     }
 

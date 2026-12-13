@@ -10,17 +10,17 @@ import org.json.JSONObject;
 
 public class LearningPathActivity extends Activity {
     private final boolean[] expanded = new boolean[]{true, false, false, false, false, false};
+    private boolean firstResume = true;
 
     @Override protected void onCreate(Bundle state) { super.onCreate(state); render(); }
-    @Override protected void onResume() { super.onResume(); render(); }
+    @Override protected void onResume() {
+        super.onResume();
+        if (firstResume) firstResume = false;
+        else render();
+    }
 
     private void render() {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back);
-        Ui.gap(page, 15);
-
         int completed = ProgressStore.completedCourseSessions(this);
         LinearLayout hero = Ui.card(this, Ui.NAVY);
         hero.setBackground(Ui.gradient(this, 0xFF1B355D, 0xFF376AA2, 22));
@@ -41,7 +41,9 @@ public class LearningPathActivity extends Activity {
             Ui.add(notice, Ui.text(this, "ابتدا آزمون تعیین سطح را انجام بده.", 15, Ui.ORANGE, true));
             Button test = Ui.button(this, "رفتن به مرکز ارزیابی", true);
             test.setOnClickListener(v -> startActivity(new Intent(this, AssessmentCenterActivity.class)));
-            Ui.add(notice, test); Ui.add(page, notice); return;
+            Ui.add(notice, test); Ui.add(page, notice);
+            Ui.addBottomBack(this, page, "بازگشت");
+            return;
         }
 
         try {
@@ -85,6 +87,7 @@ public class LearningPathActivity extends Activity {
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "مسیر آموزشی بارگذاری نشد: " + e.getMessage(), 13, Ui.ORANGE, false));
         }
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 
     private void renderTermWeeks(LinearLayout page, int term) throws Exception {
@@ -113,17 +116,18 @@ public class LearningPathActivity extends Activity {
                     int sessionId = ids.getInt(day);
                     JSONObject session = CourseRepository.session(this, sessionId);
                     boolean isDone = ProgressStore.courseSessionCompleted(this, sessionId);
-                    Button lesson = Ui.button(this, (isDone ? "✓  " : (weekUnlocked ? "○  " : "🔒  ")) + "روز " + (day + 1) + " · " + session.optString("kindFa"), isDone);
+                    boolean dayUnlocked = ProgressStore.isCourseSessionUnlocked(this, termId, weekNo, day + 1);
+                    Button lesson = Ui.button(this, (isDone ? "✓  " : (dayUnlocked ? "○  " : "🔒  ")) + "روز " + (day + 1) + " · " + session.optString("kindFa"), isDone);
                     lesson.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
                     lesson.setTextSize(12);
-                    lesson.setEnabled(weekUnlocked || isDone);
-                    lesson.setAlpha(weekUnlocked || isDone ? 1f : 0.45f);
+                    lesson.setEnabled(dayUnlocked || isDone);
+                    lesson.setAlpha(dayUnlocked || isDone ? 1f : 0.45f);
                     lesson.setOnClickListener(v -> openLesson(sessionId));
                     Ui.add(weekCard, lesson);
                     Ui.gap(weekCard, 5);
                 }
                 final int selectedWeek = weekNo;
-                Button weekly = Ui.button(this, score >= 70 ? "✓ آزمون هفتگی · قبول" : (score >= 0 ? "تکرار آزمون هفتگی" : "آزمون هفتگی · ۱۲ سؤال"), score >= 70);
+                Button weekly = Ui.button(this, score >= 70 ? "✓ آزمون هفتگی · قبول" : (score >= 0 ? "تکرار آزمون هفتگی" : "آزمون هفتگی · ۱۰ سؤال"), score >= 70);
                 boolean canWeek = ProgressStore.canTakeWeeklyAssessment(this, term, selectedWeek) || score >= 0;
                 weekly.setEnabled(canWeek);
                 weekly.setAlpha(canWeek ? 1f : 0.45f);

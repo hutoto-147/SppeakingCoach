@@ -34,9 +34,6 @@ public class MistakeReviewActivity extends Activity {
 
     private void render() {
         LinearLayout page = Ui.page(this);
-        Button back = Ui.button(this, "← بازگشت", false);
-        back.setOnClickListener(v -> finish());
-        Ui.add(page, back); Ui.gap(page, 15);
         Ui.add(page, Ui.title(this, "Mistake Review", 24));
         Ui.add(page, Ui.text(this, "مرور فاصله‌دار اشتباهات قبلی", 12, Ui.MUTED, false));
         Ui.gap(page, 14);
@@ -47,6 +44,7 @@ public class MistakeReviewActivity extends Activity {
             Ui.gap(card, 5);
             Ui.add(card, Ui.text(this, "بانک مرور تو " + ProgressStore.totalMistakeCount(this) + " سؤال دارد. سؤال‌ها طبق فاصله‌های ۱، ۳، ۷، ۱۴ و ۳۰ روزه دوباره نمایش داده می‌شوند.", 13, Ui.INK, false));
             Ui.add(page, card);
+            Ui.addBottomBack(this, page, "بازگشت");
             return;
         }
         try {
@@ -95,5 +93,6 @@ public class MistakeReviewActivity extends Activity {
         } catch (Exception e) {
             Ui.add(page, Ui.text(this, "سؤال مرور بارگذاری نشد.", 13, Ui.ORANGE, false));
         }
+        Ui.addBottomBack(this, page, "بازگشت");
     }
 }

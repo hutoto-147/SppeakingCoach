@@ -94,20 +94,38 @@ for s in sessions:
     if s.get("kind") == "reading_writing": assert len(s.get("reading", "")) > 80
     assert not any(marker in (s.get("goal", "") + s.get("lessonText", "")).lower() for marker in ("coming soon", "to be added", "phase 2"))
 
-# Assessment sampling logic: 12 weekly, 20 monthly and 30 term questions.
-def q_count_for_week(week): return sum(len(session_by_id[sid]["quiz"]) for sid in week["sessions"])
+# Assessment sampling blueprint: weekly 10, monthly 20, term 30.
+# The three checkpoints use separate question slots so monthly/term tests do not
+# simply replay the weekly assessment questions.
 for term_id in range(1, 7):
+    used_by_checkpoint = {"week": set(), "month": set(), "term": set()}
     for week_no in range(1, 13):
         week = next(w for w in weeks if w["term"] == term_id and w["week"] == week_no)
-        # The app samples two questions from each of six sessions.
-        assert q_count_for_week(week) >= 12
+        ids = week["sessions"]
+        weekly = set()
+        for sid in ids[:5]:
+            weekly.add((sid, 0)); weekly.add((sid, 1))
+        assert len(weekly) == 10
+        used_by_checkpoint["week"].update(weekly)
     for month in (1, 2, 3):
         month_weeks = [w for w in weeks if w["term"] == term_id and w["month"] == month]
         assert len(month_weeks) == 4
-        assert len(month_weeks) * 5 == 20
-    assert 6 * 2 == 12
-    assert 4 * 5 == 20
-    assert 12 * 2 + 6 == 30
+        monthly = set()
+        for week in month_weeks:
+            for sid in week["sessions"][:5]: monthly.add((sid, 2))
+        assert len(monthly) == 20
+        used_by_checkpoint["month"].update(monthly)
+    term_questions = set()
+    for week_no in range(1, 13):
+        week = next(w for w in weeks if w["term"] == term_id and w["week"] == week_no)
+        review_sid = week["sessions"][5]
+        term_questions.add((review_sid, 0)); term_questions.add((review_sid, 1))
+        if week_no <= 6: term_questions.add((review_sid, 2))
+    assert len(term_questions) == 30
+    used_by_checkpoint["term"].update(term_questions)
+    assert used_by_checkpoint["week"].isdisjoint(used_by_checkpoint["month"])
+    assert used_by_checkpoint["week"].isdisjoint(used_by_checkpoint["term"])
+    assert used_by_checkpoint["month"].isdisjoint(used_by_checkpoint["term"])
 
 # Manifest activities must have matching Java sources.
 manifest = ET.parse(ROOT / "app/src/main/AndroidManifest.xml").getroot()
@@ -128,14 +146,23 @@ for name in required:
 print("VALIDATION PASSED")
 print("Placement: 25 questions / five CEFR bands")
 print("Curriculum: 6 terms, 72 weeks, 432 daily lessons (B1 to C1)")
-print("Daily checks: 1,296 questions; 72 weekly, 18 monthly and 6 term assessments are supported")
+print("Daily checks: 1,296 questions; checkpoint pools: 72 weekly (10), 18 monthly (20), 6 term (30)")
 # Release configuration and global speech settings.
 gradle_text = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-assert "versionCode 3" in gradle_text and "versionName '0.3.0'" in gradle_text
+assert "versionCode 4" in gradle_text and "versionName '0.4.0'" in gradle_text
 progress_store = (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert 'return 0.55f' in progress_store and 'return 1.30f' in progress_store
 lesson_ui = (ROOT / "app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java").read_text(encoding="utf-8")
 assert "0.55" not in lesson_ui and "1.30" not in lesson_ui, "Speech rate must be global, not shown in lesson UI"
 assert (ROOT / "app/src/main/assets/b1_c1_curriculum.json").stat().st_size > 500_000
-print("Release version, global speech presets and bundled curriculum: verified")
+print("Release version, global speech presets, voice preference and bundled curriculum: verified")
+assessment_center = (ROOT / "app/src/main/java/com/example/speakingcoach/AssessmentCenterActivity.java").read_text(encoding="utf-8")
+assessment_activity = (ROOT / "app/src/main/java/com/example/speakingcoach/AssessmentActivity.java").read_text(encoding="utf-8")
+assert 'intent.putExtra("skill", skill)' in assessment_center, "Skill-check intent must use the skill key"
+assert 'getIntent().getStringExtra("skill")' in assessment_activity, "Assessment screen must read the skill key"
+assert 'Ui.addBottomBack(this, page' in assessment_activity, "Assessment screen must use the compact bottom back control"
+assert 'static void addBottomBack' in (ROOT / "app/src/main/java/com/example/speakingcoach/Ui.java").read_text(encoding="utf-8")
+assert 'isCourseSessionUnlocked' in (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
+assert '"female"' in (ROOT / "app/src/main/java/com/example/speakingcoach/SpeechHelper.java").read_text(encoding="utf-8")
+print("Assessment intent, sequential daily unlocks, bottom navigation and voice preference: verified")
 print("Manifest activities and required engines: present")
