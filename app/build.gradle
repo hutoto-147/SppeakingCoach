@@ -10,8 +10,8 @@ android {
         applicationId 'com.example.speakingcoach'
         minSdk 24
         targetSdk 34
-        versionCode 7
-        versionName '0.7.0'
+        versionCode 8
+        versionName '0.8.0'
     }
 
     compileOptions {
@@ -23,4 +23,7 @@ android {
 dependencies {
     implementation "com.alphacephei:vosk-android:0.3.47"
     implementation "net.java.dev.jna:jna:5.13.0@aar"
+    implementation "com.google.android.material:material:1.12.0"
+    implementation "androidx.room:room-runtime:2.6.1"
+    annotationProcessor "androidx.room:room-compiler:2.6.1"
 }
