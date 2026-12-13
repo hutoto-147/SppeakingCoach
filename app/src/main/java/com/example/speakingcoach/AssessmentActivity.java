@@ -29,7 +29,7 @@ public class AssessmentActivity extends Activity {
         if (mode == null || "level".equals(mode)) mode = "placement";
         speech = new SpeechHelper(this);
         try {
-            questions = state != null && state.getString("questions") != null ? new JSONArray(state.getString("questions")) : AssessmentRepository.sample(this, "skill".equals(mode) ? getIntent().getStringExtra("skill") : null);
+            questions = state != null && state.getString("questions") != null ? new JSONArray(state.getString("questions")) : AssessmentRepository.sample(this, "skill".equals(mode) ? getIntent().getStringExtra("skill") : null, "skill".equals(mode) ? 3 : getIntent().getIntExtra("per_band", 3));
             if (questions.length() == 0) throw new IllegalStateException("برای این مهارت سؤال آماده نیست.");
             answers = new int[questions.length()];
             java.util.Arrays.fill(answers, -1);

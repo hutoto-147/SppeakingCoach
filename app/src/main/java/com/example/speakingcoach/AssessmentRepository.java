@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 final class AssessmentRepository {
     private static JSONArray questions;
     private AssessmentRepository() { }
-    static JSONArray sample(Context c, String skill) throws IOException, JSONException {
+    static JSONArray sample(Context c, String skill, int perBand) throws IOException, JSONException {
         JSONArray all = questions(c), result = new JSONArray();
         android.content.SharedPreferences history = c.getSharedPreferences("placement_rotation", Context.MODE_PRIVATE);
         for (String level : AssessmentEngine.LEVELS) for (String band : AssessmentEngine.SKILLS) {
@@ -25,7 +25,7 @@ final class AssessmentRepository {
             java.util.Collections.shuffle(pool);
             java.util.Collections.sort(pool, (a,b) -> Long.compare(history.getLong(a.optString("id"),0),history.getLong(b.optString("id"),0)));
             android.content.SharedPreferences.Editor e=history.edit();
-            for (int i=0; i<Math.min(3,pool.size()); i++) { JSONObject q=pool.get(i); result.put(q); e.putLong(q.optString("id"),System.currentTimeMillis()); }
+            for (int i=0; i<Math.min(perBand,pool.size()); i++) { JSONObject q=pool.get(i); result.put(q); e.putLong(q.optString("id"),System.currentTimeMillis()); }
             e.apply();
         }
         return result;

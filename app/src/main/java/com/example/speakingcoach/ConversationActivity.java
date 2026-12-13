@@ -145,9 +145,9 @@ public class ConversationActivity extends Activity {
         int finalTurn = turn;
         for (int i = 0; i < 5; i++) {
             turn = i;
-            OfflineResponseEvaluator.Result r = OfflineResponseEvaluator.evaluate(responses[i], currentPrompt(), "");
+            OfflineResponseEvaluator.Result r = ConversationRubric.evaluate(responses[i], currentPrompt(), scenario, i);
             total += r.score;
-            transcript.append("Q").append(i + 1).append(": ").append(responses[i]).append("\n");
+            transcript.append("Q").append(i + 1).append(": ").append(currentPrompt()).append("\nA: ").append(responses[i]).append("\n");
             report.append("مرحله ").append(i + 1).append(": ").append(r.score).append("/100 · ").append(r.wordCount).append(" واژه\n");
             for (String feedback : r.feedback) report.append("• ").append(feedback).append("\n");
             report.append("\n");
@@ -165,7 +165,7 @@ public class ConversationActivity extends Activity {
         Ui.add(result, hero); Ui.gap(result, 14);
         Ui.add(result, Ui.text(this, report.toString(), 12, Ui.INK, false));
         Ui.gap(result, 10);
-        Ui.add(result, Ui.text(this, "این نمره بر پایه طول پاسخ، ارتباط واژگانی، نشانه‌گذاری و چند خطای پرتکرار محاسبه شده است؛ تلفظ، آهنگ گفتار و درک معنایی عمیق را اندازه‌گیری نمی‌کند.", 11, Ui.MUTED, false));
+        Ui.add(result, Ui.text(this, "بازخورد آفلاین براساس موضوع، نوع سؤال، واژه‌های مرتبط و قواعد ساده است؛ تحلیل معنایی عمیق و نمره تلفظ نیست.", 11, Ui.MUTED, false));
         Ui.gap(result, 14);
         Button done = Ui.button(this, "بازگشت به صفحه اصلی", true);
         done.setOnClickListener(v -> finish());

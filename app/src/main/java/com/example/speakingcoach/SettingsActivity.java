@@ -67,7 +67,7 @@ public class SettingsActivity extends Activity {
         addChoice(speed2, "تند 1.30×", "fast", ProgressStore.speechSpeed(this), "speed", 1f);
         Ui.add(page, speed2);
         Ui.gap(page, 8);
-        Ui.section(page, "Voice · نوع صدای انگلیسی", "صدای زنانه یا مردانه را فقط از میان صداهای نصب‌شده در موتور گفتار گوشی انتخاب می‌کنی.");
+        Ui.section(page, "Voice · نوع صدای انگلیسی", "صدای زنانه و مردانه مصنوعی آفلاین برای محتوای ثابت؛ برای متن آزاد از موتور گوشی استفاده می‌شود.");
         LinearLayout voiceRow = Ui.row(this);
         addChoice(voiceRow, "پیش‌فرض", "system", ProgressStore.voiceGender(this), "voice", 1f);
         Ui.horizontalGap(voiceRow, 6);

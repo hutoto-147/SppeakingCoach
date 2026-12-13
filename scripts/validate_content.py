@@ -152,7 +152,7 @@ print("Curriculum: 10 terms, 120 weeks, 720 daily lessons (A1 to C1)")
 print("Daily checks: 2,160 questions; checkpoint pools: 120 weekly (10), 30 monthly (20), 10 term (30)")
 # Release configuration and global speech settings.
 gradle_text = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-assert "versionCode 5" in gradle_text and "versionName '0.5.0'" in gradle_text
+assert "versionCode 6" in gradle_text and "versionName '0.6.0'" in gradle_text
 progress_store = (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert 'return 0.55f' in progress_store and 'return 1.30f' in progress_store
 lesson_ui = (ROOT / "app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java").read_text(encoding="utf-8")

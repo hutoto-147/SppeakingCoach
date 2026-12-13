@@ -13,6 +13,7 @@ final class SpeechHelper {
     private boolean ready;
     private boolean requestedVoiceAvailable = true;
     private Voice defaultVoice;
+    private android.media.MediaPlayer player;
 
     SpeechHelper(Context context) {
         this.context = context.getApplicationContext();
@@ -62,21 +63,42 @@ final class SpeechHelper {
     }
 
     void speak(String english) {
+        stopPlayer();
+        if (tts != null) tts.stop();
+        String gender = ProgressStore.voiceGender(context);
+        if (!"system".equals(gender) && playAsset(english, gender)) return;
         if (!ready || tts == null) {
+            if (playAsset(english, "male")) return;
             Toast.makeText(context, "موتور تلفظ انگلیسی آماده نیست؛ صدای انگلیسی Text-to-Speech را در تنظیمات گوشی بررسی کن.", Toast.LENGTH_LONG).show();
             return;
         }
         refreshVoice();
         if (!requestedVoiceAvailable) {
-            String gender = "female".equals(ProgressStore.voiceGender(context)) ? "زنانه" : "مردانه";
-            Toast.makeText(context, "صدای انگلیسی " + gender + " در موتور گفتار گوشی نصب نیست؛ از تنظیمات تبدیل متن به گفتار گوشی آن را نصب کن یا حالت پیش‌فرض را انتخاب کن.", Toast.LENGTH_LONG).show();
-            return;
+            String genderLabel = "female".equals(ProgressStore.voiceGender(context)) ? "زنانه" : "مردانه";
+            Toast.makeText(context, "صدای انگلیسی " + genderLabel + " برای این متن آزاد موجود نیست؛ صدای پیش‌فرض پخش می‌شود.", Toast.LENGTH_LONG).show();
+            if (defaultVoice != null) tts.setVoice(defaultVoice);
         }
         tts.setSpeechRate(ProgressStore.speechRate(context));
         tts.speak(english, TextToSpeech.QUEUE_FLUSH, null, "speak_" + System.nanoTime());
     }
 
+    private boolean playAsset(String text, String gender) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (byte b : digest) hex.append(String.format(Locale.ROOT,"%02x", b & 255));
+            try (android.content.res.AssetFileDescriptor fd = context.getAssets().openFd("audio/"+gender+"/"+hex+".mp3")) {
+                player = new android.media.MediaPlayer();
+                player.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
+                player.prepare();
+                player.setPlaybackParams(player.getPlaybackParams().setSpeed(ProgressStore.speechRate(context)));
+                player.start(); return true;
+            }
+        } catch (Exception e) { stopPlayer(); return false; }
+    }
+    private void stopPlayer() { if (player != null) { player.release(); player = null; } }
     void shutdown() {
+        stopPlayer();
         if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }
         ready = false;
     }

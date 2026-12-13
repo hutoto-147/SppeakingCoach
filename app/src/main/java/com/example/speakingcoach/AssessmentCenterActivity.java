@@ -35,8 +35,12 @@ public class AssessmentCenterActivity extends Activity {
         Ui.gap(placement, 11);
         Button start = Ui.button(this,
                 ProgressStore.hasPlacement(this) ? "تکرار آزمون تعیین سطح" : "شروع آزمون تعیین سطح  ←", true);
-        start.setOnClickListener(v -> startPlacement());
+        start.setText("آزمون کامل · ۶۰ سؤال");
+        start.setOnClickListener(v -> startPlacement(3));
         Ui.add(placement, start);
+        Ui.gap(placement, 8);
+        Button quick = Ui.button(this, "آزمون سریع · ۲۰ سؤال (تخمینی)", false);
+        quick.setOnClickListener(v -> startPlacement(1)); Ui.add(placement, quick);
         Ui.add(page, placement);
         Ui.gap(page, 18);
 
@@ -61,7 +65,7 @@ public class AssessmentCenterActivity extends Activity {
 
         Ui.section(page, "ارزیابی‌های دوره", "آزمون‌های هفتگی، ماهانه و ترمی براساس تکمیل واقعی جلسات باز می‌شوند.");
         LinearLayout course = Ui.card(this, 0xFFEAF6EF);
-        Ui.add(course, Ui.text(this, "۷۲ آزمون هفتگی · ۱۸ ارزیابی ماهانه · ۶ آزمون جامع ترمی", 14, Ui.GREEN, true));
+        Ui.add(course, Ui.text(this, "۱۲۰ آزمون هفتگی · ۳۰ ارزیابی ماهانه · ۱۰ آزمون جامع ترمی", 14, Ui.GREEN, true));
         Ui.gap(course, 5);
         Ui.add(course, Ui.text(this,
                 "حدنصاب قبولی ۷۰٪ است. اشتباه‌ها همراه با پاسخ صحیح و توضیح نمایش داده می‌شوند.",
@@ -87,9 +91,10 @@ public class AssessmentCenterActivity extends Activity {
         Ui.gap(page, 8);
     }
 
-    private void startPlacement() {
+    private void startPlacement(int perBand) {
         Intent intent = new Intent(this, AssessmentActivity.class);
         intent.putExtra("mode", "placement");
+        intent.putExtra("per_band", perBand);
         startActivity(intent);
         // Keep the assessment centre out of the return stack while the user enters the course.
         finish();

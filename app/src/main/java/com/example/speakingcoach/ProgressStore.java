@@ -294,7 +294,7 @@ final class ProgressStore {
         if ("fast".equals(speed)) return 1.30f;
         return 1.0f;
     }
-    static String voiceGender(Context c) { return prefs(c).getString("voice_gender", "system"); }
+    static String voiceGender(Context c) { return prefs(c).getString("voice_gender", "female"); }
     static void setVoiceGender(Context c, String value) {
         if (!"system".equals(value) && !"female".equals(value) && !"male".equals(value)) value = "system";
         prefs(c).edit().putString("voice_gender", value).apply();

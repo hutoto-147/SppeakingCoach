@@ -1,0 +1,2 @@
+package com.example.speakingcoach;
+class TestRubric { public static void main(String[] a){String p="Describe a memorable trip and explain what you learned from the experience."; int good=ConversationRubric.evaluate("I visited a city last year and learned about local traditions because I stayed with a family.",p,2,0).score; int bad=ConversationRubric.evaluate("Bananas are yellow and apples are red and I like eating oranges every day.",p,2,0).score; if(good<=bad)throw new AssertionError();System.out.println("Relevant="+good+", unrelated="+bad);}}

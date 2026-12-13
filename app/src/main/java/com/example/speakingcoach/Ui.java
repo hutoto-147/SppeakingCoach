@@ -151,7 +151,24 @@ final class Ui {
         LinearLayout page = column(a);
         page.setPadding(dp(a, 18), dp(a, 22), dp(a, 18), dp(a, 30));
         scroll.addView(page);
-        a.setContentView(scroll);
+        LinearLayout shell = column(a);
+        shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+        if (!(a instanceof MainActivity)) {
+            LinearLayout nav = row(a);
+            nav.setPadding(dp(a,12),dp(a,6),dp(a,12),dp(a,6));
+            nav.setBackgroundColor(resolveSurface(a, WHITE));
+            Button back = button(a, "← Back", false);
+            Button home = button(a, "⌂ Home", true);
+            back.setOnClickListener(v -> a.finish());
+            home.setOnClickListener(v -> {
+                android.content.Intent intent = new android.content.Intent(a, MainActivity.class);
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                a.startActivity(intent); a.finish();
+            });
+            addWeighted(nav, back, 1); horizontalGap(nav,8); addWeighted(nav,home,1);
+            add(shell,nav);
+        }
+        a.setContentView(shell);
         return page;
     }
 
@@ -227,24 +244,6 @@ final class Ui {
         parent.addView(v, new LinearLayout.LayoutParams(dp(parent.getContext(), widthDp), 1));
     }
     static void addBottomBack(Activity activity, LinearLayout page, String label) {
-        gap(page, 22);
-        LinearLayout holder = row(activity);
-        holder.setGravity(Gravity.CENTER);
-        Button back = new Button(activity);
-        back.setText("←  " + label);
-        back.setAllCaps(false);
-        back.setTextSize(12 * ProgressStore.fontScale(activity));
-        back.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        back.setTextColor(accentColor(activity));
-        back.setBackground(bg(activity, 0xFFE8F0FF, 20));
-        back.setPadding(dp(activity, 18), dp(activity, 4), dp(activity, 18), dp(activity, 4));
-        back.setMinimumHeight(dp(activity, 36));
-        back.setMinHeight(dp(activity, 36));
-        back.setMinWidth(0);
-        back.setOnClickListener(v -> activity.finish());
-        holder.addView(back, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, dp(activity, 38)));
-        add(page, holder);
         gap(page, 8);
     }
 

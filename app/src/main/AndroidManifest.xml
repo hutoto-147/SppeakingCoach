@@ -16,6 +16,8 @@
         android:roundIcon="@drawable/english_coach_icon"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".JourneyActivity" android:exported="false" />
+        <activity android:name=".PronunciationActivity" android:exported="false" />
         <activity android:name=".LessonLibraryActivity" android:exported="false" />
         <activity android:name=".CourseLessonActivity" android:exported="false" />
         <activity android:name=".CourseAssessmentActivity" android:exported="false" />

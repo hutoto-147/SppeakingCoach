@@ -14,3 +14,6 @@ Upload the contents of this directory (including hidden `.github`) into the exis
 
 ## Remaining limitations
 Not a production-final release: Android build/device tests pending GitHub Actions. Beginner content uses weekly topic templates and needs editorial review; checkpoint pools still draw from daily quiz items. Speaking/writing evaluation is rule-based, not semantic or acoustic. TTS voice availability depends on the device. No external AI service, Room migration, release signing, full accessibility audit or Material 3 migration is included. Debug APK only.
+
+## 0.6.0 update
+GitHub Actions generates the offline MP3 pack using eSpeak and LAME before building. CMUdict is bundled with its license. The short placement is a 20-item screening; the long one uses 60 items. The pronunciation lab uses dictionary phonemes and optional Android recognition, not acoustic scoring. Conversation feedback is heuristic, not generative AI. See README-FA.md and CHANGELOG.md.
