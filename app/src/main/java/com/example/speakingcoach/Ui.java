@@ -13,6 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.content.res.ColorStateList;
+import com.google.android.material.button.MaterialButton;
 
 final class Ui {
     static final int NAVY = Color.rgb(25, 43, 76);
@@ -145,31 +147,77 @@ final class Ui {
     }
 
     static LinearLayout page(Activity a) {
+        return createPage(a, -1);
+    }
+
+    /** Root tab page: content scrolls independently while the four destinations remain fixed. */
+    static LinearLayout tabPage(Activity a, int selectedTab) {
+        return createPage(a, selectedTab);
+    }
+
+    private static LinearLayout createPage(Activity a, int selectedTab) {
         ScrollView scroll = new ScrollView(a);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(dark(a) ? 0xFF171E2A : BG);
         LinearLayout page = column(a);
-        page.setPadding(dp(a, 18), dp(a, 22), dp(a, 18), dp(a, 30));
+        page.setPadding(dp(a, 18), dp(a, 20), dp(a, 18), dp(a, 24));
         scroll.addView(page);
         LinearLayout shell = column(a);
         shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
-        if (!(a instanceof MainActivity)) {
+        if (selectedTab >= 0) {
+            add(shell, tabBar(a, selectedTab));
+        } else if (!(a instanceof MainActivity)) {
             LinearLayout nav = row(a);
-            nav.setPadding(dp(a,12),dp(a,6),dp(a,12),dp(a,6));
+            nav.setPadding(dp(a,10),dp(a,5),dp(a,10),dp(a,5));
             nav.setBackgroundColor(resolveSurface(a, WHITE));
-            Button back = button(a, "← Back", false);
-            Button home = button(a, "⌂ Home", true);
+            Button back = button(a, "← بازگشت", false);
+            Button home = button(a, "⌂ خانه", true);
+            back.setTextSize(12);
+            home.setTextSize(12);
             back.setOnClickListener(v -> a.finish());
-            home.setOnClickListener(v -> {
-                android.content.Intent intent = new android.content.Intent(a, MainActivity.class);
-                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                a.startActivity(intent); a.finish();
-            });
+            home.setOnClickListener(v -> openTab(a, 0));
             addWeighted(nav, back, 1); horizontalGap(nav,8); addWeighted(nav,home,1);
             add(shell,nav);
         }
         a.setContentView(shell);
         return page;
+    }
+
+    private static LinearLayout tabBar(Activity a, int selected) {
+        LinearLayout bar = row(a);
+        bar.setGravity(Gravity.CENTER);
+        bar.setPadding(dp(a,7), dp(a,7), dp(a,7), dp(a,7));
+        bar.setBackgroundColor(resolveSurface(a, WHITE));
+        String[] labels = {"خانه", "مسیر", "تمرین", "کتابخانه"};
+        String[] icons = {"⌂", "◎", "✦", "▤"};
+        for (int i = 0; i < 4; i++) {
+            final int tab = i;
+            LinearLayout item = column(a);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(dp(a,4), dp(a,5), dp(a,4), dp(a,5));
+            boolean active = i == selected;
+            item.setBackground(bg(a, active ? PALE : WHITE, 13));
+            TextView icon = text(a, icons[i], 20, active ? BLUE : MUTED, true);
+            icon.setGravity(Gravity.CENTER);
+            TextView label = text(a, labels[i], 10, active ? BLUE : MUTED, active);
+            label.setGravity(Gravity.CENTER);
+            add(item, icon); add(item, label);
+            item.setClickable(true);
+            item.setOnClickListener(v -> openTab(a, tab));
+            bar.addView(item, new LinearLayout.LayoutParams(0, dp(a,54), 1f));
+        }
+        return bar;
+    }
+
+    private static void openTab(Activity from, int tab) {
+        Class<?> target = tab == 1 ? JourneyActivity.class
+                : tab == 2 ? PracticeHubActivity.class
+                : tab == 3 ? LibraryActivity.class : MainActivity.class;
+        if (from.getClass() == target) return;
+        android.content.Intent intent = new android.content.Intent(from, target);
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        from.startActivity(intent);
+        from.finish();
     }
 
     static LinearLayout card(Context c, int background) {
@@ -189,15 +237,20 @@ final class Ui {
     }
 
     static Button button(Context c, String title, boolean primary) {
-        Button b = new Button(c);
+        MaterialButton b = new MaterialButton(c);
         b.setText(title);
         b.setAllCaps(false);
         b.setTextSize(14 * ProgressStore.fontScale(c));
         b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         b.setTextColor(primary ? WHITE : resolveTextColor(c, NAVY));
-        b.setBackground(bg(c, primary ? accentColor(c) : PALE, 14));
+        b.setBackgroundTintList(ColorStateList.valueOf(resolveSurface(c, primary ? accentColor(c) : PALE)));
+        b.setCornerRadius(dp(c, 14));
+        b.setInsetTop(0); b.setInsetBottom(0);
+        b.setStrokeWidth(primary ? 0 : dp(c, 1));
+        b.setStrokeColor(ColorStateList.valueOf(dark(c) ? 0xFF42516A : BORDER));
+        b.setRippleColor(ColorStateList.valueOf(primary ? 0x33FFFFFF : 0x223970E0));
         b.setPadding(dp(c, 13), dp(c, 8), dp(c, 13), dp(c, 8));
-        b.setMinimumHeight(dp(c, 48));
+        b.setMinimumHeight(dp(c, 46));
         b.setGravity(Gravity.CENTER);
         return b;
     }

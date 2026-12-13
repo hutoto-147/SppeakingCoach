@@ -1,15 +1,80 @@
 package com.example.speakingcoach;
+
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.*;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
 public class PronunciationActivity extends Activity {
     private SpeechHelper speech;
     private EditText target;
     private TextView comparison;
-    @Override protected void onCreate(Bundle b){super.onCreate(b);speech=new SpeechHelper(this);LinearLayout page=Ui.page(this);Ui.add(page,Ui.title(this,"Pronunciation Lab",25));Ui.add(page,Ui.text(this,"CMU Pronouncing Dictionary · American English · ARPAbet. 0 = unstressed, 1 = primary stress, 2 = secondary stress.",13,Ui.MUTED,false));EditText input=new EditText(this);target=input;input.setSingleLine(true);input.setHint("English word");input.setTextColor(Ui.resolveTextColor(this,Ui.INK));Ui.add(page,input);TextView result=Ui.english(this,"",17,Ui.INK,true);Button search=Ui.button(this,"Find pronunciation",true);Ui.add(page,search);Ui.add(page,result);search.setOnClickListener(v->{String word=input.getText().toString().trim().toLowerCase(Locale.US);StringBuilder found=new StringBuilder();try(BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open("cmudict.dict"),StandardCharsets.UTF_8))){String line;while((line=r.readLine())!=null){int split=line.indexOf(' ');if(split<0)continue;String key=line.substring(0,split).replaceFirst("\\(\\d+\\)$","");if(key.equals(word))found.append(line.substring(split+1)).append('\n');}}catch(IOException e){found.append("Dictionary unavailable");}result.setText(found.length()==0?"No entry found":found.toString());});Button play=Ui.button(this,"Listen & repeat",false);play.setOnClickListener(v->speech.speak(input.getText().toString().trim()));Ui.add(page,play);Button record=Ui.button(this,"Speak & compare transcript",true);Ui.add(page,record);comparison=Ui.text(this,"",14,Ui.INK,false);Ui.add(page,comparison);record.setOnClickListener(v->{if(target.getText().toString().trim().isEmpty())return;android.content.Intent i=new android.content.Intent(this,OfflineSpeechActivity.class);i.putExtra("expected",target.getText().toString().trim());startActivity(i);});Ui.add(page,Ui.text(this,"This lab provides reference pronunciations, not acoustic scoring. Repeat aloud and compare with the reference.",13,Ui.MUTED,false));}
-    @Override protected void onActivityResult(int request,int result,android.content.Intent data){super.onActivityResult(request,result,data);if(request!=81||result!=RESULT_OK||data==null||comparison==null)return;java.util.ArrayList<String> list=data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);if(list==null||list.isEmpty())return;String heard=list.get(0);String expected=target.getText().toString().trim();boolean match=heard.trim().equalsIgnoreCase(expected);comparison.setText("Target: "+expected+"\nRecognized: "+heard+"\n"+(match?"Transcript matches.":"Try again and compare the sounds.")+"\nNot a pronunciation score.");}
-    @Override protected void onDestroy(){if(speech!=null)speech.shutdown();super.onDestroy();}
+    private TextView guide;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        speech = new SpeechHelper(this);
+        LinearLayout page = Ui.page(this);
+        Ui.add(page, Ui.title(this, "Pronunciation Lab", 25));
+        Ui.add(page, Ui.text(this,
+                "فرهنگ تلفظ CMU · فونم‌های ARPAbet، تعداد هجا و تکیه واژه. امتیاز آکوستیکی از روی متن تشخیص گفتار ساخته نمی‌شود.",
+                13, Ui.MUTED, false));
+        Ui.gap(page, 12);
+        target = new EditText(this);
+        target.setSingleLine(true);
+        target.setHint("Enter one English word");
+        target.setTextColor(Ui.resolveTextColor(this, Ui.INK));
+        target.setTextDirection(android.view.View.TEXT_DIRECTION_LTR);
+        Ui.add(page, target);
+        Button search = Ui.button(this, "Find pronunciation", true);
+        Ui.add(page, search);
+        guide = Ui.text(this, "تلفظ یک واژه را جست‌وجو کن.", 14, Ui.INK, false);
+        Ui.add(page, guide);
+        search.setOnClickListener(v -> showGuide());
+
+        Button listen = Ui.button(this, "🔊  Listen to reference", false);
+        listen.setOnClickListener(v -> speech.speak(target.getText().toString().trim()));
+        Ui.add(page, listen);
+        Button record = Ui.button(this, "🎙  Speak & compare", true);
+        Ui.add(page, record);
+        comparison = Ui.text(this, "", 13, Ui.INK, false);
+        Ui.add(page, comparison);
+        record.setOnClickListener(v -> {
+            String word = target.getText().toString().trim();
+            if (word.isEmpty()) return;
+            Intent intent = new Intent(this, OfflineSpeechActivity.class);
+            intent.putExtra("expected", word);
+            intent.putExtra("return_text", true);
+            startActivityForResult(intent, 81);
+        });
+        Ui.gap(page, 10);
+        Ui.add(page, Ui.text(this,
+                "این ابزار تکیه و ساختار آوایی مرجع را نشان می‌دهد و متن شنیده‌شده را با واژه مقایسه می‌کند. برای سنجش دقیق کیفیت صدا به مدل آکوستیکی واج‌محور نیاز است.",
+                11, Ui.MUTED, false));
+    }
+
+    private void showGuide() {
+        String word = target.getText().toString().trim();
+        PronunciationGuide.Entry entry = PronunciationGuide.lookup(this, word);
+        if (entry == null) guide.setText("واژه در فرهنگ تلفظ پیدا نشد یا باید فقط یک واژه وارد کنی.");
+        else guide.setText(entry.summary());
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != 81 || result != RESULT_OK || data == null || comparison == null) return;
+        String heard = data.getStringExtra("transcript");
+        if (heard == null || heard.trim().isEmpty()) return;
+        String expected = target.getText().toString().trim();
+        comparison.setText("Target: " + expected + "\nRecognized: " + heard + "\nTranscript similarity: "
+                + WordMatch.percent(expected, heard) + "%\nاین درصد تطابق متن است، نه نمره واقعی تلفظ.");
+    }
+
+    @Override protected void onDestroy() {
+        if (speech != null) speech.shutdown();
+        super.onDestroy();
+    }
 }

@@ -18,6 +18,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".StoryActivity" android:exported="false" />
+        <activity android:name=".PracticeHubActivity" android:exported="false" />
+        <activity android:name=".LibraryActivity" android:exported="false" />
+        <activity android:name=".AudioLibraryActivity" android:exported="false" />
         <activity android:name=".OfflineSpeechActivity" android:exported="false" />
         <activity android:name=".PracticeLibraryActivity" android:exported="false" />
         <activity android:name=".JourneyActivity" android:exported="false" />

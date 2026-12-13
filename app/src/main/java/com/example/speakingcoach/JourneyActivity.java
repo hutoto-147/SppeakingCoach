@@ -13,10 +13,25 @@ public class JourneyActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) { state.putInt("term",selected); super.onSaveInstanceState(state); }
     @Override protected void onResume() { super.onResume(); render(); }
     private void render() {
-        LinearLayout page=Ui.page(this);
+        LinearLayout page=Ui.tabPage(this,1);
         Ui.add(page,Ui.title(this,"Your English Journey",26));
         Ui.add(page,Ui.text(this,"A1 → C1 · 720 days · 120 weeks · 10 terms",13,Ui.MUTED,false));
         Ui.add(page,Ui.progress(this,720,ProgressStore.completedCourseSessions(this),Ui.GREEN));
+        Button report=Ui.button(this,"مشاهده گزارش نمرات و پیشرفت  ←",true);
+        report.setOnClickListener(v->startActivity(new Intent(this,ProgressActivity.class)));
+        Ui.add(page,report); Ui.gap(page,10);
+        LinearLayout badges=Ui.row(this);
+        int[] badgeIds={R.drawable.ic_level_a1,R.drawable.ic_level_a2,R.drawable.ic_level_b1,R.drawable.ic_level_b2,R.drawable.ic_level_c1};
+        for(int i=0;i<5;i++){
+            android.widget.ImageView badge=new android.widget.ImageView(this);
+            badge.setImageResource(badgeIds[i]);
+            badge.setContentDescription(new String[]{"A1","A2","B1","B2","C1"}[i]);
+            LinearLayout holder=Ui.column(this); holder.setGravity(Gravity.CENTER);
+            holder.addView(badge,new LinearLayout.LayoutParams(Ui.dp(this,38),Ui.dp(this,38)));
+            Ui.add(holder,Ui.text(this,new String[]{"A1","A2","B1","B2","C1"}[i],10,Ui.MUTED,true));
+            badges.addView(holder,new LinearLayout.LayoutParams(0,Ui.dp(this,58),1f));
+        }
+        Ui.add(page,badges);
         LinearLayout levels=Ui.row(this);
         String[] names={"A1","A2","B1","B2","C1"};
         for(int i=0;i<5;i++){ final int n=i*2; Button b=Ui.button(this,names[i],selected/2==i); Ui.addWeighted(levels,b,1); b.setOnClickListener(v->{selected=n;render();}); }
