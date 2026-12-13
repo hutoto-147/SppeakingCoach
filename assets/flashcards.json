@@ -1,0 +1,4202 @@
+[
+ {
+  "word": "name",
+  "meaning": "نام",
+  "example": "Topic: Introductions · name",
+  "level": "A1"
+ },
+ {
+  "word": "student",
+  "meaning": "دانشجو",
+  "example": "Topic: Introductions · student",
+  "level": "A1"
+ },
+ {
+  "word": "teacher",
+  "meaning": "معلم",
+  "example": "Topic: Introductions · teacher",
+  "level": "A1"
+ },
+ {
+  "word": "friend",
+  "meaning": "دوست",
+  "example": "Topic: Introductions · friend",
+  "level": "A1"
+ },
+ {
+  "word": "city",
+  "meaning": "شهر",
+  "example": "Topic: Introductions · city",
+  "level": "A1"
+ },
+ {
+  "word": "country",
+  "meaning": "کشور",
+  "example": "Topic: Introductions · country",
+  "level": "A1"
+ },
+ {
+  "word": "mother",
+  "meaning": "مادر",
+  "example": "Topic: Family · mother",
+  "level": "A1"
+ },
+ {
+  "word": "father",
+  "meaning": "پدر",
+  "example": "Topic: Family · father",
+  "level": "A1"
+ },
+ {
+  "word": "sister",
+  "meaning": "خواهر",
+  "example": "Topic: Family · sister",
+  "level": "A1"
+ },
+ {
+  "word": "brother",
+  "meaning": "برادر",
+  "example": "Topic: Family · brother",
+  "level": "A1"
+ },
+ {
+  "word": "parents",
+  "meaning": "والدین",
+  "example": "Topic: Family · parents",
+  "level": "A1"
+ },
+ {
+  "word": "child",
+  "meaning": "کودک",
+  "example": "Topic: Family · child",
+  "level": "A1"
+ },
+ {
+  "word": "one",
+  "meaning": "یک",
+  "example": "Topic: Numbers and age · one",
+  "level": "A1"
+ },
+ {
+  "word": "ten",
+  "meaning": "ده",
+  "example": "Topic: Numbers and age · ten",
+  "level": "A1"
+ },
+ {
+  "word": "twenty",
+  "meaning": "بیست",
+  "example": "Topic: Numbers and age · twenty",
+  "level": "A1"
+ },
+ {
+  "word": "age",
+  "meaning": "سن",
+  "example": "Topic: Numbers and age · age",
+  "level": "A1"
+ },
+ {
+  "word": "number",
+  "meaning": "عدد",
+  "example": "Topic: Numbers and age · number",
+  "level": "A1"
+ },
+ {
+  "word": "year",
+  "meaning": "سال",
+  "example": "Topic: Numbers and age · year",
+  "level": "A1"
+ },
+ {
+  "word": "book",
+  "meaning": "کتاب",
+  "example": "Topic: Classroom · book",
+  "level": "A1"
+ },
+ {
+  "word": "pen",
+  "meaning": "خودکار",
+  "example": "Topic: Classroom · pen",
+  "level": "A1"
+ },
+ {
+  "word": "desk",
+  "meaning": "میز",
+  "example": "Topic: Classroom · desk",
+  "level": "A1"
+ },
+ {
+  "word": "chair",
+  "meaning": "صندلی",
+  "example": "Topic: Classroom · chair",
+  "level": "A1"
+ },
+ {
+  "word": "apple",
+  "meaning": "سیب",
+  "example": "Topic: Classroom · apple",
+  "level": "A1"
+ },
+ {
+  "word": "bag",
+  "meaning": "کیف",
+  "example": "Topic: Classroom · bag",
+  "level": "A1"
+ },
+ {
+  "word": "room",
+  "meaning": "اتاق",
+  "example": "Topic: Home · room",
+  "level": "A1"
+ },
+ {
+  "word": "kitchen",
+  "meaning": "آشپزخانه",
+  "example": "Topic: Home · kitchen",
+  "level": "A1"
+ },
+ {
+  "word": "door",
+  "meaning": "در",
+  "example": "Topic: Home · door",
+  "level": "A1"
+ },
+ {
+  "word": "window",
+  "meaning": "پنجره",
+  "example": "Topic: Home · window",
+  "level": "A1"
+ },
+ {
+  "word": "bed",
+  "meaning": "تخت",
+  "example": "Topic: Home · bed",
+  "level": "A1"
+ },
+ {
+  "word": "house",
+  "meaning": "خانه",
+  "example": "Topic: Home · house",
+  "level": "A1"
+ },
+ {
+  "word": "morning",
+  "meaning": "صبح",
+  "example": "Topic: Daily routine · morning",
+  "level": "A1"
+ },
+ {
+  "word": "breakfast",
+  "meaning": "صبحانه",
+  "example": "Topic: Daily routine · breakfast",
+  "level": "A1"
+ },
+ {
+  "word": "work",
+  "meaning": "کار",
+  "example": "Topic: Daily routine · work",
+  "level": "A1"
+ },
+ {
+  "word": "sleep",
+  "meaning": "خوابیدن",
+  "example": "Topic: Daily routine · sleep",
+  "level": "A1"
+ },
+ {
+  "word": "evening",
+  "meaning": "عصر",
+  "example": "Topic: Daily routine · evening",
+  "level": "A1"
+ },
+ {
+  "word": "clock",
+  "meaning": "ساعت",
+  "example": "Topic: Daily routine · clock",
+  "level": "A1"
+ },
+ {
+  "word": "rice",
+  "meaning": "برنج",
+  "example": "Topic: Food · rice",
+  "level": "A1"
+ },
+ {
+  "word": "bread",
+  "meaning": "نان",
+  "example": "Topic: Food · bread",
+  "level": "A1"
+ },
+ {
+  "word": "milk",
+  "meaning": "شیر",
+  "example": "Topic: Food · milk",
+  "level": "A1"
+ },
+ {
+  "word": "egg",
+  "meaning": "تخم مرغ",
+  "example": "Topic: Food · egg",
+  "level": "A1"
+ },
+ {
+  "word": "cheese",
+  "meaning": "پنیر",
+  "example": "Topic: Food · cheese",
+  "level": "A1"
+ },
+ {
+  "word": "soup",
+  "meaning": "سوپ",
+  "example": "Topic: Food · soup",
+  "level": "A1"
+ },
+ {
+  "word": "tea",
+  "meaning": "چای",
+  "example": "Topic: Drinks · tea",
+  "level": "A1"
+ },
+ {
+  "word": "coffee",
+  "meaning": "قهوه",
+  "example": "Topic: Drinks · coffee",
+  "level": "A1"
+ },
+ {
+  "word": "water",
+  "meaning": "آب",
+  "example": "Topic: Drinks · water",
+  "level": "A1"
+ },
+ {
+  "word": "juice",
+  "meaning": "آبمیوه",
+  "example": "Topic: Drinks · juice",
+  "level": "A1"
+ },
+ {
+  "word": "cup",
+  "meaning": "فنجان",
+  "example": "Topic: Drinks · cup",
+  "level": "A1"
+ },
+ {
+  "word": "glass",
+  "meaning": "لیوان",
+  "example": "Topic: Drinks · glass",
+  "level": "A1"
+ },
+ {
+  "word": "shirt",
+  "meaning": "پیراهن",
+  "example": "Topic: Shopping · shirt",
+  "level": "A1"
+ },
+ {
+  "word": "price",
+  "meaning": "قیمت",
+  "example": "Topic: Shopping · price",
+  "level": "A1"
+ },
+ {
+  "word": "shop",
+  "meaning": "فروشگاه",
+  "example": "Topic: Shopping · shop",
+  "level": "A1"
+ },
+ {
+  "word": "money",
+  "meaning": "پول",
+  "example": "Topic: Shopping · money",
+  "level": "A1"
+ },
+ {
+  "word": "cheap",
+  "meaning": "ارزان",
+  "example": "Topic: Shopping · cheap",
+  "level": "A1"
+ },
+ {
+  "word": "buy",
+  "meaning": "خریدن",
+  "example": "Topic: Shopping · buy",
+  "level": "A1"
+ },
+ {
+  "word": "red",
+  "meaning": "قرمز",
+  "example": "Topic: Colors · red",
+  "level": "A1"
+ },
+ {
+  "word": "blue",
+  "meaning": "آبی",
+  "example": "Topic: Colors · blue",
+  "level": "A1"
+ },
+ {
+  "word": "green",
+  "meaning": "سبز",
+  "example": "Topic: Colors · green",
+  "level": "A1"
+ },
+ {
+  "word": "black",
+  "meaning": "سیاه",
+  "example": "Topic: Colors · black",
+  "level": "A1"
+ },
+ {
+  "word": "white",
+  "meaning": "سفید",
+  "example": "Topic: Colors · white",
+  "level": "A1"
+ },
+ {
+  "word": "yellow",
+  "meaning": "زرد",
+  "example": "Topic: Colors · yellow",
+  "level": "A1"
+ },
+ {
+  "word": "Monday",
+  "meaning": "دوشنبه",
+  "example": "Topic: Days and time · Monday",
+  "level": "A1"
+ },
+ {
+  "word": "Friday",
+  "meaning": "جمعه",
+  "example": "Topic: Days and time · Friday",
+  "level": "A1"
+ },
+ {
+  "word": "week",
+  "meaning": "هفته",
+  "example": "Topic: Days and time · week",
+  "level": "A1"
+ },
+ {
+  "word": "today",
+  "meaning": "امروز",
+  "example": "Topic: Days and time · today",
+  "level": "A1"
+ },
+ {
+  "word": "tomorrow",
+  "meaning": "فردا",
+  "example": "Topic: Days and time · tomorrow",
+  "level": "A1"
+ },
+ {
+  "word": "hour",
+  "meaning": "ساعت",
+  "example": "Topic: Days and time · hour",
+  "level": "A1"
+ },
+ {
+  "word": "swim",
+  "meaning": "شنا کردن",
+  "example": "Topic: Abilities · swim",
+  "level": "A1"
+ },
+ {
+  "word": "run",
+  "meaning": "دویدن",
+  "example": "Topic: Abilities · run",
+  "level": "A1"
+ },
+ {
+  "word": "read",
+  "meaning": "خواندن",
+  "example": "Topic: Abilities · read",
+  "level": "A1"
+ },
+ {
+  "word": "write",
+  "meaning": "نوشتن",
+  "example": "Topic: Abilities · write",
+  "level": "A1"
+ },
+ {
+  "word": "sing",
+  "meaning": "آواز خواندن",
+  "example": "Topic: Abilities · sing",
+  "level": "A1"
+ },
+ {
+  "word": "dance",
+  "meaning": "رقصیدن",
+  "example": "Topic: Abilities · dance",
+  "level": "A1"
+ },
+ {
+  "word": "bank",
+  "meaning": "بانک",
+  "example": "Topic: Places · bank",
+  "level": "A1"
+ },
+ {
+  "word": "park",
+  "meaning": "پارک",
+  "example": "Topic: Places · park",
+  "level": "A1"
+ },
+ {
+  "word": "school",
+  "meaning": "مدرسه",
+  "example": "Topic: Places · school",
+  "level": "A1"
+ },
+ {
+  "word": "street",
+  "meaning": "خیابان",
+  "example": "Topic: Places · street",
+  "level": "A1"
+ },
+ {
+  "word": "hospital",
+  "meaning": "بیمارستان",
+  "example": "Topic: Places · hospital",
+  "level": "A1"
+ },
+ {
+  "word": "market",
+  "meaning": "بازار",
+  "example": "Topic: Places · market",
+  "level": "A1"
+ },
+ {
+  "word": "left",
+  "meaning": "چپ",
+  "example": "Topic: Directions · left",
+  "level": "A1"
+ },
+ {
+  "word": "right",
+  "meaning": "راست",
+  "example": "Topic: Directions · right",
+  "level": "A1"
+ },
+ {
+  "word": "straight",
+  "meaning": "مستقیم",
+  "example": "Topic: Directions · straight",
+  "level": "A1"
+ },
+ {
+  "word": "corner",
+  "meaning": "گوشه",
+  "example": "Topic: Directions · corner",
+  "level": "A1"
+ },
+ {
+  "word": "road",
+  "meaning": "جاده",
+  "example": "Topic: Directions · road",
+  "level": "A1"
+ },
+ {
+  "word": "bridge",
+  "meaning": "پل",
+  "example": "Topic: Directions · bridge",
+  "level": "A1"
+ },
+ {
+  "word": "bus",
+  "meaning": "اتوبوس",
+  "example": "Topic: Transport · bus",
+  "level": "A1"
+ },
+ {
+  "word": "train",
+  "meaning": "قطار",
+  "example": "Topic: Transport · train",
+  "level": "A1"
+ },
+ {
+  "word": "car",
+  "meaning": "ماشین",
+  "example": "Topic: Transport · car",
+  "level": "A1"
+ },
+ {
+  "word": "taxi",
+  "meaning": "تاکسی",
+  "example": "Topic: Transport · taxi",
+  "level": "A1"
+ },
+ {
+  "word": "ticket",
+  "meaning": "بلیط",
+  "example": "Topic: Transport · ticket",
+  "level": "A1"
+ },
+ {
+  "word": "station",
+  "meaning": "ایستگاه",
+  "example": "Topic: Transport · station",
+  "level": "A1"
+ },
+ {
+  "word": "cold",
+  "meaning": "سرد",
+  "example": "Topic: Weather · cold",
+  "level": "A1"
+ },
+ {
+  "word": "hot",
+  "meaning": "گرم",
+  "example": "Topic: Weather · hot",
+  "level": "A1"
+ },
+ {
+  "word": "rain",
+  "meaning": "باران",
+  "example": "Topic: Weather · rain",
+  "level": "A1"
+ },
+ {
+  "word": "snow",
+  "meaning": "برف",
+  "example": "Topic: Weather · snow",
+  "level": "A1"
+ },
+ {
+  "word": "wind",
+  "meaning": "باد",
+  "example": "Topic: Weather · wind",
+  "level": "A1"
+ },
+ {
+  "word": "sun",
+  "meaning": "خورشید",
+  "example": "Topic: Weather · sun",
+  "level": "A1"
+ },
+ {
+  "word": "shoes",
+  "meaning": "کفش",
+  "example": "Topic: Clothes · shoes",
+  "level": "A1"
+ },
+ {
+  "word": "coat",
+  "meaning": "کت",
+  "example": "Topic: Clothes · coat",
+  "level": "A1"
+ },
+ {
+  "word": "hat",
+  "meaning": "کلاه",
+  "example": "Topic: Clothes · hat",
+  "level": "A1"
+ },
+ {
+  "word": "dress",
+  "meaning": "لباس",
+  "example": "Topic: Clothes · dress",
+  "level": "A1"
+ },
+ {
+  "word": "jeans",
+  "meaning": "شلوار جین",
+  "example": "Topic: Clothes · jeans",
+  "level": "A1"
+ },
+ {
+  "word": "socks",
+  "meaning": "جوراب",
+  "example": "Topic: Clothes · socks",
+  "level": "A1"
+ },
+ {
+  "word": "music",
+  "meaning": "موسیقی",
+  "example": "Topic: Hobbies · music",
+  "level": "A1"
+ },
+ {
+  "word": "film",
+  "meaning": "فیلم",
+  "example": "Topic: Hobbies · film",
+  "level": "A1"
+ },
+ {
+  "word": "game",
+  "meaning": "بازی",
+  "example": "Topic: Hobbies · game",
+  "level": "A1"
+ },
+ {
+  "word": "painting",
+  "meaning": "نقاشی",
+  "example": "Topic: Hobbies · painting",
+  "level": "A1"
+ },
+ {
+  "word": "sport",
+  "meaning": "ورزش",
+  "example": "Topic: Hobbies · sport",
+  "level": "A1"
+ },
+ {
+  "word": "reading",
+  "meaning": "مطالعه",
+  "example": "Topic: Hobbies · reading",
+  "level": "A1"
+ },
+ {
+  "word": "cat",
+  "meaning": "گربه",
+  "example": "Topic: Animals · cat",
+  "level": "A1"
+ },
+ {
+  "word": "dog",
+  "meaning": "سگ",
+  "example": "Topic: Animals · dog",
+  "level": "A1"
+ },
+ {
+  "word": "bird",
+  "meaning": "پرنده",
+  "example": "Topic: Animals · bird",
+  "level": "A1"
+ },
+ {
+  "word": "fish",
+  "meaning": "ماهی",
+  "example": "Topic: Animals · fish",
+  "level": "A1"
+ },
+ {
+  "word": "horse",
+  "meaning": "اسب",
+  "example": "Topic: Animals · horse",
+  "level": "A1"
+ },
+ {
+  "word": "leg",
+  "meaning": "پا",
+  "example": "Topic: Animals · leg",
+  "level": "A1"
+ },
+ {
+  "word": "hand",
+  "meaning": "دست",
+  "example": "Topic: Body · hand",
+  "level": "A1"
+ },
+ {
+  "word": "head",
+  "meaning": "سر",
+  "example": "Topic: Body · head",
+  "level": "A1"
+ },
+ {
+  "word": "eye",
+  "meaning": "چشم",
+  "example": "Topic: Body · eye",
+  "level": "A1"
+ },
+ {
+  "word": "ear",
+  "meaning": "گوش",
+  "example": "Topic: Body · ear",
+  "level": "A1"
+ },
+ {
+  "word": "nose",
+  "meaning": "بینی",
+  "example": "Topic: Body · nose",
+  "level": "A1"
+ },
+ {
+  "word": "foot",
+  "meaning": "پا",
+  "example": "Topic: Body · foot",
+  "level": "A1"
+ },
+ {
+  "word": "doctor",
+  "meaning": "پزشک",
+  "example": "Topic: Jobs · doctor",
+  "level": "A1"
+ },
+ {
+  "word": "nurse",
+  "meaning": "پرستار",
+  "example": "Topic: Jobs · nurse",
+  "level": "A1"
+ },
+ {
+  "word": "driver",
+  "meaning": "راننده",
+  "example": "Topic: Jobs · driver",
+  "level": "A1"
+ },
+ {
+  "word": "cook",
+  "meaning": "آشپز",
+  "example": "Topic: Jobs · cook",
+  "level": "A1"
+ },
+ {
+  "word": "office",
+  "meaning": "دفتر",
+  "example": "Topic: Jobs · office",
+  "level": "A1"
+ },
+ {
+  "word": "job",
+  "meaning": "شغل",
+  "example": "Topic: Jobs · job",
+  "level": "A1"
+ },
+ {
+  "word": "often",
+  "meaning": "اغلب",
+  "example": "Topic: Free time · often",
+  "level": "A1"
+ },
+ {
+  "word": "always",
+  "meaning": "همیشه",
+  "example": "Topic: Free time · always",
+  "level": "A1"
+ },
+ {
+  "word": "never",
+  "meaning": "هرگز",
+  "example": "Topic: Free time · never",
+  "level": "A1"
+ },
+ {
+  "word": "sometimes",
+  "meaning": "گاهی",
+  "example": "Topic: Free time · sometimes",
+  "level": "A1"
+ },
+ {
+  "word": "weekend",
+  "meaning": "آخر هفته",
+  "example": "Topic: Free time · weekend",
+  "level": "A1"
+ },
+ {
+  "word": "football",
+  "meaning": "فوتبال",
+  "example": "Topic: Free time · football",
+  "level": "A1"
+ },
+ {
+  "word": "please",
+  "meaning": "لطفاً",
+  "example": "Topic: Requests · please",
+  "level": "A1"
+ },
+ {
+  "word": "help",
+  "meaning": "کمک",
+  "example": "Topic: Requests · help",
+  "level": "A1"
+ },
+ {
+  "word": "open",
+  "meaning": "باز کردن",
+  "example": "Topic: Requests · open",
+  "level": "A1"
+ },
+ {
+  "word": "close",
+  "meaning": "بستن",
+  "example": "Topic: Requests · close",
+  "level": "A1"
+ },
+ {
+  "word": "wait",
+  "meaning": "صبر کردن",
+  "example": "Topic: Requests · wait",
+  "level": "A1"
+ },
+ {
+  "word": "thank",
+  "meaning": "تشکر",
+  "example": "Topic: Requests · thank",
+  "level": "A1"
+ },
+ {
+  "word": "visit",
+  "meaning": "دیدن",
+  "example": "Topic: Plans · visit",
+  "level": "A1"
+ },
+ {
+  "word": "aunt",
+  "meaning": "خاله",
+  "example": "Topic: Plans · aunt",
+  "level": "A1"
+ },
+ {
+  "word": "plan",
+  "meaning": "برنامه",
+  "example": "Topic: Plans · plan",
+  "level": "A1"
+ },
+ {
+  "word": "trip",
+  "meaning": "سفر",
+  "example": "Topic: Plans · trip",
+  "level": "A1"
+ },
+ {
+  "word": "holiday",
+  "meaning": "تعطیلات",
+  "example": "Topic: Plans · holiday",
+  "level": "A1"
+ },
+ {
+  "word": "meet",
+  "meaning": "ملاقات",
+  "example": "Topic: Plans · meet",
+  "level": "A1"
+ },
+ {
+  "word": "yesterday",
+  "meaning": "دیروز",
+  "example": "Topic: Past weekend · yesterday",
+  "level": "A2"
+ },
+ {
+  "word": "weekend",
+  "meaning": "آخر هفته",
+  "example": "Topic: Past weekend · weekend",
+  "level": "A2"
+ },
+ {
+  "word": "film",
+  "meaning": "فیلم",
+  "example": "Topic: Past weekend · film",
+  "level": "A2"
+ },
+ {
+  "word": "visit",
+  "meaning": "دیدار",
+  "example": "Topic: Past weekend · visit",
+  "level": "A2"
+ },
+ {
+  "word": "walk",
+  "meaning": "پیاده روی",
+  "example": "Topic: Past weekend · walk",
+  "level": "A2"
+ },
+ {
+  "word": "stay",
+  "meaning": "ماندن",
+  "example": "Topic: Past weekend · stay",
+  "level": "A2"
+ },
+ {
+  "word": "journey",
+  "meaning": "سفر",
+  "example": "Topic: Travel experiences · journey",
+  "level": "A2"
+ },
+ {
+  "word": "hotel",
+  "meaning": "هتل",
+  "example": "Topic: Travel experiences · hotel",
+  "level": "A2"
+ },
+ {
+  "word": "luggage",
+  "meaning": "چمدان",
+  "example": "Topic: Travel experiences · luggage",
+  "level": "A2"
+ },
+ {
+  "word": "airport",
+  "meaning": "فرودگاه",
+  "example": "Topic: Travel experiences · airport",
+  "level": "A2"
+ },
+ {
+  "word": "flight",
+  "meaning": "پرواز",
+  "example": "Topic: Travel experiences · flight",
+  "level": "A2"
+ },
+ {
+  "word": "arrive",
+  "meaning": "رسیدن",
+  "example": "Topic: Travel experiences · arrive",
+  "level": "A2"
+ },
+ {
+  "word": "menu",
+  "meaning": "منو",
+  "example": "Topic: Restaurant · menu",
+  "level": "A2"
+ },
+ {
+  "word": "order",
+  "meaning": "سفارش",
+  "example": "Topic: Restaurant · order",
+  "level": "A2"
+ },
+ {
+  "word": "meal",
+  "meaning": "وعده",
+  "example": "Topic: Restaurant · meal",
+  "level": "A2"
+ },
+ {
+  "word": "waiter",
+  "meaning": "پیشخدمت",
+  "example": "Topic: Restaurant · waiter",
+  "level": "A2"
+ },
+ {
+  "word": "bill",
+  "meaning": "صورتحساب",
+  "example": "Topic: Restaurant · bill",
+  "level": "A2"
+ },
+ {
+  "word": "dessert",
+  "meaning": "دسر",
+  "example": "Topic: Restaurant · dessert",
+  "level": "A2"
+ },
+ {
+  "word": "fever",
+  "meaning": "تب",
+  "example": "Topic: Health · fever",
+  "level": "A2"
+ },
+ {
+  "word": "cough",
+  "meaning": "سرفه",
+  "example": "Topic: Health · cough",
+  "level": "A2"
+ },
+ {
+  "word": "rest",
+  "meaning": "استراحت",
+  "example": "Topic: Health · rest",
+  "level": "A2"
+ },
+ {
+  "word": "medicine",
+  "meaning": "دارو",
+  "example": "Topic: Health · medicine",
+  "level": "A2"
+ },
+ {
+  "word": "clinic",
+  "meaning": "درمانگاه",
+  "example": "Topic: Health · clinic",
+  "level": "A2"
+ },
+ {
+  "word": "pain",
+  "meaning": "درد",
+  "example": "Topic: Health · pain",
+  "level": "A2"
+ },
+ {
+  "word": "fast",
+  "meaning": "سریع",
+  "example": "Topic: Comparisons · fast",
+  "level": "A2"
+ },
+ {
+  "word": "slow",
+  "meaning": "کند",
+  "example": "Topic: Comparisons · slow",
+  "level": "A2"
+ },
+ {
+  "word": "heavy",
+  "meaning": "سنگین",
+  "example": "Topic: Comparisons · heavy",
+  "level": "A2"
+ },
+ {
+  "word": "light",
+  "meaning": "سبک",
+  "example": "Topic: Comparisons · light",
+  "level": "A2"
+ },
+ {
+  "word": "near",
+  "meaning": "نزدیک",
+  "example": "Topic: Comparisons · near",
+  "level": "A2"
+ },
+ {
+  "word": "far",
+  "meaning": "دور",
+  "example": "Topic: Comparisons · far",
+  "level": "A2"
+ },
+ {
+  "word": "museum",
+  "meaning": "موزه",
+  "example": "Topic: City guide · museum",
+  "level": "A2"
+ },
+ {
+  "word": "square",
+  "meaning": "میدان",
+  "example": "Topic: City guide · square",
+  "level": "A2"
+ },
+ {
+  "word": "library",
+  "meaning": "کتابخانه",
+  "example": "Topic: City guide · library",
+  "level": "A2"
+ },
+ {
+  "word": "theatre",
+  "meaning": "تئاتر",
+  "example": "Topic: City guide · theatre",
+  "level": "A2"
+ },
+ {
+  "word": "centre",
+  "meaning": "مرکز",
+  "example": "Topic: City guide · centre",
+  "level": "A2"
+ },
+ {
+  "word": "building",
+  "meaning": "ساختمان",
+  "example": "Topic: City guide · building",
+  "level": "A2"
+ },
+ {
+  "word": "appointment",
+  "meaning": "قرار",
+  "example": "Topic: Appointments · appointment",
+  "level": "A2"
+ },
+ {
+  "word": "dentist",
+  "meaning": "دندانپزشک",
+  "example": "Topic: Appointments · dentist",
+  "level": "A2"
+ },
+ {
+  "word": "calendar",
+  "meaning": "تقویم",
+  "example": "Topic: Appointments · calendar",
+  "level": "A2"
+ },
+ {
+  "word": "available",
+  "meaning": "در دسترس",
+  "example": "Topic: Appointments · available",
+  "level": "A2"
+ },
+ {
+  "word": "cancel",
+  "meaning": "لغو",
+  "example": "Topic: Appointments · cancel",
+  "level": "A2"
+ },
+ {
+  "word": "reschedule",
+  "meaning": "تغییر زمان",
+  "example": "Topic: Appointments · reschedule",
+  "level": "A2"
+ },
+ {
+  "word": "clean",
+  "meaning": "تمیز کردن",
+  "example": "Topic: Housework · clean",
+  "level": "A2"
+ },
+ {
+  "word": "wash",
+  "meaning": "شستن",
+  "example": "Topic: Housework · wash",
+  "level": "A2"
+ },
+ {
+  "word": "tidy",
+  "meaning": "مرتب کردن",
+  "example": "Topic: Housework · tidy",
+  "level": "A2"
+ },
+ {
+  "word": "floor",
+  "meaning": "کف",
+  "example": "Topic: Housework · floor",
+  "level": "A2"
+ },
+ {
+  "word": "laundry",
+  "meaning": "لباسشویی",
+  "example": "Topic: Housework · laundry",
+  "level": "A2"
+ },
+ {
+  "word": "dishes",
+  "meaning": "ظرف ها",
+  "example": "Topic: Housework · dishes",
+  "level": "A2"
+ },
+ {
+  "word": "flour",
+  "meaning": "آرد",
+  "example": "Topic: Cooking · flour",
+  "level": "A2"
+ },
+ {
+  "word": "sugar",
+  "meaning": "شکر",
+  "example": "Topic: Cooking · sugar",
+  "level": "A2"
+ },
+ {
+  "word": "salt",
+  "meaning": "نمک",
+  "example": "Topic: Cooking · salt",
+  "level": "A2"
+ },
+ {
+  "word": "oil",
+  "meaning": "روغن",
+  "example": "Topic: Cooking · oil",
+  "level": "A2"
+ },
+ {
+  "word": "recipe",
+  "meaning": "دستور پخت",
+  "example": "Topic: Cooking · recipe",
+  "level": "A2"
+ },
+ {
+  "word": "bowl",
+  "meaning": "کاسه",
+  "example": "Topic: Cooking · bowl",
+  "level": "A2"
+ },
+ {
+  "word": "size",
+  "meaning": "اندازه",
+  "example": "Topic: Shopping online · size",
+  "level": "A2"
+ },
+ {
+  "word": "return",
+  "meaning": "مرجوع کردن",
+  "example": "Topic: Shopping online · return",
+  "level": "A2"
+ },
+ {
+  "word": "delivery",
+  "meaning": "تحویل",
+  "example": "Topic: Shopping online · delivery",
+  "level": "A2"
+ },
+ {
+  "word": "parcel",
+  "meaning": "بسته",
+  "example": "Topic: Shopping online · parcel",
+  "level": "A2"
+ },
+ {
+  "word": "receipt",
+  "meaning": "رسید",
+  "example": "Topic: Shopping online · receipt",
+  "level": "A2"
+ },
+ {
+  "word": "refund",
+  "meaning": "بازپرداخت",
+  "example": "Topic: Shopping online · refund",
+  "level": "A2"
+ },
+ {
+  "word": "message",
+  "meaning": "پیام",
+  "example": "Topic: Phone calls · message",
+  "level": "A2"
+ },
+ {
+  "word": "call",
+  "meaning": "تماس",
+  "example": "Topic: Phone calls · call",
+  "level": "A2"
+ },
+ {
+  "word": "repeat",
+  "meaning": "تکرار",
+  "example": "Topic: Phone calls · repeat",
+  "level": "A2"
+ },
+ {
+  "word": "signal",
+  "meaning": "آنتن",
+  "example": "Topic: Phone calls · signal",
+  "level": "A2"
+ },
+ {
+  "word": "number",
+  "meaning": "شماره",
+  "example": "Topic: Phone calls · number",
+  "level": "A2"
+ },
+ {
+  "word": "answer",
+  "meaning": "پاسخ",
+  "example": "Topic: Phone calls · answer",
+  "level": "A2"
+ },
+ {
+  "word": "practice",
+  "meaning": "تمرین",
+  "example": "Topic: Learning · practice",
+  "level": "A2"
+ },
+ {
+  "word": "lesson",
+  "meaning": "درس",
+  "example": "Topic: Learning · lesson",
+  "level": "A2"
+ },
+ {
+  "word": "improve",
+  "meaning": "بهبود",
+  "example": "Topic: Learning · improve",
+  "level": "A2"
+ },
+ {
+  "word": "remember",
+  "meaning": "به خاطر سپردن",
+  "example": "Topic: Learning · remember",
+  "level": "A2"
+ },
+ {
+  "word": "mistake",
+  "meaning": "اشتباه",
+  "example": "Topic: Learning · mistake",
+  "level": "A2"
+ },
+ {
+  "word": "language",
+  "meaning": "زبان",
+  "example": "Topic: Learning · language",
+  "level": "A2"
+ },
+ {
+  "word": "move",
+  "meaning": "نقل مکان",
+  "example": "Topic: Life changes · move",
+  "level": "A2"
+ },
+ {
+  "word": "change",
+  "meaning": "تغییر",
+  "example": "Topic: Life changes · change",
+  "level": "A2"
+ },
+ {
+  "word": "neighbour",
+  "meaning": "همسایه",
+  "example": "Topic: Life changes · neighbour",
+  "level": "A2"
+ },
+ {
+  "word": "village",
+  "meaning": "روستا",
+  "example": "Topic: Life changes · village",
+  "level": "A2"
+ },
+ {
+  "word": "habit",
+  "meaning": "عادت",
+  "example": "Topic: Life changes · habit",
+  "level": "A2"
+ },
+ {
+  "word": "childhood",
+  "meaning": "کودکی",
+  "example": "Topic: Life changes · childhood",
+  "level": "A2"
+ },
+ {
+  "word": "experience",
+  "meaning": "تجربه",
+  "example": "Topic: Experiences · experience",
+  "level": "A2"
+ },
+ {
+  "word": "abroad",
+  "meaning": "خارج",
+  "example": "Topic: Experiences · abroad",
+  "level": "A2"
+ },
+ {
+  "word": "ever",
+  "meaning": "تا به حال",
+  "example": "Topic: Experiences · ever",
+  "level": "A2"
+ },
+ {
+  "word": "never",
+  "meaning": "هرگز",
+  "example": "Topic: Experiences · never",
+  "level": "A2"
+ },
+ {
+  "word": "already",
+  "meaning": "قبلاً",
+  "example": "Topic: Experiences · already",
+  "level": "A2"
+ },
+ {
+  "word": "yet",
+  "meaning": "هنوز",
+  "example": "Topic: Experiences · yet",
+  "level": "A2"
+ },
+ {
+  "word": "story",
+  "meaning": "داستان",
+  "example": "Topic: Stories · story",
+  "level": "A2"
+ },
+ {
+  "word": "suddenly",
+  "meaning": "ناگهان",
+  "example": "Topic: Stories · suddenly",
+  "level": "A2"
+ },
+ {
+  "word": "while",
+  "meaning": "در حالی که",
+  "example": "Topic: Stories · while",
+  "level": "A2"
+ },
+ {
+  "word": "noise",
+  "meaning": "صدا",
+  "example": "Topic: Stories · noise",
+  "level": "A2"
+ },
+ {
+  "word": "happen",
+  "meaning": "رخ دادن",
+  "example": "Topic: Stories · happen",
+  "level": "A2"
+ },
+ {
+  "word": "phone",
+  "meaning": "تلفن",
+  "example": "Topic: Stories · phone",
+  "level": "A2"
+ },
+ {
+  "word": "forecast",
+  "meaning": "پیش بینی",
+  "example": "Topic: Future predictions · forecast",
+  "level": "A2"
+ },
+ {
+  "word": "cloud",
+  "meaning": "ابر",
+  "example": "Topic: Future predictions · cloud",
+  "level": "A2"
+ },
+ {
+  "word": "storm",
+  "meaning": "طوفان",
+  "example": "Topic: Future predictions · storm",
+  "level": "A2"
+ },
+ {
+  "word": "temperature",
+  "meaning": "دما",
+  "example": "Topic: Future predictions · temperature",
+  "level": "A2"
+ },
+ {
+  "word": "weather",
+  "meaning": "هوا",
+  "example": "Topic: Future predictions · weather",
+  "level": "A2"
+ },
+ {
+  "word": "umbrella",
+  "meaning": "چتر",
+  "example": "Topic: Future predictions · umbrella",
+  "level": "A2"
+ },
+ {
+  "word": "invite",
+  "meaning": "دعوت",
+  "example": "Topic: Invitations · invite",
+  "level": "A2"
+ },
+ {
+  "word": "party",
+  "meaning": "مهمانی",
+  "example": "Topic: Invitations · party",
+  "level": "A2"
+ },
+ {
+  "word": "guest",
+  "meaning": "مهمان",
+  "example": "Topic: Invitations · guest",
+  "level": "A2"
+ },
+ {
+  "word": "accept",
+  "meaning": "پذیرفتن",
+  "example": "Topic: Invitations · accept",
+  "level": "A2"
+ },
+ {
+  "word": "decline",
+  "meaning": "رد کردن",
+  "example": "Topic: Invitations · decline",
+  "level": "A2"
+ },
+ {
+  "word": "celebrate",
+  "meaning": "جشن گرفتن",
+  "example": "Topic: Invitations · celebrate",
+  "level": "A2"
+ },
+ {
+  "word": "meeting",
+  "meaning": "جلسه",
+  "example": "Topic: Work · meeting",
+  "level": "A2"
+ },
+ {
+  "word": "manager",
+  "meaning": "مدیر",
+  "example": "Topic: Work · manager",
+  "level": "A2"
+ },
+ {
+  "word": "rule",
+  "meaning": "قانون",
+  "example": "Topic: Work · rule",
+  "level": "A2"
+ },
+ {
+  "word": "helmet",
+  "meaning": "کلاه ایمنی",
+  "example": "Topic: Work · helmet",
+  "level": "A2"
+ },
+ {
+  "word": "task",
+  "meaning": "وظیفه",
+  "example": "Topic: Work · task",
+  "level": "A2"
+ },
+ {
+  "word": "shift",
+  "meaning": "شیفت",
+  "example": "Topic: Work · shift",
+  "level": "A2"
+ },
+ {
+  "word": "save",
+  "meaning": "پس انداز",
+  "example": "Topic: Money · save",
+  "level": "A2"
+ },
+ {
+  "word": "spend",
+  "meaning": "خرج کردن",
+  "example": "Topic: Money · spend",
+  "level": "A2"
+ },
+ {
+  "word": "budget",
+  "meaning": "بودجه",
+  "example": "Topic: Money · budget",
+  "level": "A2"
+ },
+ {
+  "word": "earn",
+  "meaning": "درآمد داشتن",
+  "example": "Topic: Money · earn",
+  "level": "A2"
+ },
+ {
+  "word": "borrow",
+  "meaning": "قرض گرفتن",
+  "example": "Topic: Money · borrow",
+  "level": "A2"
+ },
+ {
+  "word": "lend",
+  "meaning": "قرض دادن",
+  "example": "Topic: Money · lend",
+  "level": "A2"
+ },
+ {
+  "word": "recycle",
+  "meaning": "بازیافت",
+  "example": "Topic: Environment · recycle",
+  "level": "A2"
+ },
+ {
+  "word": "plastic",
+  "meaning": "پلاستیک",
+  "example": "Topic: Environment · plastic",
+  "level": "A2"
+ },
+ {
+  "word": "waste",
+  "meaning": "هدر دادن",
+  "example": "Topic: Environment · waste",
+  "level": "A2"
+ },
+ {
+  "word": "energy",
+  "meaning": "انرژی",
+  "example": "Topic: Environment · energy",
+  "level": "A2"
+ },
+ {
+  "word": "pollution",
+  "meaning": "آلودگی",
+  "example": "Topic: Environment · pollution",
+  "level": "A2"
+ },
+ {
+  "word": "bin",
+  "meaning": "سطل",
+  "example": "Topic: Environment · bin",
+  "level": "A2"
+ },
+ {
+  "word": "news",
+  "meaning": "خبر",
+  "example": "Topic: News · news",
+  "level": "A2"
+ },
+ {
+  "word": "report",
+  "meaning": "گزارش",
+  "example": "Topic: News · report",
+  "level": "A2"
+ },
+ {
+  "word": "event",
+  "meaning": "رویداد",
+  "example": "Topic: News · event",
+  "level": "A2"
+ },
+ {
+  "word": "article",
+  "meaning": "مقاله",
+  "example": "Topic: News · article",
+  "level": "A2"
+ },
+ {
+  "word": "headline",
+  "meaning": "تیتر",
+  "example": "Topic: News · headline",
+  "level": "A2"
+ },
+ {
+  "word": "interview",
+  "meaning": "مصاحبه",
+  "example": "Topic: News · interview",
+  "level": "A2"
+ },
+ {
+  "word": "device",
+  "meaning": "دستگاه",
+  "example": "Topic: Technology · device",
+  "level": "A2"
+ },
+ {
+  "word": "charger",
+  "meaning": "شارژر",
+  "example": "Topic: Technology · charger",
+  "level": "A2"
+ },
+ {
+  "word": "screen",
+  "meaning": "صفحه",
+  "example": "Topic: Technology · screen",
+  "level": "A2"
+ },
+ {
+  "word": "keyboard",
+  "meaning": "صفحه کلید",
+  "example": "Topic: Technology · keyboard",
+  "level": "A2"
+ },
+ {
+  "word": "download",
+  "meaning": "بارگیری",
+  "example": "Topic: Technology · download",
+  "level": "A2"
+ },
+ {
+  "word": "password",
+  "meaning": "رمز",
+  "example": "Topic: Technology · password",
+  "level": "A2"
+ },
+ {
+  "word": "opinion",
+  "meaning": "نظر",
+  "example": "Topic: Opinions · opinion",
+  "level": "A2"
+ },
+ {
+  "word": "agree",
+  "meaning": "موافق بودن",
+  "example": "Topic: Opinions · agree",
+  "level": "A2"
+ },
+ {
+  "word": "reason",
+  "meaning": "دلیل",
+  "example": "Topic: Opinions · reason",
+  "level": "A2"
+ },
+ {
+  "word": "choice",
+  "meaning": "انتخاب",
+  "example": "Topic: Opinions · choice",
+  "level": "A2"
+ },
+ {
+  "word": "prefer",
+  "meaning": "ترجیح دادن",
+  "example": "Topic: Opinions · prefer",
+  "level": "A2"
+ },
+ {
+  "word": "advantage",
+  "meaning": "مزیت",
+  "example": "Topic: Opinions · advantage",
+  "level": "A2"
+ },
+ {
+  "word": "goal",
+  "meaning": "هدف",
+  "example": "Topic: Goals · goal",
+  "level": "A2"
+ },
+ {
+  "word": "progress",
+  "meaning": "پیشرفت",
+  "example": "Topic: Goals · progress",
+  "level": "A2"
+ },
+ {
+  "word": "skill",
+  "meaning": "مهارت",
+  "example": "Topic: Goals · skill",
+  "level": "A2"
+ },
+ {
+  "word": "effort",
+  "meaning": "تلاش",
+  "example": "Topic: Goals · effort",
+  "level": "A2"
+ },
+ {
+  "word": "success",
+  "meaning": "موفقیت",
+  "example": "Topic: Goals · success",
+  "level": "A2"
+ },
+ {
+  "word": "challenge",
+  "meaning": "چالش",
+  "example": "Topic: Goals · challenge",
+  "level": "A2"
+ },
+ {
+  "word": "routine",
+  "meaning": "روال روزانه",
+  "example": "A short morning routine helps me focus.",
+  "level": "B1"
+ },
+ {
+  "word": "prioritize",
+  "meaning": "اولویت‌بندی کردن",
+  "example": "I prioritize important tasks first.",
+  "level": "B1"
+ },
+ {
+  "word": "deadline",
+  "meaning": "مهلت انجام کار",
+  "example": "The deadline is Friday.",
+  "level": "B1"
+ },
+ {
+  "word": "distraction",
+  "meaning": "عامل حواس‌پرتی",
+  "example": "Notifications are a common distraction.",
+  "level": "B1"
+ },
+ {
+  "word": "schedule",
+  "meaning": "برنامه زمانی",
+  "example": "My schedule changes every week.",
+  "level": "B1"
+ },
+ {
+  "word": "efficient",
+  "meaning": "کارآمد",
+  "example": "A clear plan makes work more efficient.",
+  "level": "B1"
+ },
+ {
+  "word": "experience",
+  "meaning": "تجربه",
+  "example": "It was a valuable experience.",
+  "level": "B1"
+ },
+ {
+  "word": "achievement",
+  "meaning": "دستاورد",
+  "example": "Finishing the course was a big achievement.",
+  "level": "B1"
+ },
+ {
+  "word": "recently",
+  "meaning": "اخیراً",
+  "example": "I have recently changed my routine.",
+  "level": "B1"
+ },
+ {
+  "word": "ever",
+  "meaning": "تا به حال",
+  "example": "Have you ever tried skiing?",
+  "level": "B1"
+ },
+ {
+  "word": "already",
+  "meaning": "قبلاً / تا الان",
+  "example": "She has already sent the email.",
+  "level": "B1"
+ },
+ {
+  "word": "yet",
+  "meaning": "هنوز / تا الان",
+  "example": "I haven’t received a reply yet.",
+  "level": "B1"
+ },
+ {
+  "word": "suddenly",
+  "meaning": "ناگهان",
+  "example": "Suddenly, the lights went out.",
+  "level": "B1"
+ },
+ {
+  "word": "meanwhile",
+  "meaning": "در همین حین",
+  "example": "Meanwhile, the team was preparing the room.",
+  "level": "B1"
+ },
+ {
+  "word": "unexpected",
+  "meaning": "غیرمنتظره",
+  "example": "It was an unexpected problem.",
+  "level": "B1"
+ },
+ {
+  "word": "witness",
+  "meaning": "شاهد بودن",
+  "example": "I witnessed the whole event.",
+  "level": "B1"
+ },
+ {
+  "word": "fortunately",
+  "meaning": "خوشبختانه",
+  "example": "Fortunately, nobody was hurt.",
+  "level": "B1"
+ },
+ {
+  "word": "eventually",
+  "meaning": "سرانجام",
+  "example": "Eventually, we found the right address.",
+  "level": "B1"
+ },
+ {
+  "word": "arrangement",
+  "meaning": "قرار و هماهنگی",
+  "example": "We have an arrangement for Friday.",
+  "level": "B1"
+ },
+ {
+  "word": "intention",
+  "meaning": "قصد",
+  "example": "My intention is to improve my English.",
+  "level": "B1"
+ },
+ {
+  "word": "forecast",
+  "meaning": "پیش‌بینی",
+  "example": "The forecast says it will rain.",
+  "level": "B1"
+ },
+ {
+  "word": "available",
+  "meaning": "در دسترس",
+  "example": "Are you available tomorrow?",
+  "level": "B1"
+ },
+ {
+  "word": "reschedule",
+  "meaning": "تغییر زمان قرار",
+  "example": "We need to reschedule the call.",
+  "level": "B1"
+ },
+ {
+  "word": "confirm",
+  "meaning": "تأیید کردن",
+  "example": "Please confirm the booking.",
+  "level": "B1"
+ },
+ {
+  "word": "symptom",
+  "meaning": "نشانه بیماری",
+  "example": "A headache can be a symptom of stress.",
+  "level": "B1"
+ },
+ {
+  "word": "recovery",
+  "meaning": "بهبودی",
+  "example": "Rest is important for recovery.",
+  "level": "B1"
+ },
+ {
+  "word": "balanced",
+  "meaning": "متعادل",
+  "example": "Try to eat a balanced diet.",
+  "level": "B1"
+ },
+ {
+  "word": "avoid",
+  "meaning": "پرهیز کردن",
+  "example": "You should avoid too much sugar.",
+  "level": "B1"
+ },
+ {
+  "word": "prescription",
+  "meaning": "نسخه پزشکی",
+  "example": "Follow the prescription carefully.",
+  "level": "B1"
+ },
+ {
+  "word": "requirement",
+  "meaning": "الزام",
+  "example": "Regular exercise is a basic requirement for good health.",
+  "level": "B1"
+ },
+ {
+  "word": "destination",
+  "meaning": "مقصد",
+  "example": "Our final destination is Yazd.",
+  "level": "B1"
+ },
+ {
+  "word": "convenient",
+  "meaning": "راحت و مناسب",
+  "example": "The metro is more convenient.",
+  "level": "B1"
+ },
+ {
+  "word": "crowded",
+  "meaning": "شلوغ",
+  "example": "The station gets crowded at rush hour.",
+  "level": "B1"
+ },
+ {
+  "word": "departure",
+  "meaning": "حرکت / عزیمت",
+  "example": "Our departure is at six.",
+  "level": "B1"
+ },
+ {
+  "word": "nearby",
+  "meaning": "نزدیک",
+  "example": "There is a nearby bus stop.",
+  "level": "B1"
+ },
+ {
+  "word": "route",
+  "meaning": "مسیر",
+  "example": "This route avoids heavy traffic.",
+  "level": "B1"
+ },
+ {
+  "word": "concentrate",
+  "meaning": "تمرکز کردن",
+  "example": "I concentrate better in a quiet room.",
+  "level": "B1"
+ },
+ {
+  "word": "assignment",
+  "meaning": "تکلیف",
+  "example": "The assignment is due tomorrow.",
+  "level": "B1"
+ },
+ {
+  "word": "improve",
+  "meaning": "بهبود دادن",
+  "example": "Practice helps you improve.",
+  "level": "B1"
+ },
+ {
+  "word": "attend",
+  "meaning": "شرکت کردن",
+  "example": "I attend a weekly workshop.",
+  "level": "B1"
+ },
+ {
+  "word": "manage",
+  "meaning": "مدیریت کردن",
+  "example": "She manages her time well.",
+  "level": "B1"
+ },
+ {
+  "word": "skill",
+  "meaning": "مهارت",
+  "example": "Communication is an important skill.",
+  "level": "B1"
+ },
+ {
+  "word": "reliable",
+  "meaning": "قابل اعتماد",
+  "example": "She is a reliable colleague.",
+  "level": "B1"
+ },
+ {
+  "word": "supportive",
+  "meaning": "حمایت‌گر",
+  "example": "My family is very supportive.",
+  "level": "B1"
+ },
+ {
+  "word": "misunderstanding",
+  "meaning": "سوءتفاهم",
+  "example": "A clear message prevents misunderstanding.",
+  "level": "B1"
+ },
+ {
+  "word": "appreciate",
+  "meaning": "قدردانی کردن",
+  "example": "I appreciate your honesty.",
+  "level": "B1"
+ },
+ {
+  "word": "boundary",
+  "meaning": "مرز شخصی",
+  "example": "Healthy boundaries are important.",
+  "level": "B1"
+ },
+ {
+  "word": "respectful",
+  "meaning": "محترمانه",
+  "example": "Keep your feedback respectful.",
+  "level": "B1"
+ },
+ {
+  "word": "refund",
+  "meaning": "بازپرداخت",
+  "example": "I would like to request a refund.",
+  "level": "B1"
+ },
+ {
+  "word": "receipt",
+  "meaning": "رسید",
+  "example": "Please keep your receipt.",
+  "level": "B1"
+ },
+ {
+  "word": "quantity",
+  "meaning": "مقدار",
+  "example": "Check the quantity before paying.",
+  "level": "B1"
+ },
+ {
+  "word": "affordable",
+  "meaning": "مقرون‌به‌صرفه",
+  "example": "The service is affordable.",
+  "level": "B1"
+ },
+ {
+  "word": "in stock",
+  "meaning": "موجود",
+  "example": "This size is currently in stock.",
+  "level": "B1"
+ },
+ {
+  "word": "customer service",
+  "meaning": "خدمات مشتریان",
+  "example": "Customer service replied quickly.",
+  "level": "B1"
+ },
+ {
+  "word": "device",
+  "meaning": "دستگاه",
+  "example": "Turn off your device before sleeping.",
+  "level": "B1"
+ },
+ {
+  "word": "update",
+  "meaning": "به‌روزرسانی",
+  "example": "The update fixed the problem.",
+  "level": "B1"
+ },
+ {
+  "word": "privacy",
+  "meaning": "حریم خصوصی",
+  "example": "Privacy matters online.",
+  "level": "B1"
+ },
+ {
+  "word": "access",
+  "meaning": "دسترسی",
+  "example": "I cannot access the file.",
+  "level": "B1"
+ },
+ {
+  "word": "backup",
+  "meaning": "نسخه پشتیبان",
+  "example": "Keep a backup of important files.",
+  "level": "B1"
+ },
+ {
+  "word": "recycle",
+  "meaning": "بازیافت کردن",
+  "example": "We recycle paper and glass.",
+  "level": "B1"
+ },
+ {
+  "word": "waste",
+  "meaning": "زباله / هدر دادن",
+  "example": "Food waste is a serious issue.",
+  "level": "B1"
+ },
+ {
+  "word": "reduce",
+  "meaning": "کاهش دادن",
+  "example": "We should reduce plastic use.",
+  "level": "B1"
+ },
+ {
+  "word": "community",
+  "meaning": "جامعه محلی",
+  "example": "The community organised a clean-up.",
+  "level": "B1"
+ },
+ {
+  "word": "volunteer",
+  "meaning": "داوطلب",
+  "example": "Local volunteers planted trees.",
+  "level": "B1"
+ },
+ {
+  "word": "resource",
+  "meaning": "منبع",
+  "example": "Water is a limited resource.",
+  "level": "B1"
+ },
+ {
+  "word": "review",
+  "meaning": "مرور",
+  "example": "Review your notes before the test.",
+  "level": "B1"
+ },
+ {
+  "word": "progress",
+  "meaning": "پیشرفت",
+  "example": "Your progress is visible.",
+  "level": "B1"
+ },
+ {
+  "word": "challenge",
+  "meaning": "چالش",
+  "example": "The final task is a challenge.",
+  "level": "B1"
+ },
+ {
+  "word": "strength",
+  "meaning": "نقطه قوت",
+  "example": "Listening is one of my strengths.",
+  "level": "B1"
+ },
+ {
+  "word": "weakness",
+  "meaning": "نقطه ضعف",
+  "example": "I will work on this weakness.",
+  "level": "B1"
+ },
+ {
+  "word": "prepare",
+  "meaning": "آماده شدن",
+  "example": "Prepare a realistic study plan.",
+  "level": "B1"
+ },
+ {
+  "word": "viewpoint",
+  "meaning": "دیدگاه",
+  "example": "I understand your viewpoint.",
+  "level": "B1+"
+ },
+ {
+  "word": "evidence",
+  "meaning": "شواهد",
+  "example": "We need evidence for this claim.",
+  "level": "B1+"
+ },
+ {
+  "word": "claim",
+  "meaning": "ادعا",
+  "example": "The claim needs support.",
+  "level": "B1+"
+ },
+ {
+  "word": "counterargument",
+  "meaning": "استدلال مخالف",
+  "example": "A good debate considers a counterargument.",
+  "level": "B1+"
+ },
+ {
+  "word": "persuade",
+  "meaning": "متقاعد کردن",
+  "example": "Facts can persuade an audience.",
+  "level": "B1+"
+ },
+ {
+  "word": "balanced",
+  "meaning": "متعادل",
+  "example": "Give a balanced opinion.",
+  "level": "B1+"
+ },
+ {
+  "word": "option",
+  "meaning": "گزینه",
+  "example": "We have three options.",
+  "level": "B1+"
+ },
+ {
+  "word": "consequence",
+  "meaning": "پیامد",
+  "example": "Every decision has a consequence.",
+  "level": "B1+"
+ },
+ {
+  "word": "trade-off",
+  "meaning": "مبادله و بده‌بستان",
+  "example": "There is a trade-off between speed and quality.",
+  "level": "B1+"
+ },
+ {
+  "word": "feasible",
+  "meaning": "عملی و شدنی",
+  "example": "The idea is feasible.",
+  "level": "B1+"
+ },
+ {
+  "word": "priority",
+  "meaning": "اولویت",
+  "example": "Safety is our first priority.",
+  "level": "B1+"
+ },
+ {
+  "word": "evaluate",
+  "meaning": "ارزیابی کردن",
+  "example": "We should evaluate each option.",
+  "level": "B1+"
+ },
+ {
+  "word": "headline",
+  "meaning": "تیتر",
+  "example": "The headline was misleading.",
+  "level": "B1+"
+ },
+ {
+  "word": "source",
+  "meaning": "منبع",
+  "example": "Check the original source.",
+  "level": "B1+"
+ },
+ {
+  "word": "announce",
+  "meaning": "اعلام کردن",
+  "example": "The company announced a new plan.",
+  "level": "B1+"
+ },
+ {
+  "word": "confirm",
+  "meaning": "تأیید کردن",
+  "example": "Officials confirmed the result.",
+  "level": "B1+"
+ },
+ {
+  "word": "report",
+  "meaning": "گزارش دادن",
+  "example": "Several outlets reported the event.",
+  "level": "B1+"
+ },
+ {
+  "word": "accurate",
+  "meaning": "دقیق",
+  "example": "The information is accurate.",
+  "level": "B1+"
+ },
+ {
+  "word": "exhibition",
+  "meaning": "نمایشگاه",
+  "example": "The exhibition opens on Monday.",
+  "level": "B1+"
+ },
+ {
+  "word": "inspiring",
+  "meaning": "الهام‌بخش",
+  "example": "The film was inspiring.",
+  "level": "B1+"
+ },
+ {
+  "word": "audience",
+  "meaning": "مخاطبان",
+  "example": "The audience applauded.",
+  "level": "B1+"
+ },
+ {
+  "word": "creative",
+  "meaning": "خلاق",
+  "example": "She has a creative approach.",
+  "level": "B1+"
+ },
+ {
+  "word": "performance",
+  "meaning": "اجرا",
+  "example": "The performance lasted an hour.",
+  "level": "B1+"
+ },
+ {
+  "word": "atmosphere",
+  "meaning": "فضا",
+  "example": "The gallery had a calm atmosphere.",
+  "level": "B1+"
+ },
+ {
+  "word": "agenda",
+  "meaning": "دستور جلسه",
+  "example": "The agenda has four items.",
+  "level": "B1+"
+ },
+ {
+  "word": "clarify",
+  "meaning": "روشن کردن",
+  "example": "Could you clarify the deadline?",
+  "level": "B1+"
+ },
+ {
+  "word": "proposal",
+  "meaning": "پیشنهاد",
+  "example": "We reviewed the proposal.",
+  "level": "B1+"
+ },
+ {
+  "word": "allocate",
+  "meaning": "اختصاص دادن",
+  "example": "We need to allocate more time.",
+  "level": "B1+"
+ },
+ {
+  "word": "follow-up",
+  "meaning": "پیگیری",
+  "example": "I will send a follow-up email.",
+  "level": "B1+"
+ },
+ {
+  "word": "consensus",
+  "meaning": "توافق جمعی",
+  "example": "The team reached a consensus.",
+  "level": "B1+"
+ },
+ {
+  "word": "curriculum",
+  "meaning": "برنامه درسی",
+  "example": "The curriculum includes practical tasks.",
+  "level": "B1+"
+ },
+ {
+  "word": "assessment",
+  "meaning": "ارزیابی",
+  "example": "Assessment helps identify gaps.",
+  "level": "B1+"
+ },
+ {
+  "word": "feedback",
+  "meaning": "بازخورد",
+  "example": "Students receive feedback weekly.",
+  "level": "B1+"
+ },
+ {
+  "word": "enrol",
+  "meaning": "ثبت‌نام کردن",
+  "example": "You can enrol online.",
+  "level": "B1+"
+ },
+ {
+  "word": "resource",
+  "meaning": "منبع آموزشی",
+  "example": "The resource is available offline.",
+  "level": "B1+"
+ },
+ {
+  "word": "progress",
+  "meaning": "پیشرفت",
+  "example": "Progress is reviewed monthly.",
+  "level": "B1+"
+ },
+ {
+  "word": "experiment",
+  "meaning": "آزمایش",
+  "example": "The experiment took two weeks.",
+  "level": "B1+"
+ },
+ {
+  "word": "likely",
+  "meaning": "محتمل",
+  "example": "The result is likely to change.",
+  "level": "B1+"
+ },
+ {
+  "word": "device",
+  "meaning": "دستگاه",
+  "example": "The device measures pressure.",
+  "level": "B1+"
+ },
+ {
+  "word": "breakthrough",
+  "meaning": "دستاورد بزرگ",
+  "example": "The discovery was a breakthrough.",
+  "level": "B1+"
+ },
+ {
+  "word": "uncertain",
+  "meaning": "نامطمئن",
+  "example": "The cause is still uncertain.",
+  "level": "B1+"
+ },
+ {
+  "word": "budget",
+  "meaning": "بودجه",
+  "example": "We need to stay within budget.",
+  "level": "B1+"
+ },
+ {
+  "word": "expense",
+  "meaning": "هزینه",
+  "example": "Travel is our biggest expense.",
+  "level": "B1+"
+ },
+ {
+  "word": "savings",
+  "meaning": "پس‌انداز",
+  "example": "She uses her savings carefully.",
+  "level": "B1+"
+ },
+ {
+  "word": "purchase",
+  "meaning": "خرید",
+  "example": "It was an expensive purchase.",
+  "level": "B1+"
+ },
+ {
+  "word": "value",
+  "meaning": "ارزش",
+  "example": "This product offers good value.",
+  "level": "B1+"
+ },
+ {
+  "word": "regret",
+  "meaning": "پشیمانی",
+  "example": "He regrets buying it too quickly.",
+  "level": "B1+"
+ },
+ {
+  "word": "inclusion",
+  "meaning": "فراگیری",
+  "example": "Inclusion benefits the whole community.",
+  "level": "B1+"
+ },
+ {
+  "word": "accessibility",
+  "meaning": "دسترس‌پذیری",
+  "example": "Accessibility should be considered early.",
+  "level": "B1+"
+ },
+ {
+  "word": "barrier",
+  "meaning": "مانع",
+  "example": "Language can be a barrier.",
+  "level": "B1+"
+ },
+ {
+  "word": "equal",
+  "meaning": "برابر",
+  "example": "Everyone deserves equal access.",
+  "level": "B1+"
+ },
+ {
+  "word": "awareness",
+  "meaning": "آگاهی",
+  "example": "The campaign raised awareness.",
+  "level": "B1+"
+ },
+ {
+  "word": "participate",
+  "meaning": "مشارکت کردن",
+  "example": "More residents participated this year.",
+  "level": "B1+"
+ },
+ {
+  "word": "custom",
+  "meaning": "رسم",
+  "example": "It is a local custom.",
+  "level": "B1+"
+ },
+ {
+  "word": "heritage",
+  "meaning": "میراث",
+  "example": "The city has a rich heritage.",
+  "level": "B1+"
+ },
+ {
+  "word": "local",
+  "meaning": "محلی",
+  "example": "We tried local food.",
+  "level": "B1+"
+ },
+ {
+  "word": "discover",
+  "meaning": "کشف کردن",
+  "example": "We discovered a quiet village.",
+  "level": "B1+"
+ },
+ {
+  "word": "memorable",
+  "meaning": "به‌یادماندنی",
+  "example": "It was a memorable trip.",
+  "level": "B1+"
+ },
+ {
+  "word": "reservation",
+  "meaning": "رزرو",
+  "example": "I had made a reservation online.",
+  "level": "B1+"
+ },
+ {
+  "word": "burnout",
+  "meaning": "فرسودگی",
+  "example": "Burnout can affect concentration.",
+  "level": "B1+"
+ },
+ {
+  "word": "recover",
+  "meaning": "بهبود یافتن",
+  "example": "It takes time to recover.",
+  "level": "B1+"
+ },
+ {
+  "word": "workload",
+  "meaning": "حجم کار",
+  "example": "The workload is unusually high.",
+  "level": "B1+"
+ },
+ {
+  "word": "wellbeing",
+  "meaning": "سلامت و رفاه",
+  "example": "Sleep supports wellbeing.",
+  "level": "B1+"
+ },
+ {
+  "word": "exhausted",
+  "meaning": "بسیار خسته",
+  "example": "I felt exhausted after the shift.",
+  "level": "B1+"
+ },
+ {
+  "word": "routine",
+  "meaning": "روال",
+  "example": "A healthy routine matters.",
+  "level": "B1+"
+ },
+ {
+  "word": "consolidate",
+  "meaning": "تثبیت کردن",
+  "example": "Consolidate what you have learned.",
+  "level": "B1+"
+ },
+ {
+  "word": "demonstrate",
+  "meaning": "نشان دادن",
+  "example": "Demonstrate your reasoning.",
+  "level": "B1+"
+ },
+ {
+  "word": "review",
+  "meaning": "مرور",
+  "example": "Review the key structures.",
+  "level": "B1+"
+ },
+ {
+  "word": "criterion",
+  "meaning": "معیار",
+  "example": "Use clear assessment criteria.",
+  "level": "B1+"
+ },
+ {
+  "word": "consistent",
+  "meaning": "منسجم",
+  "example": "Keep your argument consistent.",
+  "level": "B1+"
+ },
+ {
+  "word": "readiness",
+  "meaning": "آمادگی",
+  "example": "The test checks your readiness.",
+  "level": "B1+"
+ },
+ {
+  "word": "apparently",
+  "meaning": "ظاهراً",
+  "example": "Apparently, the figures have changed.",
+  "level": "B2"
+ },
+ {
+  "word": "potentially",
+  "meaning": "بالقوه",
+  "example": "The plan is potentially useful.",
+  "level": "B2"
+ },
+ {
+  "word": "tend to",
+  "meaning": "تمایل داشتن",
+  "example": "People tend to trust familiar sources.",
+  "level": "B2"
+ },
+ {
+  "word": "indicate",
+  "meaning": "نشان دادن",
+  "example": "The results indicate a small improvement.",
+  "level": "B2"
+ },
+ {
+  "word": "estimate",
+  "meaning": "برآورد کردن",
+  "example": "Experts estimate the cost.",
+  "level": "B2"
+ },
+ {
+  "word": "uncertain",
+  "meaning": "نامطمئن",
+  "example": "The long-term effect is uncertain.",
+  "level": "B2"
+ },
+ {
+  "word": "outcome",
+  "meaning": "نتیجه",
+  "example": "The outcome was unexpected.",
+  "level": "B2"
+ },
+ {
+  "word": "missed opportunity",
+  "meaning": "فرصت ازدست‌رفته",
+  "example": "It was a missed opportunity.",
+  "level": "B2"
+ },
+ {
+  "word": "consequence",
+  "meaning": "پیامد",
+  "example": "We discussed the consequences.",
+  "level": "B2"
+ },
+ {
+  "word": "prevent",
+  "meaning": "جلوگیری کردن",
+  "example": "A checklist could have prevented the error.",
+  "level": "B2"
+ },
+ {
+  "word": "review",
+  "meaning": "بازبینی",
+  "example": "Review the decision carefully.",
+  "level": "B2"
+ },
+ {
+  "word": "alternative",
+  "meaning": "جایگزین",
+  "example": "There was another alternative.",
+  "level": "B2"
+ },
+ {
+  "word": "duration",
+  "meaning": "مدت",
+  "example": "The duration of the meeting was two hours.",
+  "level": "B2"
+ },
+ {
+  "word": "ongoing",
+  "meaning": "در حال ادامه",
+  "example": "The project was still ongoing.",
+  "level": "B2"
+ },
+ {
+  "word": "exhaustion",
+  "meaning": "خستگی شدید",
+  "example": "Exhaustion affected his performance.",
+  "level": "B2"
+ },
+ {
+  "word": "interruption",
+  "meaning": "وقفه",
+  "example": "The interruption delayed the call.",
+  "level": "B2"
+ },
+ {
+  "word": "previously",
+  "meaning": "پیش‌تر",
+  "example": "We had previously discussed the issue.",
+  "level": "B2"
+ },
+ {
+  "word": "sequence",
+  "meaning": "ترتیب",
+  "example": "Explain the sequence of events.",
+  "level": "B2"
+ },
+ {
+  "word": "outline",
+  "meaning": "طرح کلی",
+  "example": "I will outline the main points.",
+  "level": "B2"
+ },
+ {
+  "word": "highlight",
+  "meaning": "برجسته کردن",
+  "example": "I want to highlight one risk.",
+  "level": "B2"
+ },
+ {
+  "word": "transition",
+  "meaning": "گذار",
+  "example": "Use a clear transition.",
+  "level": "B2"
+ },
+ {
+  "word": "objective",
+  "meaning": "هدف",
+  "example": "The objective is to reduce delays.",
+  "level": "B2"
+ },
+ {
+  "word": "emphasise",
+  "meaning": "تأکید کردن",
+  "example": "I want to emphasise the result.",
+  "level": "B2"
+ },
+ {
+  "word": "summarise",
+  "meaning": "خلاصه کردن",
+  "example": "Let me summarise the findings.",
+  "level": "B2"
+ },
+ {
+  "word": "compromise",
+  "meaning": "سازش",
+  "example": "Both sides reached a compromise.",
+  "level": "B2"
+ },
+ {
+  "word": "concern",
+  "meaning": "نگرانی",
+  "example": "I understand your concern.",
+  "level": "B2"
+ },
+ {
+  "word": "proposal",
+  "meaning": "پیشنهاد",
+  "example": "Let me respond to your proposal.",
+  "level": "B2"
+ },
+ {
+  "word": "flexible",
+  "meaning": "انعطاف‌پذیر",
+  "example": "We can be flexible on the date.",
+  "level": "B2"
+ },
+ {
+  "word": "resolve",
+  "meaning": "حل کردن",
+  "example": "We need to resolve the issue.",
+  "level": "B2"
+ },
+ {
+  "word": "mutual",
+  "meaning": "متقابل",
+  "example": "We are looking for a mutual benefit.",
+  "level": "B2"
+ },
+ {
+  "word": "misinformation",
+  "meaning": "اطلاعات نادرست",
+  "example": "Misinformation spreads quickly.",
+  "level": "B2"
+ },
+ {
+  "word": "verify",
+  "meaning": "راستی‌آزمایی کردن",
+  "example": "Verify the date before sharing.",
+  "level": "B2"
+ },
+ {
+  "word": "credible",
+  "meaning": "معتبر",
+  "example": "Use credible sources.",
+  "level": "B2"
+ },
+ {
+  "word": "bias",
+  "meaning": "سوگیری",
+  "example": "The article shows bias.",
+  "level": "B2"
+ },
+ {
+  "word": "allegation",
+  "meaning": "ادعا / اتهام",
+  "example": "The allegation has not been confirmed.",
+  "level": "B2"
+ },
+ {
+  "word": "circulate",
+  "meaning": "دست‌به‌دست شدن",
+  "example": "The image began to circulate online.",
+  "level": "B2"
+ },
+ {
+  "word": "contribute",
+  "meaning": "مشارکت / کمک کردن",
+  "example": "Several factors contribute to the problem.",
+  "level": "B2"
+ },
+ {
+  "word": "impact",
+  "meaning": "تأثیر",
+  "example": "The impact is difficult to measure.",
+  "level": "B2"
+ },
+ {
+  "word": "shortage",
+  "meaning": "کمبود",
+  "example": "The region faces a water shortage.",
+  "level": "B2"
+ },
+ {
+  "word": "sustainable",
+  "meaning": "پایدار",
+  "example": "We need sustainable solutions.",
+  "level": "B2"
+ },
+ {
+  "word": "address",
+  "meaning": "رسیدگی کردن",
+  "example": "The policy aims to address the issue.",
+  "level": "B2"
+ },
+ {
+  "word": "regarding",
+  "meaning": "در خصوص",
+  "example": "I am writing regarding your request.",
+  "level": "B2"
+ },
+ {
+  "word": "enquiry",
+  "meaning": "استعلام / پرس‌وجو",
+  "example": "Thank you for your enquiry.",
+  "level": "B2"
+ },
+ {
+  "word": "attachment",
+  "meaning": "پیوست",
+  "example": "Please see the attachment.",
+  "level": "B2"
+ },
+ {
+  "word": "available",
+  "meaning": "در دسترس",
+  "example": "I am available for a call.",
+  "level": "B2"
+ },
+ {
+  "word": "apologise",
+  "meaning": "عذرخواهی کردن",
+  "example": "I apologise for the delay.",
+  "level": "B2"
+ },
+ {
+  "word": "sincerely",
+  "meaning": "با احترام",
+  "example": "Yours sincerely is a formal closing.",
+  "level": "B2"
+ },
+ {
+  "word": "principle",
+  "meaning": "اصل",
+  "example": "Fairness is an important principle.",
+  "level": "B2"
+ },
+ {
+  "word": "assumption",
+  "meaning": "فرض",
+  "example": "The argument is based on an assumption.",
+  "level": "B2"
+ },
+ {
+  "word": "perspective",
+  "meaning": "دیدگاه",
+  "example": "Consider another perspective.",
+  "level": "B2"
+ },
+ {
+  "word": "identity",
+  "meaning": "هویت",
+  "example": "Language can shape identity.",
+  "level": "B2"
+ },
+ {
+  "word": "value",
+  "meaning": "ارزش",
+  "example": "The value of trust is often underestimated.",
+  "level": "B2"
+ },
+ {
+  "word": "emphasis",
+  "meaning": "تأکید",
+  "example": "The sentence places emphasis on the cause.",
+  "level": "B2"
+ },
+ {
+  "word": "issue",
+  "meaning": "مسئله",
+  "example": "The main issue is limited access.",
+  "level": "B2"
+ },
+ {
+  "word": "solution",
+  "meaning": "راه‌حل",
+  "example": "One solution is better training.",
+  "level": "B2"
+ },
+ {
+  "word": "implement",
+  "meaning": "اجرا کردن",
+  "example": "The team will implement the change.",
+  "level": "B2"
+ },
+ {
+  "word": "effective",
+  "meaning": "موثر",
+  "example": "The solution was effective.",
+  "level": "B2"
+ },
+ {
+  "word": "drawback",
+  "meaning": "نقطه ضعف",
+  "example": "One drawback is the cost.",
+  "level": "B2"
+ },
+ {
+  "word": "recommendation",
+  "meaning": "توصیه",
+  "example": "My recommendation is to start small.",
+  "level": "B2"
+ },
+ {
+  "word": "make a decision",
+  "meaning": "تصمیم گرفتن",
+  "example": "We need to make a decision today.",
+  "level": "B2"
+ },
+ {
+  "word": "take responsibility",
+  "meaning": "مسئولیت پذیرفتن",
+  "example": "He took responsibility for the result.",
+  "level": "B2"
+ },
+ {
+  "word": "raise an issue",
+  "meaning": "مطرح کردن مسئله",
+  "example": "I would like to raise an issue.",
+  "level": "B2"
+ },
+ {
+  "word": "reach an agreement",
+  "meaning": "به توافق رسیدن",
+  "example": "They reached an agreement.",
+  "level": "B2"
+ },
+ {
+  "word": "pay attention",
+  "meaning": "توجه کردن",
+  "example": "Pay attention to the instructions.",
+  "level": "B2"
+ },
+ {
+  "word": "keep in mind",
+  "meaning": "در نظر داشتن",
+  "example": "Keep in mind that time is limited.",
+  "level": "B2"
+ },
+ {
+  "word": "capstone",
+  "meaning": "پروژه نهایی",
+  "example": "The capstone combines all skills.",
+  "level": "B2"
+ },
+ {
+  "word": "coherent",
+  "meaning": "منسجم",
+  "example": "Present a coherent argument.",
+  "level": "B2"
+ },
+ {
+  "word": "justify",
+  "meaning": "توجیه کردن",
+  "example": "Justify your final choice.",
+  "level": "B2"
+ },
+ {
+  "word": "evaluate",
+  "meaning": "ارزیابی کردن",
+  "example": "Evaluate the evidence.",
+  "level": "B2"
+ },
+ {
+  "word": "demonstrate",
+  "meaning": "نشان دادن",
+  "example": "Demonstrate your ability clearly.",
+  "level": "B2"
+ },
+ {
+  "word": "independent",
+  "meaning": "مستقل",
+  "example": "Work independently on the task.",
+  "level": "B2"
+ },
+ {
+  "word": "counterfactual",
+  "meaning": "خلاف واقع",
+  "example": "The statement describes a counterfactual situation.",
+  "level": "B2+"
+ },
+ {
+  "word": "consequence",
+  "meaning": "پیامد",
+  "example": "The decision has a lasting consequence.",
+  "level": "B2+"
+ },
+ {
+  "word": "circumstance",
+  "meaning": "شرایط",
+  "example": "The circumstances were unusual.",
+  "level": "B2+"
+ },
+ {
+  "word": "retrospective",
+  "meaning": "نگاه به گذشته",
+  "example": "A retrospective review revealed the cause.",
+  "level": "B2+"
+ },
+ {
+  "word": "alternative",
+  "meaning": "جایگزین",
+  "example": "We considered an alternative.",
+  "level": "B2+"
+ },
+ {
+  "word": "implication",
+  "meaning": "پیامد ضمنی",
+  "example": "The implication is significant.",
+  "level": "B2+"
+ },
+ {
+  "word": "rarely",
+  "meaning": "به‌ندرت",
+  "example": "Rarely do we receive such clear feedback.",
+  "level": "B2+"
+ },
+ {
+  "word": "seldom",
+  "meaning": "به‌ندرت",
+  "example": "Seldom has the issue been discussed.",
+  "level": "B2+"
+ },
+ {
+  "word": "underestimate",
+  "meaning": "دست‌کم گرفتن",
+  "example": "Do not underestimate the impact.",
+  "level": "B2+"
+ },
+ {
+  "word": "emphasis",
+  "meaning": "تأکید",
+  "example": "Inversion adds emphasis.",
+  "level": "B2+"
+ },
+ {
+  "word": "achievement",
+  "meaning": "دستاورد",
+  "example": "The result was a major achievement.",
+  "level": "B2+"
+ },
+ {
+  "word": "substantial",
+  "meaning": "قابل‌توجه",
+  "example": "There was a substantial improvement.",
+  "level": "B2+"
+ },
+ {
+  "word": "submission",
+  "meaning": "ارسال",
+  "example": "The submission deadline is Friday.",
+  "level": "B2+"
+ },
+ {
+  "word": "relevant",
+  "meaning": "مرتبط",
+  "example": "Only relevant documents were included.",
+  "level": "B2+"
+ },
+ {
+  "word": "attached",
+  "meaning": "پیوست‌شده",
+  "example": "Please read the attached file.",
+  "level": "B2+"
+ },
+ {
+  "word": "applicant",
+  "meaning": "متقاضی",
+  "example": "Applicants meeting the criteria will be contacted.",
+  "level": "B2+"
+ },
+ {
+  "word": "qualified",
+  "meaning": "واجد شرایط",
+  "example": "Qualified candidates will be interviewed.",
+  "level": "B2+"
+ },
+ {
+  "word": "procedure",
+  "meaning": "رویه",
+  "example": "Follow the procedure carefully.",
+  "level": "B2+"
+ },
+ {
+  "word": "whereas",
+  "meaning": "در حالی که",
+  "example": "The first option is cheaper, whereas the second is safer.",
+  "level": "B2+"
+ },
+ {
+  "word": "having reviewed",
+  "meaning": "پس از بررسی",
+  "example": "Having reviewed the data, we revised the plan.",
+  "level": "B2+"
+ },
+ {
+  "word": "provided",
+  "meaning": "ارائه‌شده",
+  "example": "The support provided was useful.",
+  "level": "B2+"
+ },
+ {
+  "word": "designed",
+  "meaning": "طراحی‌شده",
+  "example": "Designed for beginners, the course is accessible.",
+  "level": "B2+"
+ },
+ {
+  "word": "simultaneous",
+  "meaning": "هم‌زمان",
+  "example": "The actions were simultaneous.",
+  "level": "B2+"
+ },
+ {
+  "word": "concise",
+  "meaning": "مختصر و مفید",
+  "example": "Use concise language.",
+  "level": "B2+"
+ },
+ {
+  "word": "deduction",
+  "meaning": "استنتاج",
+  "example": "The deduction is based on limited evidence.",
+  "level": "B2+"
+ },
+ {
+  "word": "oversight",
+  "meaning": "سهل‌انگاری",
+  "example": "The error may have been an oversight.",
+  "level": "B2+"
+ },
+ {
+  "word": "plausible",
+  "meaning": "باورپذیر",
+  "example": "That is a plausible explanation.",
+  "level": "B2+"
+ },
+ {
+  "word": "account for",
+  "meaning": "توضیح دادن",
+  "example": "The report accounts for the difference.",
+  "level": "B2+"
+ },
+ {
+  "word": "inaccurate",
+  "meaning": "نادرست",
+  "example": "The estimate was inaccurate.",
+  "level": "B2+"
+ },
+ {
+  "word": "assumption",
+  "meaning": "فرض",
+  "example": "The conclusion rests on an assumption.",
+  "level": "B2+"
+ },
+ {
+  "word": "encourage",
+  "meaning": "تشویق کردن",
+  "example": "The tutor encouraged learners to speak.",
+  "level": "B2+"
+ },
+ {
+  "word": "persuade",
+  "meaning": "متقاعد کردن",
+  "example": "They persuaded us to reconsider.",
+  "level": "B2+"
+ },
+ {
+  "word": "avoid",
+  "meaning": "پرهیز کردن",
+  "example": "Avoid making assumptions.",
+  "level": "B2+"
+ },
+ {
+  "word": "manage",
+  "meaning": "موفق شدن",
+  "example": "He managed to finish on time.",
+  "level": "B2+"
+ },
+ {
+  "word": "recommend",
+  "meaning": "توصیه کردن",
+  "example": "I recommend reviewing the evidence.",
+  "level": "B2+"
+ },
+ {
+  "word": "consider",
+  "meaning": "در نظر گرفتن",
+  "example": "Consider changing the approach.",
+  "level": "B2+"
+ },
+ {
+  "word": "analysis",
+  "meaning": "تحلیل",
+  "example": "The analysis identified three trends.",
+  "level": "B2+"
+ },
+ {
+  "word": "implementation",
+  "meaning": "پیاده‌سازی",
+  "example": "Implementation will begin in June.",
+  "level": "B2+"
+ },
+ {
+  "word": "reduction",
+  "meaning": "کاهش",
+  "example": "A reduction in errors was recorded.",
+  "level": "B2+"
+ },
+ {
+  "word": "evaluation",
+  "meaning": "ارزیابی",
+  "example": "The evaluation was independent.",
+  "level": "B2+"
+ },
+ {
+  "word": "distribution",
+  "meaning": "توزیع",
+  "example": "The distribution of resources was uneven.",
+  "level": "B2+"
+ },
+ {
+  "word": "reliability",
+  "meaning": "قابلیت اطمینان",
+  "example": "Reliability is a key criterion.",
+  "level": "B2+"
+ },
+ {
+  "word": "cohesion",
+  "meaning": "انسجام",
+  "example": "Cohesion helps readers follow the text.",
+  "level": "B2+"
+ },
+ {
+  "word": "reference",
+  "meaning": "ارجاع",
+  "example": "The reference must be clear.",
+  "level": "B2+"
+ },
+ {
+  "word": "substitution",
+  "meaning": "جانشینی",
+  "example": "Substitution avoids repetition.",
+  "level": "B2+"
+ },
+ {
+  "word": "antecedent",
+  "meaning": "مرجع ضمیر",
+  "example": "Identify the antecedent.",
+  "level": "B2+"
+ },
+ {
+  "word": "thereby",
+  "meaning": "بدین‌ترتیب",
+  "example": "The team simplified the form, thereby reducing errors.",
+  "level": "B2+"
+ },
+ {
+  "word": "nevertheless",
+  "meaning": "با این وجود",
+  "example": "Nevertheless, the risk remains.",
+  "level": "B2+"
+ },
+ {
+  "word": "reluctant",
+  "meaning": "بی‌میل",
+  "example": "She sounded reluctant.",
+  "level": "B2+"
+ },
+ {
+  "word": "sarcastic",
+  "meaning": "طعنه‌آمیز",
+  "example": "His response sounded sarcastic.",
+  "level": "B2+"
+ },
+ {
+  "word": "tentative",
+  "meaning": "محتاطانه",
+  "example": "The proposal was tentative.",
+  "level": "B2+"
+ },
+ {
+  "word": "stance",
+  "meaning": "موضع",
+  "example": "Identify the speaker’s stance.",
+  "level": "B2+"
+ },
+ {
+  "word": "subtle",
+  "meaning": "ظریف",
+  "example": "The difference is subtle.",
+  "level": "B2+"
+ },
+ {
+  "word": "carry out",
+  "meaning": "انجام دادن",
+  "example": "They carried out the experiment.",
+  "level": "B2+"
+ },
+ {
+  "word": "bring up",
+  "meaning": "مطرح کردن",
+  "example": "He brought up a useful point.",
+  "level": "B2+"
+ },
+ {
+  "word": "put off",
+  "meaning": "به تعویق انداختن",
+  "example": "We had to put off the meeting.",
+  "level": "B2+"
+ },
+ {
+  "word": "come up with",
+  "meaning": "به ذهن رسیدن",
+  "example": "She came up with a solution.",
+  "level": "B2+"
+ },
+ {
+  "word": "look into",
+  "meaning": "بررسی کردن",
+  "example": "We will look into the complaint.",
+  "level": "B2+"
+ },
+ {
+  "word": "rule out",
+  "meaning": "منتفی دانستن",
+  "example": "The data does not rule out other causes.",
+  "level": "B2+"
+ },
+ {
+  "word": "perspective",
+  "meaning": "زاویه دید",
+  "example": "The story changes perspective.",
+  "level": "B2+"
+ },
+ {
+  "word": "foreground",
+  "meaning": "برجسته کردن",
+  "example": "The opening foregrounds the conflict.",
+  "level": "B2+"
+ },
+ {
+  "word": "reveal",
+  "meaning": "آشکار کردن",
+  "example": "The final scene reveals the motive.",
+  "level": "B2+"
+ },
+ {
+  "word": "turning point",
+  "meaning": "نقطه عطف",
+  "example": "That moment was the turning point.",
+  "level": "B2+"
+ },
+ {
+  "word": "sequence",
+  "meaning": "ترتیب",
+  "example": "The sequence changes the emphasis.",
+  "level": "B2+"
+ },
+ {
+  "word": "highlight",
+  "meaning": "برجسته کردن",
+  "example": "The writer highlights the key event.",
+  "level": "B2+"
+ },
+ {
+  "word": "consolidate",
+  "meaning": "تثبیت کردن",
+  "example": "Consolidate the advanced structures.",
+  "level": "B2+"
+ },
+ {
+  "word": "precision",
+  "meaning": "دقت",
+  "example": "Precision matters at this level.",
+  "level": "B2+"
+ },
+ {
+  "word": "coherence",
+  "meaning": "انسجام",
+  "example": "Check the coherence of your answer.",
+  "level": "B2+"
+ },
+ {
+  "word": "evaluate",
+  "meaning": "ارزیابی کردن",
+  "example": "Evaluate your own performance.",
+  "level": "B2+"
+ },
+ {
+  "word": "refine",
+  "meaning": "بهبود ظریف دادن",
+  "example": "Refine the wording.",
+  "level": "B2+"
+ },
+ {
+  "word": "readiness",
+  "meaning": "آمادگی",
+  "example": "The checkpoint measures readiness.",
+  "level": "B2+"
+ },
+ {
+  "word": "compelling",
+  "meaning": "قانع‌کننده",
+  "example": "The evidence is compelling.",
+  "level": "C1"
+ },
+ {
+  "word": "questionable",
+  "meaning": "قابل تردید",
+  "example": "The assumption is questionable.",
+  "level": "C1"
+ },
+ {
+  "word": "beneficial",
+  "meaning": "سودمند",
+  "example": "The change may be beneficial.",
+  "level": "C1"
+ },
+ {
+  "word": "substantiate",
+  "meaning": "مستند کردن",
+  "example": "The data substantiate the claim.",
+  "level": "C1"
+ },
+ {
+  "word": "qualify",
+  "meaning": "محدود یا مشروط کردن",
+  "example": "The conclusion should be qualified.",
+  "level": "C1"
+ },
+ {
+  "word": "tentatively",
+  "meaning": "با احتیاط",
+  "example": "The findings tentatively support the theory.",
+  "level": "C1"
+ },
+ {
+  "word": "preliminary",
+  "meaning": "مقدماتی",
+  "example": "The preliminary findings were promising.",
+  "level": "C1"
+ },
+ {
+  "word": "comprehensive",
+  "meaning": "جامع",
+  "example": "A comprehensive review is needed.",
+  "level": "C1"
+ },
+ {
+  "word": "independent",
+  "meaning": "مستقل",
+  "example": "An independent assessment was requested.",
+  "level": "C1"
+ },
+ {
+  "word": "long-term",
+  "meaning": "بلندمدت",
+  "example": "Long-term effects remain uncertain.",
+  "level": "C1"
+ },
+ {
+  "word": "framework",
+  "meaning": "چارچوب",
+  "example": "The framework guides the analysis.",
+  "level": "C1"
+ },
+ {
+  "word": "implementation",
+  "meaning": "اجرا",
+  "example": "Implementation requires careful planning.",
+  "level": "C1"
+ },
+ {
+  "word": "notwithstanding",
+  "meaning": "با وجود",
+  "example": "Notwithstanding the delay, the project continued.",
+  "level": "C1"
+ },
+ {
+  "word": "albeit",
+  "meaning": "هرچند",
+  "example": "The result was positive, albeit limited.",
+  "level": "C1"
+ },
+ {
+  "word": "concession",
+  "meaning": "پذیرش بخشی از نظر",
+  "example": "Make a concession before disagreeing.",
+  "level": "C1"
+ },
+ {
+  "word": "nevertheless",
+  "meaning": "با این وجود",
+  "example": "Nevertheless, the risk remains.",
+  "level": "C1"
+ },
+ {
+  "word": "whereas",
+  "meaning": "در حالی که",
+  "example": "The first option is faster, whereas the second is safer.",
+  "level": "C1"
+ },
+ {
+  "word": "rhetorical",
+  "meaning": "بلاغی",
+  "example": "A rhetorical question can focus attention.",
+  "level": "C1"
+ },
+ {
+  "word": "premise",
+  "meaning": "مقدمه استدلال",
+  "example": "The argument rests on a false premise.",
+  "level": "C1"
+ },
+ {
+  "word": "implication",
+  "meaning": "نتیجه ضمنی",
+  "example": "Consider the wider implication.",
+  "level": "C1"
+ },
+ {
+  "word": "persuasive",
+  "meaning": "متقاعدکننده",
+  "example": "The conclusion is persuasive.",
+  "level": "C1"
+ },
+ {
+  "word": "audience",
+  "meaning": "مخاطب",
+  "example": "Adapt the message to the audience.",
+  "level": "C1"
+ },
+ {
+  "word": "plausible",
+  "meaning": "محتمل و منطقی",
+  "example": "That is a plausible explanation.",
+  "level": "C1"
+ },
+ {
+  "word": "inevitable",
+  "meaning": "اجتناب‌ناپذیر",
+  "example": "The outcome is not inevitable.",
+  "level": "C1"
+ },
+ {
+  "word": "tentative",
+  "meaning": "موقت و محتاطانه",
+  "example": "A tentative conclusion was reached.",
+  "level": "C1"
+ },
+ {
+  "word": "necessarily",
+  "meaning": "لزوماً",
+  "example": "This does not necessarily follow.",
+  "level": "C1"
+ },
+ {
+  "word": "likelihood",
+  "meaning": "احتمال",
+  "example": "The likelihood is relatively low.",
+  "level": "C1"
+ },
+ {
+  "word": "compulsory",
+  "meaning": "اجباری",
+  "example": "Attendance is not compulsory.",
+  "level": "C1"
+ },
+ {
+  "word": "contend",
+  "meaning": "استدلال کردن",
+  "example": "The authors contend that change is necessary.",
+  "level": "C1"
+ },
+ {
+  "word": "concede",
+  "meaning": "پذیرفتن",
+  "example": "The report concedes that costs may rise.",
+  "level": "C1"
+ },
+ {
+  "word": "acknowledge",
+  "meaning": "به رسمیت شناختن",
+  "example": "The study acknowledges its limitations.",
+  "level": "C1"
+ },
+ {
+  "word": "undermine",
+  "meaning": "تضعیف کردن",
+  "example": "The new data undermine the claim.",
+  "level": "C1"
+ },
+ {
+  "word": "demonstrate",
+  "meaning": "نشان دادن",
+  "example": "The results demonstrate a clear pattern.",
+  "level": "C1"
+ },
+ {
+  "word": "assert",
+  "meaning": "با قاطعیت بیان کردن",
+  "example": "The article asserts that the method works.",
+  "level": "C1"
+ },
+ {
+  "word": "pragmatic",
+  "meaning": "کاربردشناختی",
+  "example": "Pragmatic meaning depends on context.",
+  "level": "C1"
+ },
+ {
+  "word": "deference",
+  "meaning": "احترام و فروتنی",
+  "example": "The wording shows deference.",
+  "level": "C1"
+ },
+ {
+  "word": "tactful",
+  "meaning": "با ملاحظه",
+  "example": "Give tactful feedback.",
+  "level": "C1"
+ },
+ {
+  "word": "blunt",
+  "meaning": "بی‌پرده",
+  "example": "The reply sounded blunt.",
+  "level": "C1"
+ },
+ {
+  "word": "implicit",
+  "meaning": "ضمنی",
+  "example": "The refusal was implicit.",
+  "level": "C1"
+ },
+ {
+  "word": "courteous",
+  "meaning": "مودبانه",
+  "example": "Use courteous language.",
+  "level": "C1"
+ },
+ {
+  "word": "synthesise",
+  "meaning": "ترکیب و جمع‌بندی کردن",
+  "example": "Synthesize the two arguments.",
+  "level": "C1"
+ },
+ {
+  "word": "paraphrase",
+  "meaning": "بازنویسی کردن",
+  "example": "Paraphrase the main claim.",
+  "level": "C1"
+ },
+ {
+  "word": "overlap",
+  "meaning": "هم‌پوشانی",
+  "example": "There is some overlap between the findings.",
+  "level": "C1"
+ },
+ {
+  "word": "diverge",
+  "meaning": "واگرا شدن",
+  "example": "The authors diverge on the cause.",
+  "level": "C1"
+ },
+ {
+  "word": "corroborate",
+  "meaning": "تأیید متقابل کردن",
+  "example": "The second study corroborates the result.",
+  "level": "C1"
+ },
+ {
+  "word": "contradict",
+  "meaning": "تناقض داشتن",
+  "example": "The figures contradict the earlier report.",
+  "level": "C1"
+ },
+ {
+  "word": "inference",
+  "meaning": "استنباط",
+  "example": "The inference is supported by the wording.",
+  "level": "C1"
+ },
+ {
+  "word": "assumption",
+  "meaning": "پیش‌فرض",
+  "example": "The argument contains an assumption.",
+  "level": "C1"
+ },
+ {
+  "word": "omission",
+  "meaning": "حذف",
+  "example": "The omission is significant.",
+  "level": "C1"
+ },
+ {
+  "word": "qualifier",
+  "meaning": "قید محدودکننده",
+  "example": "Notice the qualifier in the claim.",
+  "level": "C1"
+ },
+ {
+  "word": "bias",
+  "meaning": "سوگیری",
+  "example": "The source may contain bias.",
+  "level": "C1"
+ },
+ {
+  "word": "contingency",
+  "meaning": "شرط احتمالی",
+  "example": "The plan includes a contingency.",
+  "level": "C1"
+ },
+ {
+  "word": "provisional",
+  "meaning": "موقت",
+  "example": "The approval is provisional.",
+  "level": "C1"
+ },
+ {
+  "word": "scenario",
+  "meaning": "سناریو",
+  "example": "Consider a different scenario.",
+  "level": "C1"
+ },
+ {
+  "word": "stipulate",
+  "meaning": "شرط گذاشتن",
+  "example": "The agreement stipulates a review.",
+  "level": "C1"
+ },
+ {
+  "word": "unless",
+  "meaning": "مگر اینکه",
+  "example": "The plan will continue unless risks increase.",
+  "level": "C1"
+ },
+ {
+  "word": "otherwise",
+  "meaning": "در غیر این صورت",
+  "example": "Act now; otherwise, costs may rise.",
+  "level": "C1"
+ },
+ {
+  "word": "counterargument",
+  "meaning": "استدلال مخالف",
+  "example": "Address the counterargument fairly.",
+  "level": "C1"
+ },
+ {
+  "word": "rebuttal",
+  "meaning": "پاسخ استدلالی",
+  "example": "The rebuttal needs evidence.",
+  "level": "C1"
+ },
+ {
+  "word": "fallacy",
+  "meaning": "مغالطه",
+  "example": "Avoid a false dilemma fallacy.",
+  "level": "C1"
+ },
+ {
+  "word": "robust",
+  "meaning": "مستحکم",
+  "example": "The conclusion needs robust evidence.",
+  "level": "C1"
+ },
+ {
+  "word": "scope",
+  "meaning": "دامنه",
+  "example": "The scope of the claim is too broad.",
+  "level": "C1"
+ },
+ {
+  "word": "sophisticated",
+  "meaning": "پیشرفته",
+  "example": "Use sophisticated but clear language.",
+  "level": "C1"
+ },
+ {
+  "word": "nuance",
+  "meaning": "ظرافت معنایی",
+  "example": "Preserve the nuance of the source.",
+  "level": "C1"
+ },
+ {
+  "word": "coherent",
+  "meaning": "منسجم",
+  "example": "Develop a coherent response.",
+  "level": "C1"
+ },
+ {
+  "word": "precision",
+  "meaning": "دقت",
+  "example": "Precision is essential.",
+  "level": "C1"
+ },
+ {
+  "word": "adapt",
+  "meaning": "سازگار کردن",
+  "example": "Adapt the register to the audience.",
+  "level": "C1"
+ },
+ {
+  "word": "stakeholder",
+  "meaning": "ذی‌نفع",
+  "example": "Each stakeholder has different priorities.",
+  "level": "C1"
+ },
+ {
+  "word": "framing",
+  "meaning": "چارچوب‌بندی",
+  "example": "The framing influences interpretation.",
+  "level": "C1"
+ },
+ {
+  "word": "quantify",
+  "meaning": "کمی‌سازی کردن",
+  "example": "Quantify the expected benefit.",
+  "level": "C1"
+ },
+ {
+  "word": "feasibility",
+  "meaning": "امکان‌پذیری",
+  "example": "Assess the feasibility of the plan.",
+  "level": "C1"
+ },
+ {
+  "word": "endorsement",
+  "meaning": "حمایت رسمی",
+  "example": "The proposal received endorsement.",
+  "level": "C1"
+ },
+ {
+  "word": "mediate",
+  "meaning": "میانجی‌گری کردن",
+  "example": "A neutral person mediated the dispute.",
+  "level": "C1"
+ },
+ {
+  "word": "underlying",
+  "meaning": "زیربنایی",
+  "example": "Identify the underlying interest.",
+  "level": "C1"
+ },
+ {
+  "word": "reciprocal",
+  "meaning": "متقابل",
+  "example": "The agreement offers reciprocal benefits.",
+  "level": "C1"
+ },
+ {
+  "word": "deadlock",
+  "meaning": "بن‌بست",
+  "example": "The discussion reached a deadlock.",
+  "level": "C1"
+ },
+ {
+  "word": "resolution",
+  "meaning": "حل‌وفصل",
+  "example": "They reached a workable resolution.",
+  "level": "C1"
+ },
+ {
+  "word": "converge",
+  "meaning": "همگرا شدن",
+  "example": "The findings converge on one point.",
+  "level": "C1"
+ },
+ {
+  "word": "methodology",
+  "meaning": "روش‌شناسی",
+  "example": "The methodology affects the result.",
+  "level": "C1"
+ },
+ {
+  "word": "dataset",
+  "meaning": "مجموعه داده",
+  "example": "The dataset is limited.",
+  "level": "C1"
+ },
+ {
+  "word": "synthesis",
+  "meaning": "ترکیب تحلیلی",
+  "example": "The synthesis reveals a gap.",
+  "level": "C1"
+ },
+ {
+  "word": "intonation",
+  "meaning": "آهنگ گفتار",
+  "example": "Intonation can signal attitude.",
+  "level": "C1"
+ },
+ {
+  "word": "qualification",
+  "meaning": "قید محدودکننده",
+  "example": "Notice the qualification.",
+  "level": "C1"
+ },
+ {
+  "word": "hesitation",
+  "meaning": "مکث و تردید",
+  "example": "The hesitation may be meaningful.",
+  "level": "C1"
+ },
+ {
+  "word": "emphasis",
+  "meaning": "تأکید",
+  "example": "Stress changes the emphasis.",
+  "level": "C1"
+ },
+ {
+  "word": "reservation",
+  "meaning": "ملاحظه",
+  "example": "The speaker expresses a reservation.",
+  "level": "C1"
+ },
+ {
+  "word": "reformulate",
+  "meaning": "بازبیان کردن",
+  "example": "Reformulate the point more clearly.",
+  "level": "C1"
+ },
+ {
+  "word": "elaborate",
+  "meaning": "بسط دادن",
+  "example": "Elaborate on the example.",
+  "level": "C1"
+ },
+ {
+  "word": "self-correction",
+  "meaning": "خوداصلاحی",
+  "example": "Self-correction can improve clarity.",
+  "level": "C1"
+ },
+ {
+  "word": "cohesive",
+  "meaning": "منسجم",
+  "example": "Use cohesive devices.",
+  "level": "C1"
+ },
+ {
+  "word": "spontaneous",
+  "meaning": "بداهه",
+  "example": "Spontaneous responses need structure.",
+  "level": "C1"
+ },
+ {
+  "word": "clarify",
+  "meaning": "روشن کردن",
+  "example": "Clarify the central point.",
+  "level": "C1"
+ },
+ {
+  "word": "consistency",
+  "meaning": "یکدستی",
+  "example": "Check tense consistency.",
+  "level": "C1"
+ },
+ {
+  "word": "agreement",
+  "meaning": "توافق دستوری",
+  "example": "Subject-verb agreement matters.",
+  "level": "C1"
+ },
+ {
+  "word": "ambiguity",
+  "meaning": "ابهام",
+  "example": "Remove ambiguity from the sentence.",
+  "level": "C1"
+ },
+ {
+  "word": "collocation",
+  "meaning": "هم‌آیی",
+  "example": "Check the collocation.",
+  "level": "C1"
+ },
+ {
+  "word": "redundant",
+  "meaning": "زائد",
+  "example": "Remove redundant wording.",
+  "level": "C1"
+ },
+ {
+  "word": "proofread",
+  "meaning": "بازخوانی و ویرایش",
+  "example": "Proofread the final draft.",
+  "level": "C1"
+ },
+ {
+  "word": "causation",
+  "meaning": "رابطه علت و معلولی",
+  "example": "Correlation does not prove causation.",
+  "level": "C1"
+ },
+ {
+  "word": "correlation",
+  "meaning": "همبستگی",
+  "example": "The correlation is moderate.",
+  "level": "C1"
+ },
+ {
+  "word": "generalisability",
+  "meaning": "تعمیم‌پذیری",
+  "example": "Generalisability is limited.",
+  "level": "C1"
+ },
+ {
+  "word": "sample size",
+  "meaning": "حجم نمونه",
+  "example": "The sample size was small.",
+  "level": "C1"
+ },
+ {
+  "word": "robustness",
+  "meaning": "استحکام",
+  "example": "Test the robustness of the result.",
+  "level": "C1"
+ },
+ {
+  "word": "limitation",
+  "meaning": "محدودیت",
+  "example": "Acknowledge each limitation.",
+  "level": "C1"
+ },
+ {
+  "word": "intercultural",
+  "meaning": "میان‌فرهنگی",
+  "example": "Intercultural communication requires awareness.",
+  "level": "C1"
+ },
+ {
+  "word": "convention",
+  "meaning": "هنجار",
+  "example": "The convention differs across contexts.",
+  "level": "C1"
+ },
+ {
+  "word": "directness",
+  "meaning": "صراحت",
+  "example": "Directness can be interpreted differently.",
+  "level": "C1"
+ },
+ {
+  "word": "rapport",
+  "meaning": "ارتباط مثبت",
+  "example": "Build rapport before disagreeing.",
+  "level": "C1"
+ },
+ {
+  "word": "face-saving",
+  "meaning": "حفظ آبرو",
+  "example": "Face-saving language can soften disagreement.",
+  "level": "C1"
+ },
+ {
+  "word": "misinterpret",
+  "meaning": "بد برداشت کردن",
+  "example": "A joke may be misinterpreted.",
+  "level": "C1"
+ },
+ {
+  "word": "ethical",
+  "meaning": "اخلاقی",
+  "example": "The decision raises ethical concerns.",
+  "level": "C1"
+ },
+ {
+  "word": "trade-off",
+  "meaning": "بده‌بستان",
+  "example": "The trade-off is difficult.",
+  "level": "C1"
+ },
+ {
+  "word": "accountability",
+  "meaning": "پاسخ‌گویی",
+  "example": "Public accountability matters.",
+  "level": "C1"
+ },
+ {
+  "word": "transparency",
+  "meaning": "شفافیت",
+  "example": "Transparency builds trust.",
+  "level": "C1"
+ },
+ {
+  "word": "unintended",
+  "meaning": "ناخواسته",
+  "example": "Consider unintended consequences.",
+  "level": "C1"
+ },
+ {
+  "word": "phased rollout",
+  "meaning": "اجرای مرحله‌ای",
+  "example": "A phased rollout reduces risk.",
+  "level": "C1"
+ },
+ {
+  "word": "milestone",
+  "meaning": "نقطه عطف",
+  "example": "Define each milestone.",
+  "level": "C1"
+ },
+ {
+  "word": "deliverable",
+  "meaning": "خروجی قابل تحویل",
+  "example": "The deliverable is due in June.",
+  "level": "C1"
+ },
+ {
+  "word": "mitigation",
+  "meaning": "کاهش ریسک",
+  "example": "Risk mitigation is essential.",
+  "level": "C1"
+ },
+ {
+  "word": "metric",
+  "meaning": "شاخص",
+  "example": "Choose a measurable metric.",
+  "level": "C1"
+ },
+ {
+  "word": "allocate",
+  "meaning": "اختصاص دادن",
+  "example": "Allocate time to each section.",
+  "level": "C1"
+ },
+ {
+  "word": "criterion",
+  "meaning": "معیار",
+  "example": "Check each assessment criterion.",
+  "level": "C1"
+ },
+ {
+  "word": "relevance",
+  "meaning": "ارتباط",
+  "example": "Relevance is more important than length.",
+  "level": "C1"
+ },
+ {
+  "word": "cohesion",
+  "meaning": "انسجام",
+  "example": "Review cohesion between paragraphs.",
+  "level": "C1"
+ },
+ {
+  "word": "draft",
+  "meaning": "پیش‌نویس",
+  "example": "Prepare a brief draft.",
+  "level": "C1"
+ },
+ {
+  "word": "defensible",
+  "meaning": "قابل دفاع",
+  "example": "The recommendation is defensible.",
+  "level": "C1"
+ },
+ {
+  "word": "autonomous",
+  "meaning": "مستقل",
+  "example": "Demonstrate autonomous language use.",
+  "level": "C1"
+ },
+ {
+  "word": "proficiency",
+  "meaning": "تسلط",
+  "example": "The project demonstrates proficiency.",
+  "level": "C1"
+ }
+]
