@@ -56,9 +56,15 @@ def visit(value):
 
 
 for path in ROOT.glob("*.json"):
-    visit(json.loads(path.read_text(encoding="utf-8")))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    visit(data)
+    if path.name == "stories.json":
+        for story in data:
+            add_text(story["reading"], 125)
 
 for phrase in [
+    "What would you change about your daily routine?", "How would you practise this skill next week?", "What would you do differently on your next trip?", "How would you resolve a disagreement in your team?", "How would you reduce the disadvantages of this technology?", "Summarise your ideal weekday and one practical next step.", "Summarise what you learned and your next learning goal.", "Summarise the lesson from your trip and give one travel tip.", "Summarise your advice for effective teamwork.", "Summarise how this technology helps you and one responsible habit.",
+    "ship", "sheep", "live", "leave", "full", "fool", "pull", "pool", "bed", "bad", "pen", "pan", "thin", "tin", "three", "tree", "then", "den", "vest", "west", "vine", "wine", "light", "right", "rice", "lice", "fan", "van", "safe", "save", "sip", "zip", "cheap", "jeep", "cap", "cab", "coat", "goat", "bet", "bat",
     "Good morning. Today, we are going to practise a useful English conversation. Listen carefully and repeat the key expressions.",
     "Could you give me a specific example?", "Why is this important to you?",
     "What is one possible challenge or disadvantage?", "What is the main reason behind your view?",

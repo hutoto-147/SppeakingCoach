@@ -27,3 +27,6 @@ See RELEASE-0.7.0.md for features and limitations.
 - CMUdict stress guidance and transcript similarity are not acoustic phoneme scoring.
 - Room currently owns vocabulary-review state and learning-event records; the rest of ProgressStore has not yet been migrated.
 - Material 3 theme and button foundation are in place; a full component-by-component Material 3 redesign and accessibility audit remain future work.
+
+## 0.9.0
+See RELEASE-0.9.0.md.

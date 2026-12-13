@@ -1,4 +1,4 @@
-# English Coach 0.8.0
+# English Coach 0.9.0
 
 An offline-first Android English-learning app built in Java. The repository is designed to build APKs through GitHub Actions; Android Studio is not required for the user's workflow.
 
@@ -12,7 +12,7 @@ An offline-first Android English-learning app built in Java. The repository is d
 - 720 daily lessons across A1–C1.
 - 865 placement items; quick (20) and full (60) placement modes.
 - 2,160 daily practice questions and 2,100 independent checkpoint items.
-- 700 vocabulary flashcards and 10 graded stories.
+- 700 vocabulary flashcards and 20 graded stories.
 
 ## Offline speech and audio
 - Vosk small English model is downloaded and bundled during GitHub Actions.
@@ -31,3 +31,5 @@ Upload the contents of this folder, including hidden `.github`, into the root of
 
 ## Current limitations
 The conversation evaluator uses an explainable offline topic lexicon, not a generative language model. Vosk recognizes words but does not score phoneme acoustics. Android's system recognition fallback may need a speech pack or network. Room currently covers vocabulary review/events, not every progress record. Device testing and full Android build must pass in GitHub Actions before release approval.
+
+See RELEASE-0.9.0.md for the new visual practice, sound contrasts and history.

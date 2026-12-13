@@ -1,4 +1,4 @@
-# English Coach 0.8.0
+# English Coach 0.9.0
 
 اپلیکیشن آموزش زبان انگلیسی با معماری Offline-first و توسعه از طریق GitHub Actions؛ نیازی به Android Studio نیست.
 
@@ -28,3 +28,5 @@ GitHub Actions حداکثر ۱۸۰۰ متن انگلیسی منتخب را با 
 
 ## ساخت APK
 محتویات این پوشه شامل فایل‌های مخفی `.github` را در ریشه مخزن فعلی قرار بده و Commit کن. سپس در GitHub Actions منتظر موفقیت تمام مراحل بمان و Artifact با نام `EnglishCoach-APK` را دریافت کن.
+
+See RELEASE-0.9.0.md for the new visual practice, sound contrasts and history.

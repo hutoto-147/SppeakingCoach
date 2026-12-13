@@ -110,7 +110,8 @@ for key, questions in checkpoints.items():
 assert sum(map(len,checkpoints.values())) == 2100
 assert len(json.loads((assets / "flashcards.json").read_text(encoding="utf-8"))) == 700
 stories = json.loads((assets / "stories.json").read_text(encoding="utf-8"))
-assert len(stories) == 10
+assert len(stories) == 20
+assert all(sum(s["level"] == level for s in stories) == 4 for level in ("A1", "A2", "B1", "B2", "C1"))
 for story in stories:
     assert 0 <= story["correctIndex"] < len(story["options"])
 
@@ -138,7 +139,7 @@ print("Curriculum: 10 terms, 120 weeks, 720 daily lessons (A1 to C1)")
 print("Daily checks: 2,160 questions; checkpoint pools: 120 weekly (10), 30 monthly (20), 10 term (30)")
 # Release configuration and global speech settings.
 gradle_text = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-assert "versionCode 8" in gradle_text and "versionName '0.8.0'" in gradle_text
+assert "versionCode 9" in gradle_text and "versionName '0.9.0'" in gradle_text
 progress_store = (ROOT / "app/src/main/java/com/example/speakingcoach/ProgressStore.java").read_text(encoding="utf-8")
 assert 'return 0.55f' in progress_store and 'return 1.30f' in progress_store
 lesson_ui = (ROOT / "app/src/main/java/com/example/speakingcoach/CourseLessonActivity.java").read_text(encoding="utf-8")
